@@ -213,17 +213,17 @@ export default function FileIcon({ file }: Props) {
           position={ctx}
           onClose={() => { setCtx(null); setSelected(false) }}
           items={[
-            { label: 'Open', icon: '▶', onClick: handleOpen },
+            { label: 'Open', icon: 'play', onClick: handleOpen },
             { divider: true },
             {
-              label: 'Rename', icon: '✏️',
+              label: 'Rename', icon: 'pencil',
               onClick: () => addNotification({
                 type: 'warning', title: 'Rename',
                 message: 'Rename is not available in this version.',
               }),
             },
             {
-              label: 'Properties', icon: 'ℹ️',
+              label: 'Properties', icon: 'info',
               onClick: () => addNotification({
                 type: 'info', title: file.name,
                 message: `Type: ${fileType}`,
@@ -231,7 +231,7 @@ export default function FileIcon({ file }: Props) {
             },
             { divider: true },
             {
-              label: 'Delete', icon: '🗑️', danger: true,
+              label: 'Delete', icon: 'trash', danger: true,
               onClick: () => addNotification({
                 type: 'warning', title: 'Delete',
                 message: 'Delete is not available in this version.',

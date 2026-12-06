@@ -7,7 +7,6 @@ import { useMobileStore } from '../store/mobileStore'
 interface MobileAppIconProps {
   id: string
   name: string
-  icon: string   // kept for title-bar usage in MobileAppHeader
   onTap?: () => void  // optional fallback; position-aware open takes priority
   size?: 'normal' | 'large'
 }

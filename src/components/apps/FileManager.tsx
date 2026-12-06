@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AppIcon } from '../os/AppIcon'
 import { useWindowStore } from '../../store/windowStore'
+import { PixelIcon } from '../os/PixelIcon'
 
 type VDir = '/home' | '/home/projects' | '/home/about'
 
@@ -111,14 +112,14 @@ export default function FileManager() {
         flexShrink: 0,
       }}>
         {/* Nav buttons */}
-        <button className="hv-bg" style={btn(canBack)} onClick={goBack}>
-          ‹
+        <button className="hv-bg" style={btn(canBack)} onClick={goBack} aria-label="Back">
+          <PixelIcon name="back" />
         </button>
-        <button className="hv-bg" style={btn(canFwd)} onClick={goFwd}>
-          ›
+        <button className="hv-bg" style={btn(canFwd)} onClick={goFwd} aria-label="Forward">
+          <PixelIcon name="forward" />
         </button>
-        <button className="hv-bg" style={btn(dir !== '/home')} onClick={() => navigate('/home')}>
-          ⌂
+        <button className="hv-bg" style={btn(dir !== '/home')} onClick={() => navigate('/home')} aria-label="Home">
+          <PixelIcon name="home" />
         </button>
 
         {/* Breadcrumb */}
@@ -144,7 +145,7 @@ export default function FileManager() {
               color: view === v ? 'var(--color-blue)' : 'var(--color-muted)',
               fontSize: 'var(--text-sm)', padding: '4px 8px',
             }}>
-              {v === 'grid' ? '⊞' : '☰'}
+              <PixelIcon name={v} label={v === 'grid' ? 'Grid view' : 'List view'} />
             </button>
           ))}
         </div>

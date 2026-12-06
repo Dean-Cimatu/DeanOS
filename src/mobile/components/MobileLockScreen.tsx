@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useMobileStore } from '../store/mobileStore'
 import { useWeather, describeCode } from '../../hooks/useWeather'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 export const MobileLockScreen = () => {
   const [now, setNow] = useState(new Date())
@@ -159,7 +160,7 @@ export const MobileLockScreen = () => {
             }} />
           )}
           {!weatherLoading && weather && (() => {
-            const { label, emoji } = describeCode(weather.current.code)
+            const { label, icon } = describeCode(weather.current.code)
             return (
               <>
                 <motion.div
@@ -171,7 +172,7 @@ export const MobileLockScreen = () => {
                     marginTop: 16,
                   }}
                 >
-                  <span style={{ fontSize: 'var(--text-2xl)', lineHeight: 1 }}>{emoji}</span>
+                  <PixelIcon name={icon} size={32} />
                   <span style={{
                     color: 'var(--color-text)', fontSize: 'var(--text-2xl)', fontWeight: 300,
                     fontFamily: 'var(--font-ui)',
@@ -196,7 +197,7 @@ export const MobileLockScreen = () => {
                     marginTop: 4,
                   }}
                 >
-                  📍 London, UK
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><PixelIcon name="pin" /> London, UK</span>
                 </motion.span>
               </>
             )

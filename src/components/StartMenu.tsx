@@ -3,6 +3,7 @@ import { useWindowStore } from '../store/windowStore'
 import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
 import type { WindowState } from '../store/windowStore'
+import { PixelIcon } from './os/PixelIcon'
 
 // ── App catalogue ─────────────────────────────────────────────────────────
 
@@ -36,13 +37,13 @@ const ALL_APPS: AppEntry[] = [
 const FAVOURITES = ['browser', 'terminal', 'files', 'music']
 
 const CATEGORIES: { id: 'all' | AppEntry['category']; label: string; icon: string }[] = [
-  { id: 'all',         label: 'All Applications', icon: '⊞' },
-  { id: 'internet',    label: 'Internet',          icon: '🌐' },
-  { id: 'system',      label: 'System Tools',      icon: '🛠' },
-  { id: 'portfolio',   label: 'Portfolio',          icon: '💼' },
-  { id: 'social',      label: 'Social',             icon: '🔗' },
-  { id: 'media',       label: 'Media',              icon: '🎵' },
-  { id: 'accessories', label: 'Accessories',         icon: '🧮' },
+  { id: 'all',         label: 'All apps',         icon: 'grid' },
+  { id: 'internet',    label: 'Internet',         icon: 'browser' },
+  { id: 'system',      label: 'System tools',     icon: 'settings' },
+  { id: 'portfolio',   label: 'Portfolio',        icon: 'projects' },
+  { id: 'social',      label: 'Social',           icon: 'link' },
+  { id: 'media',       label: 'Media',            icon: 'music' },
+  { id: 'accessories', label: 'Accessories',      icon: 'calculator' },
 ]
 
 // ── Open window helper ────────────────────────────────────────────────────
@@ -268,7 +269,7 @@ function CatRow({ cat, active, onClick }: {
       fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >
-      <span style={{ width: 22, textAlign: 'center', fontSize: 'var(--text-base)' }}>{cat.icon}</span>
+      <PixelIcon name={cat.icon} />
       {cat.label}
     </button>
   )
@@ -311,7 +312,7 @@ function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
       transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >
-      <span style={{ fontSize: 'var(--text-lg)' }}>{label}</span>
+      <PixelIcon name={label} />
       {title}
     </button>
   )
@@ -332,9 +333,9 @@ function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
 
       {/* Power / session */}
       <div style={{ display: 'flex', gap: '2px' }}>
-        {iconBtn('🔒', () => useSystemStore.getState().activateScreensaver(), 'Lock')}
-        {iconBtn('↩', () => useSystemStore.getState().logout(), 'Log out')}
-        {iconBtn('⏻', () => useSystemStore.getState().shutdown(), 'Power off')}
+        {iconBtn('lock', () => useSystemStore.getState().activateScreensaver(), 'Lock')}
+        {iconBtn('logout', () => useSystemStore.getState().logout(), 'Log out')}
+        {iconBtn('power', () => useSystemStore.getState().shutdown(), 'Power off')}
       </div>
     </div>
   )

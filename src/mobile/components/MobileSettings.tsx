@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
 import { alpha } from '../../styles/color'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 // Accent choices come from the palette, so each value is a token reference
 const ACCENTS = [
@@ -276,7 +277,7 @@ export const MobileSettings = () => {
               <div style={rowLabel}>{label}</div>
               <div style={{ ...rowSub, fontFamily: 'var(--font-mono)' }}>{sub}</div>
             </div>
-            <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xl)' }}>›</span>
+            <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="forward" /></span>
           </a>
         ))}
       </div>

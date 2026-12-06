@@ -1,3 +1,4 @@
+import { AppIcon } from '../os/AppIcon'
 interface GameWindowProps {
   title: string
   description: string
@@ -34,7 +35,7 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
       textAlign: 'center',
     }}>
       {/* Controller icon */}
-      <div style={{ fontSize: 'var(--text-5xl)', marginBottom: '16px', lineHeight: 1 }}>🎮</div>
+      <div style={{ marginBottom: '16px' }}><AppIcon iconId="games" size={64} /></div>
 
       {/* Title */}
       <div style={{

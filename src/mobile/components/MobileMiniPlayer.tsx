@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useMobileStore } from '../store/mobileStore'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 const Waveform = () => (
   <div style={{
@@ -72,7 +73,7 @@ export const MobileMiniPlayer = () => {
               background: 'linear-gradient(135deg, color-mix(in srgb, var(--color-blue) 30%, transparent), var(--color-raised))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              <span style={{ fontSize: 'var(--text-xl)' }}>🎵</span>
+              <PixelIcon name="music" size={32} />
             </div>
 
             {/* Track info */}
@@ -113,7 +114,7 @@ export const MobileMiniPlayer = () => {
                 padding: 0,
               }}
             >
-              {musicPlaying ? '⏸' : '▶'}
+              <PixelIcon name={musicPlaying ? 'pause' : 'play'} label={musicPlaying ? 'Pause' : 'Play'} />
             </motion.button>
           </motion.div>
         </motion.div>

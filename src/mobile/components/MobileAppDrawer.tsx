@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useMobileStore } from '../store/mobileStore'
 import { mobileApps } from '../data/mobileAppRegistry'
 import { MobileAppIcon } from './MobileAppIcon'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 const CATEGORY_LABELS: Record<string, string> = {
   portfolio: 'Portfolio',
@@ -112,7 +113,7 @@ export const MobileAppDrawer = () => {
             border: '1px solid color-mix(in srgb, var(--color-text) 8%, transparent)',
             flexShrink: 0,
           }}>
-            <span style={{ color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', fontSize: 'var(--text-md)' }}>🔍</span>
+            <span style={{ color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', fontSize: 'var(--text-md)', display: 'flex' }}><PixelIcon name="search" /></span>
             <input
               type="text"
               placeholder="Search apps..."
@@ -136,7 +137,7 @@ export const MobileAppDrawer = () => {
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
-                ✕
+                <PixelIcon name="close" label="Clear search" />
               </button>
             )}
           </div>

@@ -1,4 +1,5 @@
 import { useWeather, describeCode } from '../../hooks/useWeather'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 const DAY_LABELS = ['Today', 'Tomorrow', 'Day 3']
 
@@ -30,7 +31,7 @@ export const MobileWeather = () => {
     </div>
   )
 
-  const { label, emoji } = describeCode(data.current.code)
+  const { label, icon } = describeCode(data.current.code)
 
   return (
     <div style={{
@@ -46,7 +47,7 @@ export const MobileWeather = () => {
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         textAlign: 'center',
       }}>
-        <span style={{ fontSize: 'var(--text-5xl)', lineHeight: 1 }}>{emoji}</span>
+        <PixelIcon name={icon} size={64} />
 
         <div style={{
           fontSize: 'var(--text-5xl)', fontWeight: 200, color: 'var(--color-text)',
@@ -62,8 +63,9 @@ export const MobileWeather = () => {
         <div style={{
           fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
           marginTop: 8, letterSpacing: '0.05em',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
         }}>
-          📍 London, UK
+          <PixelIcon name="pin" /> London, UK
         </div>
       </div>
 
@@ -77,13 +79,13 @@ export const MobileWeather = () => {
         padding: '16px 8px',
       }}>
         {[
-          { label: 'Humidity', value: `${data.current.humidity}%`, icon: '💧' },
-          { label: 'Wind', value: `${data.current.windSpeed} km/h`, icon: '💨' },
+          { label: 'Humidity', value: `${data.current.humidity}%`, icon: 'droplet' },
+          { label: 'Wind', value: `${data.current.windSpeed} km/h`, icon: 'wind' },
         ].map(({ label, value, icon }) => (
           <div key={label} style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
           }}>
-            <span style={{ fontSize: 'var(--text-xl)' }}>{icon}</span>
+            <PixelIcon name={icon} size={32} />
             <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{value}</span>
             <span style={{ fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)' }}>{label}</span>
           </div>
@@ -99,7 +101,7 @@ export const MobileWeather = () => {
         overflow: 'hidden',
       }}>
         {data.forecast.map((day, i) => {
-          const { emoji: fe, label: fl } = describeCode(day.code)
+          const { icon: fe, label: fl } = describeCode(day.code)
           return (
             <div key={day.date} style={{
               display: 'flex', alignItems: 'center',
@@ -109,7 +111,7 @@ export const MobileWeather = () => {
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 60%, transparent)', width: 72 }}>
                 {DAY_LABELS[i]}
               </span>
-              <span style={{ fontSize: 'var(--text-xl)', marginRight: 10 }}>{fe}</span>
+              <span style={{ marginRight: 10 }}><PixelIcon name={fe} label={fl} /></span>
               <span style={{ flex: 1, fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 50%, transparent)' }}>{fl}</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', fontWeight: 600 }}>{day.high}°</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', marginLeft: 8 }}>{day.low}°</span>

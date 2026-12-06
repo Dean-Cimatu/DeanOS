@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { AppIcon } from '../../components/os/AppIcon'
 import { mobileApps } from '../data/mobileAppRegistry'
 import { useMobileStore } from '../store/mobileStore'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 export const MobileAppHeader = ({ appId }: { appId: string }) => {
   const app = mobileApps.find(a => a.id === appId)
@@ -62,7 +63,7 @@ export const MobileAppHeader = ({ appId }: { appId: string }) => {
           WebkitTapHighlightColor: 'transparent',
         }}
       >
-        ✕
+        <PixelIcon name="close" label="Close" />
       </button>
       </div>
     </div>

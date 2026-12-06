@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import type { Components } from 'react-markdown'
 import { FILE_CONTENTS } from '../../../data/fileContents'
+import { AppIcon } from '../../../components/os/AppIcon'
+import { PixelIcon } from '../../../components/os/PixelIcon'
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -11,20 +13,20 @@ interface FolderEntry { name: string; icon: string; files: FileEntry[] }
 
 const fileFolders: FolderEntry[] = [
   {
-    name: 'DeanOS', icon: '🖥️',
-    files: [{ name: 'DeanOS.md', key: 'DeanOS.md', icon: '📄' }],
+    name: 'DeanOS', icon: 'folder',
+    files: [{ name: 'DeanOS.md', key: 'DeanOS.md', icon: 'document' }],
   },
   {
-    name: 'StudyBuddy', icon: '📚',
-    files: [{ name: 'StudyBuddy.md', key: 'StudyBuddy.md', icon: '📄' }],
+    name: 'StudyBuddy', icon: 'folder',
+    files: [{ name: 'StudyBuddy.md', key: 'StudyBuddy.md', icon: 'document' }],
   },
   {
-    name: 'DesignPatternCLI', icon: '⚙️',
-    files: [{ name: 'DesignPatternCLI.md', key: 'DesignPatternCLI.md', icon: '📄' }],
+    name: 'DesignPatternCLI', icon: 'folder',
+    files: [{ name: 'DesignPatternCLI.md', key: 'DesignPatternCLI.md', icon: 'document' }],
   },
   {
-    name: 'Resume', icon: '📋',
-    files: [{ name: 'resume.txt', key: 'resume.txt', icon: '📝' }],
+    name: 'Resume', icon: 'folder',
+    files: [{ name: 'resume.txt', key: 'resume.txt', icon: 'document' }],
   },
 ]
 
@@ -154,7 +156,7 @@ const Row = ({
       WebkitTapHighlightColor: 'transparent',
     }}
   >
-    <span style={{ fontSize: 'var(--text-2xl)', flexShrink: 0 }}>{icon}</span>
+    <AppIcon iconId={icon} size={32} />
     <div style={{ flex: 1, minWidth: 0 }}>
       <p style={{
         color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600,
@@ -174,7 +176,7 @@ const Row = ({
         </p>
       )}
     </div>
-    <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xl)', flexShrink: 0 }}>›</span>
+    <span style={{ color: 'var(--color-muted)', flexShrink: 0, display: 'flex' }}><PixelIcon name="forward" /></span>
   </motion.div>
 )
 

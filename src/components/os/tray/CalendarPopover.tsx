@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useClickOutside } from '../../../hooks/useClickOutside'
+import { PixelIcon } from '../PixelIcon'
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
@@ -13,11 +14,15 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
   const ref = useRef<HTMLDivElement>(null)
   useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
 
-  const year = date.getFullYear()
-  const month = date.getMonth()
-  const today = date.getDate()
+  // Which month is on show, as an offset from the current one
+  const [offset, setOffset] = useState(0)
+  const view = new Date(date.getFullYear(), date.getMonth() + offset, 1)
+  const year = view.getFullYear()
+  const month = view.getMonth()
+  // Only highlight today when the current month is on show
+  const today = offset === 0 ? date.getDate() : -1
 
-  const monthName = date.toLocaleString('default', { month: 'long' })
+  const monthName = view.toLocaleString('default', { month: 'long' })
 
   // First weekday of the month (0 = Sun)
   const firstDow = new Date(year, month, 1).getDay()
@@ -69,8 +74,10 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
         <button className="hv-fg"
           style={{
       '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
+          aria-label="Previous month"
+          onClick={() => setOffset(o => o - 1)}
         >
-          ‹
+          <PixelIcon name="back" />
         </button>
         <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700 }}>
           {monthName} {year}
@@ -78,8 +85,10 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
         <button className="hv-fg"
           style={{
       '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
+          aria-label="Next month"
+          onClick={() => setOffset(o => o + 1)}
         >
-          ›
+          <PixelIcon name="forward" />
         </button>
       </div>
 

@@ -133,19 +133,19 @@ export default function Desktop() {
             onClose={() => setDesktopCtx(null)}
             items={[
               {
-                label: 'Change Wallpaper', icon: '🖼️',
+                label: 'Change wallpaper', icon: 'photos',
                 onClick: () => addNotification({ type: 'info', title: 'Wallpaper', message: 'Open Settings to change the wallpaper.' }),
               },
               {
-                label: 'Refresh Desktop', icon: '↺',
+                label: 'Refresh desktop', icon: 'refresh',
                 onClick: () => addNotification({ type: 'success', title: 'Desktop refreshed', message: '' }),
               },
               { label: '', divider: true },
-              { label: 'Lock Screen', icon: '🔒', onClick: lock },
+              { label: 'Lock screen', icon: 'lock', onClick: lock },
               { label: '', divider: true },
-              { label: 'Log Out',      icon: '↩',  onClick: logout,   danger: true },
-              { label: 'Restart',      icon: '↺',  onClick: restart,  danger: false },
-              { label: 'Shut Down',    icon: '⏻',  onClick: shutdown, danger: true },
+              { label: 'Log out',      icon: 'logout', onClick: logout,   danger: true },
+              { label: 'Restart',      icon: 'refresh', onClick: restart,  danger: false },
+              { label: 'Shut down',    icon: 'power', onClick: shutdown, danger: true },
             ]}
           />
         )}

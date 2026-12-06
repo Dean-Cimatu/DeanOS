@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useMobileStore } from '../store/mobileStore'
 import { useSystemStore } from '../../store/systemStore'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 const TYPE_COLORS: Record<string, string> = {
   success: 'var(--color-green)',
@@ -117,7 +118,7 @@ export const MobileNotificationCentre = () => {
                   alignItems: 'center', justifyContent: 'center',
                   padding: '48px 0', gap: 12,
                 }}>
-                  <span style={{ fontSize: 'var(--text-4xl)' }}>🔔</span>
+                  <PixelIcon name="bell" size={48} />
                   <span style={{
                     color: 'var(--color-muted)', fontSize: 'var(--text-md)',
                     fontFamily: 'var(--font-ui)',

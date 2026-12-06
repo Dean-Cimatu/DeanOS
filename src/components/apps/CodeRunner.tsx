@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { PixelIcon } from '../os/PixelIcon'
 
 const INITIAL_CODE = `// hello_world.js — DeanOS v2.1.0
 // A simple greeting from the OS kernel.
@@ -158,9 +159,10 @@ export default function CodeRunner() {
             color: 'var(--color-blue)', fontSize: 'var(--text-xs)',
             cursor: 'pointer', fontFamily: 'var(--font-mono)',
             fontWeight: 600, transition: 'background var(--duration-fast)',
+            display: 'flex', alignItems: 'center', gap: '4px',
           }}
         >
-          ▶ Run
+          <PixelIcon name="play" /> Run
         </button>
       </div>
 
@@ -236,17 +238,17 @@ export default function CodeRunner() {
             style={{ flex: 1, overflowY: 'auto', padding: '10px 12px' }}
           >
             {!hasRun && (
-              <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)' }}>Press ▶ Run to execute</div>
+              <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)' }}>Press Run to see the output</div>
             )}
             {output.map((line, i) => (
               <div key={i} style={{
                 fontSize: 'var(--text-xs)', lineHeight: '18px',
-                color: line.type === 'error' ? 'var(--color-red)' : line.type === 'info' ? 'var(--color-yellow)' : 'var(--color-green)',
+                color: line.type === 'error' ? 'var(--color-red)' : line.type === 'info' ? 'var(--color-muted)' : 'var(--color-text)',
                 marginBottom: '2px', wordBreak: 'break-all',
               }}>
                 {line.type !== 'log' && (
-                  <span style={{ marginRight: '4px', opacity: 0.7 }}>
-                    {line.type === 'error' ? '✖' : 'ℹ'}
+                  <span style={{ marginRight: '4px', display: 'inline-block', verticalAlign: 'middle' }}>
+                    <PixelIcon name={line.type === 'error' ? 'close' : 'info'} label={line.type === 'error' ? 'Error' : 'Info'} />
                   </span>
                 )}
                 {line.text}

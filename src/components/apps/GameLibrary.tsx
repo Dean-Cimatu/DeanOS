@@ -1,5 +1,6 @@
 import { useWindowStore } from '../../store/windowStore'
 import { alpha } from '../../styles/color'
+import { AppIcon } from '../os/AppIcon'
 
 interface GameCard {
   id: string
@@ -7,8 +8,6 @@ interface GameCard {
   description: string
   tags: string[]
   engine: string
-  iconEmoji: string
-  color: string
   windowId: string
   windowTitle: string
   width: number
@@ -22,8 +21,6 @@ const GAMES: GameCard[] = [
     description: 'A pseudo-3D outrun-style racing game. Build in Pico-8.',
     tags: ['Pico-8', 'Lua', 'Pseudo-3D'],
     engine: 'Pico-8',
-    iconEmoji: '🏎️',
-    color: 'var(--color-yellow)',
     windowId: 'picoracer',
     windowTitle: 'Pico Racer',
     width: 640,
@@ -35,8 +32,6 @@ const GAMES: GameCard[] = [
     description: 'A top-down auto-attacking roguelike survivor. Built in Godot.',
     tags: ['Godot 4', 'GDScript', 'Roguelike'],
     engine: 'Godot 4',
-    iconEmoji: '⚔️',
-    color: 'var(--color-blue)',
     windowId: 'roguesurvivor',
     windowTitle: 'Rogue Survivor',
     width: 800,
@@ -98,9 +93,9 @@ export default function GameLibrary() {
             onClick={() => launch(game)}
             className="btn-reset hv-bd hv-tf hv-sh"
             style={{
-              '--bd': 'var(--color-raised)', '--bd-hover': game.color,
+              '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
               '--tf': 'none', '--tf-hover': 'translateY(-2px)',
-              '--sh': 'none', '--sh-hover': `0 8px 28px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 1px ${alpha(game.color, 27)}`,
+              '--sh': 'none', '--sh-hover': `0 8px 28px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 1px ${alpha('var(--color-blue)', 27)}`,
               backgroundColor: 'var(--color-surface)',
               borderWidth: '1px', borderStyle: 'solid',
               borderRadius: 'var(--radius-window)',
@@ -114,18 +109,17 @@ export default function GameLibrary() {
               backgroundColor: 'var(--color-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 'var(--text-4xl)', position: 'relative',
-              borderBottom: `2px solid ${alpha(game.color, 20)}`,
+              borderBottom: '1px solid var(--color-raised)',
             }}>
-              {game.iconEmoji}
-              {/* IN DEV badge */}
+              <AppIcon iconId={game.windowId} size={64} />
+              {/* In development badge */}
               <div style={{
                 position: 'absolute', top: '10px', right: '10px',
-                backgroundColor: 'var(--color-yellow)', color: 'var(--color-muted)',
+                backgroundColor: 'var(--color-yellow)', color: 'var(--color-bg)',
                 fontSize: 'var(--text-xs)', fontWeight: 700,
-                padding: '2px 8px', borderRadius: 'var(--radius-round)',
-                letterSpacing: '0.07em', fontFamily: 'var(--font-mono)',
+                padding: '2px 8px', borderRadius: 'var(--radius-control)',
               }}>
-                IN DEV
+                In development
               </div>
             </div>
 
@@ -164,10 +158,10 @@ export default function GameLibrary() {
                 Built with {game.engine}
               </span>
               <span style={{
-                fontSize: 'var(--text-xs)', color: game.color,
+                fontSize: 'var(--text-xs)', color: 'var(--color-muted)',
                 fontFamily: 'var(--font-mono)',
               }}>
-                Open ›
+                Play
               </span>
             </div>
           </button>

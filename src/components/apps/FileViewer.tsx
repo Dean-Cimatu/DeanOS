@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { FILE_CONTENTS } from '../../data/fileContents'
 import { useSystemStore } from '../../store/systemStore'
+import { AppIcon } from '../os/AppIcon'
 
 interface FileViewerProps {
   filename: string
@@ -115,7 +116,7 @@ export default function FileViewer({ filename }: FileViewerProps) {
       <div style={{ flex: 1, overflowY: 'auto', padding: '24px 28px' }}>
         {content === undefined ? (
           <div style={{ textAlign: 'center', paddingTop: '60px' }}>
-            <div style={{ fontSize: 'var(--text-3xl)', marginBottom: '16px' }}>📄</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><AppIcon iconId="document" size={48} /></div>
             <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-lg)', marginBottom: '8px' }}>File not found</div>
             <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)', fontFamily: 'var(--font-mono)' }}>
               {filename}
