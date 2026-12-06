@@ -138,29 +138,27 @@ export default function CodeRunner() {
         backgroundColor: 'var(--color-surface)', flexShrink: 0,
       }}>
         <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', flex: 1 }}>hello_world.js</span>
-        <button
+        <button className="hv-fg hv-bd"
           onClick={clearOutput}
           style={{
-            padding: '5px 12px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
-            background: 'transparent', color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+            '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-muted)',
+            padding: '5px 12px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid', 
+            background: 'transparent', fontSize: 'var(--text-xs)',
             cursor: 'pointer', fontFamily: 'var(--font-mono)',
             transition: 'color var(--duration-fast), border-color var(--duration-fast)',
           }}
-          onMouseEnter={e => { e.currentTarget.style.color = 'var(--color-text)'; e.currentTarget.style.borderColor = 'var(--color-muted)' }}
-          onMouseLeave={e => { e.currentTarget.style.color = 'var(--color-muted)'; e.currentTarget.style.borderColor = 'var(--color-raised)' }}
         >
           Clear
         </button>
-        <button
+        <button className="hv-bg"
           onClick={runCode}
           style={{
+            '--bg': 'color-mix(in srgb, var(--color-blue) 10%, transparent)', '--bg-hover': 'color-mix(in srgb, var(--color-blue) 20%, transparent)',
             padding: '5px 14px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-blue)',
-            background: 'color-mix(in srgb, var(--color-blue) 10%, transparent)', color: 'var(--color-blue)', fontSize: 'var(--text-xs)',
+            color: 'var(--color-blue)', fontSize: 'var(--text-xs)',
             cursor: 'pointer', fontFamily: 'var(--font-mono)',
             fontWeight: 600, transition: 'background var(--duration-fast)',
           }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--color-blue) 20%, transparent)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--color-blue) 10%, transparent)')}
         >
           ▶ Run
         </button>

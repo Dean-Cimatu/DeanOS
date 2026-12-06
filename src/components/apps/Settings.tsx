@@ -137,19 +137,20 @@ export default function Settings() {
             <button
               key={s.id}
               onClick={() => setSection(s.id)}
+              className="hv-bg hv-fg"
               style={{
+                '--bg': active ? 'var(--color-raised)' : 'transparent',
+                '--bg-hover': active ? 'var(--color-raised)' : 'var(--color-surface)',
+                '--fg': active ? 'var(--color-text)' : 'var(--color-muted)',
+                '--fg-hover': 'var(--color-text)',
                 display: 'flex', alignItems: 'center', gap: '10px',
                 padding: '9px 12px',
-                borderRadius: active ? '0 7px 7px 0' : '7px',
+                borderRadius: active ? '0 var(--radius-window) var(--radius-window) 0' : 'var(--radius-window)',
                 border: 'none',
                 borderLeft: active ? '2px solid var(--color-blue)' : '2px solid transparent',
-                background: active ? 'var(--color-raised)' : 'transparent',
-                color: active ? 'var(--color-text)' : 'var(--color-muted)',
                 fontSize: 'var(--text-base)', cursor: 'pointer', width: '100%', textAlign: 'left',
-                fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
+                fontFamily: 'var(--font-ui)',
               }}
-              onMouseEnter={e => { if (!active) { e.currentTarget.style.background = 'var(--color-surface)'; e.currentTarget.style.color = 'var(--color-text)' } }}
-              onMouseLeave={e => { if (!active) { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--color-muted)' } }}
             >
               {ICONS[s.id]}
               {s.label}
@@ -268,18 +269,16 @@ export default function Settings() {
                   { label: 'Deep Ocean', preview: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-raised) 30%, var(--color-blue) 65%, var(--color-blue) 100%)', desc: 'Pacific blue' },
                   { label: 'Desert Dusk', preview: 'linear-gradient(180deg, var(--color-raised) 0%, var(--color-blue) 30%, var(--color-yellow) 65%, var(--color-yellow) 100%)', desc: 'Sahara at golden hour' },
                 ].map(w => (
-                  <div
+                  <div className="hv-op"
                     key={w.label}
                     onClick={() => notify('info', 'Photos coming soon', 'Upload your own photos in a future update.')}
                     style={{
+                      '--op': '0.75', '--op-hover': '1',
                       cursor: 'pointer', borderRadius: 'var(--radius-window)', overflow: 'hidden',
                       border: '2px solid var(--color-raised)',
-                      opacity: 0.75,
                       transition: 'opacity var(--duration-fast), border-color var(--duration-fast)',
                       position: 'relative',
                     }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = '1'; (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-raised)' }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = '0.75'; (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-raised)' }}
                   >
                     <div style={{ width: 120, height: 80, background: w.preview, position: 'relative' }}>
                       <div style={{
@@ -333,16 +332,15 @@ export default function Settings() {
                   <div style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', marginBottom: '2px' }}>Check for updates</div>
                   <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>You are on the latest release</div>
                 </div>
-                <button
+                <button className="hv-bg"
                   onClick={() => notify('success', 'Up to date', 'You are on the latest version (v2.1.0).')}
                   style={{
+                    '--bg': `color-mix(in srgb, var(--color-blue) 8%, transparent)`, '--bg-hover': `color-mix(in srgb, var(--color-blue) 18%, transparent)`,
                     padding: '7px 16px', borderRadius: 'var(--radius-window)', border: `1px solid ${accentColor}`,
-                    background: `color-mix(in srgb, var(--color-blue) 8%, transparent)`, color: accentColor,
+                    color: accentColor,
                     fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
                     fontWeight: 500, whiteSpace: 'nowrap', flexShrink: 0, transition: 'background var(--duration-fast)',
                   }}
-                  onMouseEnter={e => (e.currentTarget.style.background = `color-mix(in srgb, var(--color-blue) 18%, transparent)`)}
-                  onMouseLeave={e => (e.currentTarget.style.background = `color-mix(in srgb, var(--color-blue) 8%, transparent)`)}
                 >
                   Check now
                 </button>
@@ -353,16 +351,15 @@ export default function Settings() {
                   <div style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', marginBottom: '2px' }}>Reset all settings</div>
                   <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>Restore defaults: Aurora wallpaper, blue accent, medium font</div>
                 </div>
-                <button
+                <button className="hv-bg"
                   onClick={() => { reset(); notify('warning', 'Settings reset', 'All settings restored to defaults.') }}
                   style={{
+                    '--bg': 'color-mix(in srgb, var(--color-red) 8%, transparent)', '--bg-hover': 'color-mix(in srgb, var(--color-red) 18%, transparent)',
                     padding: '7px 16px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-red)',
-                    background: 'color-mix(in srgb, var(--color-red) 8%, transparent)', color: 'var(--color-red)',
+                    color: 'var(--color-red)',
                     fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
                     fontWeight: 500, whiteSpace: 'nowrap', flexShrink: 0, transition: 'background var(--duration-fast)',
                   }}
-                  onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--color-red) 18%, transparent)')}
-                  onMouseLeave={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--color-red) 8%, transparent)')}
                 >
                   Reset
                 </button>
@@ -457,16 +454,16 @@ export default function Settings() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="hv-bd hv-fg"
                   style={{
+                    '--bd': 'var(--color-raised)', '--bd-hover': accentColor,
+                    '--fg': 'var(--color-text)', '--fg-hover': accentColor,
                     display: 'flex', alignItems: 'center', gap: '8px',
                     padding: '9px 16px', borderRadius: 'var(--radius-window)',
-                    border: `1px solid var(--color-raised)`, backgroundColor: 'var(--color-surface)',
-                    color: 'var(--color-text)', textDecoration: 'none',
+                    borderWidth: '1px', borderStyle: 'solid', backgroundColor: 'var(--color-surface)',
+                    textDecoration: 'none',
                     fontSize: 'var(--text-base)', fontFamily: 'var(--font-ui)',
-                    transition: 'border-color var(--duration-fast), color var(--duration-fast)',
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = accentColor; e.currentTarget.style.color = accentColor }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--color-raised)'; e.currentTarget.style.color = 'var(--color-text)' }}
                 >
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>{icon}</span>
                   {label}

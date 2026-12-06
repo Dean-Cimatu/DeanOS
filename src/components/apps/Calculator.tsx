@@ -288,12 +288,12 @@ export default function Calculator() {
         gap: '6px', padding: '8px 10px 10px',
       }}>
         {BUTTONS.map(btn => (
-          <button
+          <button className="hv-bg"
             key={btn.label}
             onClick={() => dispatch(btn.action)}
             style={{
+              '--bg': BG[btn.variant], '--bg-hover': BG_HOVER[btn.variant],
               gridColumn: btn.colSpan ? `span ${btn.colSpan}` : undefined,
-              backgroundColor: BG[btn.variant],
               color: FG[btn.variant],
               border: 'none', borderRadius: 'var(--radius-window)',
               fontSize: 'var(--text-xl)',
@@ -303,8 +303,6 @@ export default function Calculator() {
               transition: 'background-color var(--duration-fast), transform var(--duration-fast)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = BG_HOVER[btn.variant])}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = BG[btn.variant])}
             onMouseDown={e => { e.currentTarget.style.transform = 'scale(0.95)' }}
             onMouseUp={e => { e.currentTarget.style.transform = 'scale(1)' }}
           >

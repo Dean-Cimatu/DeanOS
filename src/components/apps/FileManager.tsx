@@ -95,10 +95,10 @@ export default function FileManager() {
   }
 
   const btn = (active: boolean): React.CSSProperties => ({
-    background: 'none', border: 'none', borderRadius: 'var(--radius-window)',
+    '--bg': 'transparent', '--bg-hover': active ? 'var(--color-raised)' : 'transparent',
+    border: 'none', borderRadius: 'var(--radius-window)',
     padding: '5px 8px', cursor: active ? 'pointer' : 'default',
     color: active ? 'var(--color-text)' : 'var(--color-muted)', fontSize: 'var(--text-md)',
-    transition: 'background var(--duration-fast)',
   })
 
   return (
@@ -111,19 +111,13 @@ export default function FileManager() {
         flexShrink: 0,
       }}>
         {/* Nav buttons */}
-        <button style={btn(canBack)} onClick={goBack}
-          onMouseEnter={e => { if (canBack) e.currentTarget.style.background = 'var(--color-raised)' }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'none' }}>
+        <button className="hv-bg" style={btn(canBack)} onClick={goBack}>
           ‹
         </button>
-        <button style={btn(canFwd)} onClick={goFwd}
-          onMouseEnter={e => { if (canFwd) e.currentTarget.style.background = 'var(--color-raised)' }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'none' }}>
+        <button className="hv-bg" style={btn(canFwd)} onClick={goFwd}>
           ›
         </button>
-        <button style={btn(dir !== '/home')} onClick={() => navigate('/home')}
-          onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)' }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'none' }}>
+        <button className="hv-bg" style={btn(dir !== '/home')} onClick={() => navigate('/home')}>
           ⌂
         </button>
 
@@ -168,16 +162,14 @@ export default function FileManager() {
             Places
           </div>
           {PLACES.map(p => (
-            <button key={p.path} onClick={() => navigate(p.path)} style={{
+            <button className="hv-bg" key={p.path} onClick={() => navigate(p.path)} style={{
+              '--bg': dir === p.path ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
               display: 'flex', alignItems: 'center', gap: '9px',
               padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
-              background: dir === p.path ? 'var(--color-raised)' : 'transparent',
               color: dir === p.path ? 'var(--color-blue)' : 'var(--color-text)',
               fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
               fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
             }}
-              onMouseEnter={e => { if (dir !== p.path) e.currentTarget.style.background = 'var(--color-raised)' }}
-              onMouseLeave={e => { if (dir !== p.path) e.currentTarget.style.background = 'transparent' }}
             >
               <AppIcon iconId={p.iconId} size={20} />
               {p.label}
@@ -198,20 +190,18 @@ export default function FileManager() {
           {view === 'grid' ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignContent: 'start' }}>
               {files.map(f => (
-                <div
+                <div className="hv-bg"
                   key={f.name}
                   onClick={() => setSelected(f.name)}
                   onDoubleClick={() => handleDoubleClick(f)}
                   style={{
+                    '--bg': selected === f.name ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent', '--bg-hover': selected === f.name ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'color-mix(in srgb, var(--color-text) 4%, transparent)',
                     display: 'flex', flexDirection: 'column', alignItems: 'center',
                     gap: '6px', padding: '10px 8px', borderRadius: 'var(--radius-window)',
                     width: 84, cursor: 'default', userSelect: 'none',
-                    backgroundColor: selected === f.name ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent',
                     border: selected === f.name ? '1px solid color-mix(in srgb, var(--color-blue) 30%, transparent)' : '1px solid transparent',
                     transition: 'background var(--duration-fast)',
                   }}
-                  onMouseEnter={e => { if (selected !== f.name) e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--color-text) 4%, transparent)' }}
-                  onMouseLeave={e => { if (selected !== f.name) e.currentTarget.style.backgroundColor = 'transparent' }}
                 >
                   <AppIcon iconId={f.isDir ? 'folder' : 'document'} size={40} />
                   <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text)', textAlign: 'center', wordBreak: 'break-word', lineHeight: 1.3 }}>
@@ -238,17 +228,15 @@ export default function FileManager() {
               </thead>
               <tbody>
                 {files.map(f => (
-                  <tr
+                  <tr className="hv-bg"
                     key={f.name}
                     onClick={() => setSelected(f.name)}
                     onDoubleClick={() => handleDoubleClick(f)}
                     style={{
+                      '--bg': selected === f.name ? 'color-mix(in srgb, var(--color-blue) 10%, transparent)' : 'transparent', '--bg-hover': selected === f.name ? 'color-mix(in srgb, var(--color-blue) 10%, transparent)' : 'color-mix(in srgb, var(--color-text) 3%, transparent)',
                       cursor: 'default', userSelect: 'none',
-                      backgroundColor: selected === f.name ? 'color-mix(in srgb, var(--color-blue) 10%, transparent)' : 'transparent',
                       transition: 'background var(--duration-fast)',
                     }}
-                    onMouseEnter={e => { if (selected !== f.name) (e.currentTarget as HTMLElement).style.backgroundColor = 'color-mix(in srgb, var(--color-text) 3%, transparent)' }}
-                    onMouseLeave={e => { if (selected !== f.name) (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent' }}
                   >
                     <td style={{ padding: '7px 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <AppIcon iconId={f.isDir ? 'folder' : 'document'} size={20} />

@@ -13,28 +13,32 @@
  * element only opts into what it changes.
  */
 
-.hv-bg { background: var(--bg); transition: background var(--duration-fast); }
+/* One transition rule for all of them, so combining classes keeps every one */
+[class*="hv-"] {
+  transition-property: background, color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--duration-fast);
+}
+
+.hv-bg { background: var(--bg); }
 .hv-bg:hover, .hv-bg:focus-visible { background: var(--bg-hover, var(--bg)); }
 
-.hv-fg { color: var(--fg); transition: color var(--duration-fast); }
+.hv-fg { color: var(--fg); }
 .hv-fg:hover, .hv-fg:focus-visible { color: var(--fg-hover, var(--fg)); }
 
-.hv-bd { border-color: var(--bd); transition: border-color var(--duration-fast); }
+.hv-bd { border-color: var(--bd); }
 .hv-bd:hover, .hv-bd:focus-visible { border-color: var(--bd-hover, var(--bd)); }
 
-.hv-op { opacity: var(--op); transition: opacity var(--duration-fast); }
+.hv-op { opacity: var(--op); }
 .hv-op:hover, .hv-op:focus-visible { opacity: var(--op-hover, var(--op)); }
 
-.hv-sh { box-shadow: var(--sh); transition: box-shadow var(--duration-fast); }
+.hv-sh { box-shadow: var(--sh); }
 .hv-sh:hover, .hv-sh:focus-visible { box-shadow: var(--sh-hover, var(--sh)); }
 
-.hv-tf { transform: var(--tf, none); transition: transform var(--duration-fast); }
+.hv-tf { transform: var(--tf, none); }
 .hv-tf:hover, .hv-tf:focus-visible { transform: var(--tf-hover, var(--tf, none)); }
 
 .hv-underline:hover, .hv-underline:focus-visible { text-decoration: underline; }
 
-/* Several hv-* on one element: keep every transition, not just the last */
-.hv-bg.hv-fg { transition: background var(--duration-fast), color var(--duration-fast); }
-.hv-bg.hv-bd { transition: background var(--duration-fast), border-color var(--duration-fast); }
-.hv-fg.hv-bd { transition: color var(--duration-fast), border-color var(--duration-fast); }
-.hv-bg.hv-fg.hv-bd { transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast); }
+/* A small squeeze while a button is held down */
+.hv-press:active:not(:disabled) { transform: scale(0.92); }
+

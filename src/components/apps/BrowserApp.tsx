@@ -131,34 +131,14 @@ interface NavButtonProps {
 }
 
 function NavButton({ onClick, disabled, title, children }: NavButtonProps) {
-  const ref = useRef<HTMLButtonElement>(null)
-
-  const handleMouseDown = () => {
-    if (!disabled && ref.current) ref.current.style.transform = 'scale(0.92)'
-  }
-  const handleMouseUp = () => {
-    if (ref.current) ref.current.style.transform = 'scale(1)'
-  }
-  const handleMouseEnter = () => {
-    if (!disabled && ref.current) ref.current.style.backgroundColor = 'var(--color-raised)'
-  }
-  const handleMouseLeave = () => {
-    if (ref.current) {
-      ref.current.style.backgroundColor = 'transparent'
-      ref.current.style.transform = 'scale(1)'
-    }
-  }
-
   return (
     <button
-      ref={ref}
-      onClick={disabled ? undefined : onClick}
+      className="hv-bg hv-press"
+      onClick={onClick}
+      disabled={disabled}
       title={title}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
       style={{
+        '--bg': 'transparent', '--bg-hover': disabled ? 'transparent' : 'var(--color-raised)',
         width: '32px',
         height: '32px',
         display: 'flex',
@@ -166,12 +146,10 @@ function NavButton({ onClick, disabled, title, children }: NavButtonProps) {
         justifyContent: 'center',
         borderRadius: 'var(--radius-window)',
         border: 'none',
-        backgroundColor: 'transparent',
         color: disabled ? 'var(--color-muted)' : 'var(--color-blue)',
         cursor: disabled ? 'default' : 'pointer',
         fontSize: 'var(--text-lg)',
         flexShrink: 0,
-        transition: 'background-color var(--duration-fast), transform var(--duration-fast)',
       }}
     >
       {children}

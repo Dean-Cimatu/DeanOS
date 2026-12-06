@@ -51,23 +51,16 @@ export default function FileViewer({ filename }: FileViewerProps) {
   }
 
   const toolbarBtn = (label: string, onClick: () => void, title?: string): React.ReactNode => (
-    <button
+    <button className="hv-fg hv-bd"
       key={label}
       onClick={onClick}
       title={title}
       style={{
-        background: 'none', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-control)',
-        color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)',
+        '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
+        background: 'none', borderWidth: '1px', borderStyle: 'solid', borderRadius: 'var(--radius-control)',
+        fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)',
         padding: '3px 9px', cursor: 'pointer', transition: 'color var(--duration-fast), border-color var(--duration-fast)',
         lineHeight: 1.5,
-      }}
-      onMouseEnter={e => {
-        e.currentTarget.style.color = 'var(--color-text)'
-        e.currentTarget.style.borderColor = 'var(--color-blue)'
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.color = 'var(--color-muted)'
-        e.currentTarget.style.borderColor = 'var(--color-raised)'
       }}
     >
       {label}
@@ -185,9 +178,8 @@ export default function FileViewer({ filename }: FileViewerProps) {
                 ),
                 hr: () => <hr style={{ border: 'none', borderTop: '1px solid var(--color-raised)', margin: '1.4em 0' }} />,
                 a: ({ children, href }) => (
-                  <a href={href} style={{ color: 'var(--color-blue)', textDecoration: 'none' }}
-                    onMouseEnter={e => (e.currentTarget.style.textDecoration = 'underline')}
-                    onMouseLeave={e => (e.currentTarget.style.textDecoration = 'none')}
+                  <a className="hv-underline" href={href} style={{
+       color: 'var(--color-blue)', }}
                   >{children}</a>
                 ),
               }}

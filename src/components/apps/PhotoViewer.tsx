@@ -106,15 +106,14 @@ export default function PhotoViewer() {
             </div>
           </div>
 
-          <button
+          <button className="hv-bd"
             onClick={() => setSelected(null)}
             style={{
-              padding: '8px 20px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
+              '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
+              padding: '8px 20px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid', 
               background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 'var(--text-base)',
               cursor: 'pointer', fontFamily: 'var(--font-ui)',
             }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--color-blue)')}
-            onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--color-raised)')}
           >
             ← Back to gallery
           </button>
@@ -133,22 +132,12 @@ export default function PhotoViewer() {
             <div
               key={photo.id}
               onClick={() => setSelected(photo)}
+              className="hv-tf hv-sh"
               style={{
+                '--tf': 'none', '--tf-hover': 'translateY(-2px)',
+                '--sh': 'none', '--sh-hover': 'var(--shadow-menu)',
                 borderRadius: 'var(--radius-window)', overflow: 'hidden', cursor: 'pointer',
                 border: '1px solid var(--color-raised)',
-                transition: 'transform var(--duration-fast), box-shadow var(--duration-fast), border-color var(--duration-fast)',
-              }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'translateY(-2px)'
-                el.style.boxShadow = '0 12px 32px color-mix(in srgb, var(--color-shadow) 50%, transparent)'
-                el.style.borderColor = 'var(--color-raised)'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'none'
-                el.style.boxShadow = 'none'
-                el.style.borderColor = 'var(--color-raised)'
               }}
             >
               {/* Thumbnail */}

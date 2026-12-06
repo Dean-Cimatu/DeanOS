@@ -115,7 +115,7 @@ export default function StartMenu() {
         width: 540, height: menuH,
         backgroundColor: 'var(--color-surface)',
         border: '1px solid var(--color-raised)',
-        borderRadius: '12px 12px 0 0',
+        borderRadius: 'var(--radius-window) var(--radius-window) 0 0',
         boxShadow: '0 -12px 48px color-mix(in srgb, var(--color-shadow) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-text) 4%, transparent)',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden', zIndex: 2000,

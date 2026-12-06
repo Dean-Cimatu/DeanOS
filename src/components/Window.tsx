@@ -98,7 +98,7 @@ export default function Window({ id, windowData }: WindowProps) {
         left: windowData.x, top: windowData.y,
         width: windowData.width, height: windowData.height,
         zIndex: windowData.zIndex,
-        borderRadius: windowData.maximised ? '0' : '10px',
+        borderRadius: windowData.maximised ? '0' : 'var(--radius-window)',
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
         boxShadow: '0 20px 60px color-mix(in srgb, var(--color-shadow) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-text) 6%, transparent)',

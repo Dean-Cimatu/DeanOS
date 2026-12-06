@@ -30,18 +30,17 @@ export default function MusicPlayer() {
         </div>
 
         {/* Right: Spotify link */}
-        <a
+        <a className="hv-op"
           href={PLAYLIST_URL}
           target="_blank"
           rel="noopener noreferrer"
           style={{
+            '--op': '0.8', '--op-hover': '1',
             display: 'flex', alignItems: 'center', gap: 5,
             fontSize: 'var(--text-xs)', color: 'var(--color-green)',
             textDecoration: 'none', fontFamily: 'var(--font-mono)',
-            opacity: 0.8, transition: 'opacity var(--duration-fast)',
+            transition: 'opacity var(--duration-fast)',
           }}
-          onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
-          onMouseLeave={e => (e.currentTarget.style.opacity = '0.8')}
         >
           {/* Spotify logo mark */}
           <svg width="12" height="12" viewBox="0 0 168 168" fill="var(--color-green)">

@@ -96,25 +96,16 @@ export default function GameLibrary() {
           <div
             key={game.id}
             onClick={() => launch(game)}
+            className="hv-bd hv-tf hv-sh"
             style={{
+              '--bd': 'var(--color-raised)', '--bd-hover': game.color,
+              '--tf': 'none', '--tf-hover': 'translateY(-2px)',
+              '--sh': 'none', '--sh-hover': `0 8px 28px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 1px ${alpha(game.color, 27)}`,
               backgroundColor: 'var(--color-surface)',
-              border: '1px solid var(--color-raised)',
+              borderWidth: '1px', borderStyle: 'solid',
               borderRadius: 'var(--radius-window)',
               overflow: 'hidden',
               cursor: 'pointer',
-              transition: 'border-color var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast)',
-            }}
-            onMouseEnter={e => {
-              const el = e.currentTarget as HTMLElement
-              el.style.borderColor = game.color
-              el.style.transform = 'translateY(-2px)'
-              el.style.boxShadow = `0 8px 28px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 1px ${alpha(game.color, 27)}`
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget as HTMLElement
-              el.style.borderColor = 'var(--color-raised)'
-              el.style.transform = 'none'
-              el.style.boxShadow = 'none'
             }}
           >
             {/* Banner */}
