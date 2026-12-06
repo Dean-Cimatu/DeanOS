@@ -17,25 +17,12 @@ import { NotificationCentre } from './os/NotificationCentre'
 import ToastContainer from './os/ToastContainer'
 import { ContextMenu } from './os/ContextMenu'
 import Screensaver from './os/Screensaver'
-
-const WALLPAPERS: Record<string, string> = {
-  aurora: [
-    'radial-gradient(ellipse 80% 50% at 16% 24%, color-mix(in srgb, var(--color-blue) 22%, transparent) 0%, transparent 55%)',
-    'radial-gradient(ellipse 60% 44% at 83% 72%, color-mix(in srgb, var(--color-blue) 18%, transparent) 0%, transparent 50%)',
-    'radial-gradient(ellipse 50% 35% at 50% 105%, color-mix(in srgb, var(--color-blue) 25%, transparent) 0%, transparent 40%)',
-    'linear-gradient(165deg, var(--color-shadow) 0%, var(--color-bg) 48%, var(--color-bg) 100%)',
-  ].join(', '),
-  grid: [
-    'repeating-linear-gradient(0deg, transparent, transparent 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 40px)',
-    'repeating-linear-gradient(90deg, transparent, transparent 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 40px)',
-    'linear-gradient(155deg, var(--color-shadow) 0%, var(--color-bg) 100%)',
-  ].join(', '),
-  minimal: 'linear-gradient(160deg, var(--color-bg) 0%, var(--color-bg) 55%, var(--color-bg) 100%)',
-}
+import { useWallpaper } from '../lib/wallpaper'
 
 export default function Desktop() {
   const windows = useWindowStore(s => s.windows)
   const wallpaper = useSettingsStore(s => s.wallpaper)
+  const wallpaperStyle = useWallpaper(wallpaper)
   const loggedIn = useSystemStore(s => s.loggedIn)
   const screensaver = useSystemStore(s => s.screensaver)
   const { addNotification, lock, logout, shutdown, restart } = useSystemStore()
@@ -81,7 +68,7 @@ export default function Desktop() {
       {/* Desktop area */}
       <div
         style={{
-          flex: 1, background: WALLPAPERS[wallpaper] ?? WALLPAPERS.aurora,
+          flex: 1, ...wallpaperStyle,
           position: 'relative', overflow: 'hidden',
         }}
         onMouseDown={e => { if (e.target === e.currentTarget) setDesktopCtx(null) }}

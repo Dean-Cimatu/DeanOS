@@ -3,8 +3,11 @@ import { motion } from 'framer-motion'
 import { useMobileStore } from '../store/mobileStore'
 import { useWeather, describeCode } from '../../hooks/useWeather'
 import { PixelIcon } from '../../components/os/PixelIcon'
+import { useWallpaper } from '../../lib/wallpaper'
+import { useSettingsStore } from '../../store/settingsStore'
 
 export const MobileLockScreen = () => {
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const [now, setNow] = useState(new Date())
   const [unlocking, setUnlocking] = useState(false)
   const { data: weather, loading: weatherLoading } = useWeather()
@@ -56,19 +59,6 @@ export const MobileLockScreen = () => {
   return (
     <>
       <style>{`
-        @keyframes aurora1 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          50% { transform: translate(8%, -12%) scale(1.15); }
-        }
-        @keyframes aurora2 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          50% { transform: translate(-10%, 8%) scale(1.2); }
-        }
-        @keyframes aurora3 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          33% { transform: translate(6%, 10%) scale(1.1); }
-          66% { transform: translate(-8%, -6%) scale(1.18); }
-        }
         @keyframes pulse {
           0%, 100% { opacity: 0.4; }
           50% { opacity: 0.15; }
@@ -93,23 +83,7 @@ export const MobileLockScreen = () => {
         onMouseUp={onMouseUp}
       >
         {/* Wallpaper */}
-        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, background: 'var(--color-bg)' }}>
-          <div style={{
-            position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.6,
-            background: 'radial-gradient(ellipse 70% 60% at 30% 40%, color-mix(in srgb, var(--color-blue) 13%, transparent) 0%, transparent 70%)',
-            animation: 'aurora1 12s ease-in-out infinite',
-          }} />
-          <div style={{
-            position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.5,
-            background: 'radial-gradient(ellipse 60% 70% at 75% 60%, color-mix(in srgb, var(--color-raised) 53%, transparent) 0%, color-mix(in srgb, var(--color-blue) 7%, transparent) 40%, transparent 70%)',
-            animation: 'aurora2 16s ease-in-out infinite',
-          }} />
-          <div style={{
-            position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.4,
-            background: 'radial-gradient(ellipse 80% 50% at 50% 80%, color-mix(in srgb, var(--color-surface) 80%, transparent) 0%, color-mix(in srgb, var(--color-blue) 4%, transparent) 50%, transparent 75%)',
-            animation: 'aurora3 20s ease-in-out infinite',
-          }} />
-        </div>
+        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, ...wallpaperStyle }} />
 
         {/* Overlay */}
         <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, background: 'color-mix(in srgb, var(--color-shadow) 25%, transparent)' }} />

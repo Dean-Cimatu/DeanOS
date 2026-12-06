@@ -4,8 +4,11 @@ import { MobileStatusBar } from './MobileStatusBar'
 import { MobileAppIcon } from './MobileAppIcon'
 import { mobileApps, dockApps } from '../data/mobileAppRegistry'
 import { useMobileStore } from '../store/mobileStore'
+import { useWallpaper } from '../../lib/wallpaper'
+import { useSettingsStore } from '../../store/settingsStore'
 
 export const MobileHomeScreen = () => {
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const dockAppList = dockApps
     .map(id => mobileApps.find(a => a.id === id))
     .filter(Boolean) as typeof mobileApps
@@ -34,10 +37,7 @@ export const MobileHomeScreen = () => {
         position: 'absolute',
         top: 0, right: 0, bottom: 0, left: 0,
         zIndex: 0,
-        background: [
-          'radial-gradient(ellipse at 30% 20%, var(--color-raised) 0%, var(--color-bg) 60%)',
-          'radial-gradient(ellipse at 70% 80%, var(--color-surface) 0%, transparent 50%)',
-        ].join(', '),
+        ...wallpaperStyle,
       }} />
 
       {/* Top scrim — keeps iOS status bar text (time, battery, signal) legible

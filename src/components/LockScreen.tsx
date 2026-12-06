@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore } from '../store/systemStore'
 import { playErrorPing, playStartupChime } from '../lib/sounds'
+import { useWallpaper } from '../lib/wallpaper'
+import { useSettingsStore } from '../store/settingsStore'
 
 const PASSWORD = 'password'
 
@@ -15,6 +17,7 @@ function useClock() {
 }
 
 export default function LockScreen() {
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const { unlock, logout, shutdown, restart } = useSystemStore()
 
   const [password, setPassword] = useState('')
@@ -51,19 +54,12 @@ export default function LockScreen() {
     <div
       style={{
         position: 'fixed', inset: 0,
-        background: `
-          radial-gradient(ellipse 140% 90% at 50% 110%, color-mix(in srgb, var(--color-raised) 90%, transparent) 0%, transparent 55%),
-          radial-gradient(ellipse 80% 60% at 15% 40%, color-mix(in srgb, var(--color-raised) 35%, transparent) 0%, transparent 50%),
-          radial-gradient(ellipse 60% 70% at 85% 25%, color-mix(in srgb, var(--color-raised) 40%, transparent) 0%, transparent 55%),
-          linear-gradient(170deg, var(--color-bg) 0%, var(--color-bg) 40%, var(--color-surface) 100%)
-        `,
+        ...wallpaperStyle,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center',
         fontFamily: 'var(--font-ui)',
         overflow: 'hidden',
         userSelect: 'none',
-        // Blur effect to show "something is behind" like a real lock screen
-        backdropFilter: 'blur(0px)',
       }}
     >
       {/* Vignette */}

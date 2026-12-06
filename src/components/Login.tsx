@@ -3,6 +3,8 @@ import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore } from '../store/systemStore'
 import { unlockAudio, playErrorPing, playStartupChime } from '../lib/sounds'
 import { type ReactNode } from 'react'
+import { useWallpaper } from '../lib/wallpaper'
+import { useSettingsStore } from '../store/settingsStore'
 
 const PASSWORD = 'password'
 
@@ -92,6 +94,7 @@ function BarBtn({ children, title, danger = false, onClick }: {
 // ── Component ──────────────────────────────────────────────────────────────────
 
 export default function Login() {
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const { setLoggedIn, shutdown, restart } = useSystemStore()
 
   const [password, setPassword] = useState('')
@@ -168,13 +171,7 @@ export default function Login() {
       onKeyDown={unlockAudio}
       style={{
         position: 'fixed', inset: 0,
-        // Mint-like wallpaper: deep, atmospheric, slightly colourful
-        background: [
-          'radial-gradient(ellipse 130% 70% at 50% 110%, color-mix(in srgb, var(--color-raised) 55%, transparent) 0%, transparent 55%)',
-          'radial-gradient(ellipse 90% 60% at 8% 30%, color-mix(in srgb, var(--color-raised) 20%, transparent) 0%, transparent 50%)',
-          'radial-gradient(ellipse 70% 60% at 92% 18%, color-mix(in srgb, var(--color-blue) 15%, transparent) 0%, transparent 55%)',
-          'linear-gradient(170deg, var(--color-shadow) 0%, var(--color-bg) 42%, var(--color-bg) 100%)',
-        ].join(', '),
+        ...wallpaperStyle,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center',
         fontFamily: 'var(--font-ui)',

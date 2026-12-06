@@ -1,7 +1,7 @@
 import { useState, type ReactNode, type CSSProperties } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
-import { alpha } from '../../styles/color'
+import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
 
 type Section = 'display' | 'wallpaper' | 'system' | 'about'
 
@@ -52,24 +52,6 @@ const ACCENTS: { hex: string; name: string }[] = [
   { hex: 'var(--color-red)', name: 'Red' },
 ]
 
-const WALLPAPERS: { id: 'aurora' | 'grid' | 'minimal'; label: string; preview: string }[] = [
-  {
-    id: 'aurora',
-    label: 'Aurora',
-    preview: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-raised) 100%)',
-  },
-  {
-    id: 'grid',
-    label: 'Grid',
-    preview:
-      'repeating-linear-gradient(0deg,transparent,transparent 9px,var(--color-surface) 9px,var(--color-surface) 10px),repeating-linear-gradient(90deg,transparent,transparent 9px,var(--color-surface) 9px,var(--color-surface) 10px),var(--color-bg)',
-  },
-  {
-    id: 'minimal',
-    label: 'Minimal',
-    preview: 'var(--color-bg)',
-  },
-]
 
 const FONT_SIZES: { id: 'small' | 'medium' | 'large'; label: string }[] = [
   { id: 'small',  label: 'Small' },
@@ -230,26 +212,23 @@ export default function Settings() {
           <div>
             <div style={sectionTitle}>Wallpaper</div>
 
-            {/* Gradient wallpapers */}
             <div style={{ marginBottom: '28px' }}>
-              <span style={fieldLabel}>Gradient</span>
               <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                {WALLPAPERS.map(w => (
+                {WALLPAPER_OPTIONS.map(w => (
                   <button type="button" className="btn-reset" aria-pressed={wallpaper === w.id}
                     key={w.id}
                     onClick={() => { setWallpaper(w.id); notify('success', 'Wallpaper changed', `Now using ${w.label}.`) }}
                     style={{
                       cursor: 'pointer', borderRadius: 'var(--radius-window)', overflow: 'hidden',
-                      border: wallpaper === w.id ? `2px solid ${accentColor}` : '2px solid var(--color-raised)',
+                      border: wallpaper === w.id ? '2px solid var(--color-blue)' : '2px solid var(--color-raised)',
                       transition: 'border-color var(--duration-fast)',
-                      boxShadow: wallpaper === w.id ? `0 0 12px ${alpha(accentColor, 27)}` : 'none',
                     }}
                   >
-                    <div style={{ width: 120, height: 80, background: w.preview }} />
+                    <img src={renderWallpaper(w.id, 240, 160, 2)} alt="" width={120} height={80} style={{ display: 'block', imageRendering: 'pixelated' }} />
                     <div style={{
                       backgroundColor: 'var(--color-raised)', padding: '8px 12px',
                       fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
-                      color: wallpaper === w.id ? accentColor : 'var(--color-muted)',
+                      color: wallpaper === w.id ? 'var(--color-text)' : 'var(--color-muted)',
                       textAlign: 'center',
                     }}>
                       {w.label}
@@ -259,51 +238,6 @@ export default function Settings() {
               </div>
             </div>
 
-            {/* Photo wallpapers */}
-            <div>
-              <span style={fieldLabel}>Photos</span>
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                {[
-                  { label: 'London Skyline', preview: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-raised) 40%, var(--color-raised) 70%, var(--color-red) 100%)', desc: 'Night over the Thames' },
-                  { label: 'Mountain Pass', preview: 'linear-gradient(180deg, var(--color-raised) 0%, var(--color-raised) 30%, var(--color-muted) 65%, var(--color-text) 100%)', desc: 'Alpine morning light' },
-                  { label: 'Deep Ocean', preview: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-raised) 30%, var(--color-blue) 65%, var(--color-blue) 100%)', desc: 'Pacific blue' },
-                  { label: 'Desert Dusk', preview: 'linear-gradient(180deg, var(--color-raised) 0%, var(--color-blue) 30%, var(--color-yellow) 65%, var(--color-yellow) 100%)', desc: 'Sahara at golden hour' },
-                ].map(w => (
-                  <button type="button" className="btn-reset hv-op"
-                    key={w.label}
-                    onClick={() => notify('info', 'Photos coming soon', 'Upload your own photos in a future update.')}
-                    style={{
-                      '--op': '0.75', '--op-hover': '1',
-                      cursor: 'pointer', borderRadius: 'var(--radius-window)', overflow: 'hidden',
-                      border: '2px solid var(--color-raised)',
-                      transition: 'opacity var(--duration-fast), border-color var(--duration-fast)',
-                      position: 'relative',
-                    }}
-                  >
-                    <div style={{ width: 120, height: 80, background: w.preview, position: 'relative' }}>
-                      <div style={{
-                        position: 'absolute', inset: 0,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 45%, transparent)',
-                        fontFamily: 'var(--font-ui)',
-                      }}>
-                        {w.desc}
-                      </div>
-                    </div>
-                    <div style={{
-                      backgroundColor: 'var(--color-raised)', padding: '8px 12px',
-                      fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
-                      color: 'var(--color-muted)', textAlign: 'center',
-                    }}>
-                      {w.label}
-                    </div>
-                  </button>
-                ))}
-              </div>
-              <div style={{ marginTop: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
-                Photo wallpapers are placeholder previews — upload support coming soon.
-              </div>
-            </div>
           </div>
         )}
 
@@ -349,7 +283,7 @@ export default function Settings() {
               <div style={{ ...card, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', marginBottom: '2px' }}>Reset all settings</div>
-                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>Restore defaults: Aurora wallpaper, blue accent, medium font</div>
+                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>Restore defaults: Dusk wallpaper, blue accent, medium font</div>
                 </div>
                 <button className="hv-bg"
                   onClick={() => { reset(); notify('warning', 'Settings reset', 'All settings restored to defaults.') }}

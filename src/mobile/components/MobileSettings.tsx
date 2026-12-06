@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
-import { alpha } from '../../styles/color'
 import { PixelIcon } from '../../components/os/PixelIcon'
+import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
 
 // Accent choices come from the palette, so each value is a token reference
 const ACCENTS = [
@@ -12,11 +12,6 @@ const ACCENTS = [
   { hex: 'var(--color-red)', name: 'Red' },
 ]
 
-const WALLPAPERS = [
-  { id: 'aurora'  as const, label: 'Aurora',  preview: 'linear-gradient(135deg,var(--color-surface),var(--color-raised) 50%,var(--color-raised))' },
-  { id: 'grid'    as const, label: 'Grid',    preview: 'repeating-linear-gradient(0deg,transparent,transparent 9px,var(--color-surface) 9px,var(--color-surface) 10px),repeating-linear-gradient(90deg,transparent,transparent 9px,var(--color-surface) 9px,var(--color-surface) 10px),var(--color-bg)' },
-  { id: 'minimal' as const, label: 'Minimal', preview: 'var(--color-bg)' },
-]
 
 const FONT_SIZES = [
   { id: 'small'  as const, label: 'S' },
@@ -160,24 +155,23 @@ export const MobileSettings = () => {
         <div style={{ ...lastRow, flexDirection: 'column', alignItems: 'flex-start' }}>
           <span style={rowLabel}>Wallpaper</span>
           <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
-            {WALLPAPERS.map(w => (
+            {WALLPAPER_OPTIONS.map(w => (
               <button
                 key={w.id}
+                aria-pressed={wallpaper === w.id}
                 onClick={() => { setWallpaper(w.id); notify('success', 'Wallpaper changed', `Now using ${w.label}.`) }}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer', padding: 0,
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
-                <div style={{
-                  width: 72, height: 48, borderRadius: 'var(--radius-window)',
-                  background: w.preview,
-                  border: wallpaper === w.id ? `2px solid ${accentColor}` : '2px solid var(--color-raised)',
+                <img src={renderWallpaper(w.id, 144, 96, 2)} alt="" width={72} height={48} style={{
+                  display: 'block', borderRadius: 'var(--radius-control)', imageRendering: 'pixelated',
+                  border: wallpaper === w.id ? '2px solid var(--color-blue)' : '2px solid var(--color-raised)',
                   transition: 'border-color var(--duration-fast)',
-                  boxShadow: wallpaper === w.id ? `0 0 8px ${alpha(accentColor, 40)}` : 'none',
                 }} />
                 <div style={{
-                  fontSize: 'var(--text-xs)', color: wallpaper === w.id ? accentColor : 'var(--color-muted)',
+                  fontSize: 'var(--text-xs)', color: wallpaper === w.id ? 'var(--color-text)' : 'var(--color-muted)',
                   textAlign: 'center', marginTop: 4,
                   fontFamily: 'var(--font-ui)',
                 }}>
