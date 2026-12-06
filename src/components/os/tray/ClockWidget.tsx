@@ -36,20 +36,20 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
           flexDirection: 'column',
           alignItems: 'flex-end',
           padding: '2px 8px',
-          borderLeft: '1px solid #1E2D45',
+          borderLeft: '1px solid var(--color-raised)',
           marginLeft: '4px',
-          borderRadius: '5px',
-          backgroundColor: open || hovered ? '#1E2D45' : 'transparent',
+          borderRadius: 'var(--radius-control)',
+          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent',
           cursor: 'pointer',
-          transition: 'background-color 0.12s',
+          transition: 'background-color var(--duration-fast)',
           height: '30px',
           justifyContent: 'center',
         }}
       >
-        <span style={{ color: '#E8F4F8', fontSize: '12px', fontFamily: '"JetBrains Mono", monospace', fontWeight: 500, lineHeight: 1.2 }}>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)', fontWeight: 500, lineHeight: 1.2 }}>
           {timeStr}
         </span>
-        <span style={{ color: '#8899AA', fontSize: '10px', fontFamily: '"JetBrains Mono", monospace', lineHeight: 1.2 }}>
+        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', lineHeight: 1.2 }}>
           {dateStr}
         </span>
       </div>

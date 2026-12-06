@@ -81,7 +81,7 @@ const POST_LINES: PostEntry[] = [
 // ── Status token colouring ────────────────────────────────────────────────────
 
 const STATUS_COLORS: Record<string, string> = {
-  OK: '#00FF88', PASS: '#00FF88', FAIL: '#FF4444', WARN: '#FFD700',
+  OK: 'var(--color-green)', PASS: 'var(--color-green)', FAIL: 'var(--color-red)', WARN: 'var(--color-yellow)',
 }
 
 function renderPostLine(text: string) {
@@ -95,7 +95,7 @@ function renderPostLine(text: string) {
         {parts.map((part, i) => {
           const m = part.match(/^\[(OK|PASS|FAIL|WARN)\]$/)
           if (m) return <span key={i} style={{ color: STATUS_COLORS[m[1]] }}>{part}</span>
-          return <span key={i} style={{ color: isDimmed ? '#7A8FA8' : '#C8D8E8' }}>{part}</span>
+          return <span key={i} style={{ color: isDimmed ? 'var(--color-muted)' : 'var(--color-text)' }}>{part}</span>
         })}
       </>
     )
@@ -105,13 +105,13 @@ function renderPostLine(text: string) {
   if (suffix) {
     return (
       <>
-        <span style={{ color: '#C8D8E8' }}>{suffix[1]}{suffix[2]}</span>
+        <span style={{ color: 'var(--color-text)' }}>{suffix[1]}{suffix[2]}</span>
         <span style={{ color: STATUS_COLORS[suffix[3]] }}>{suffix[3]}</span>
       </>
     )
   }
 
-  return <span style={{ color: '#C8D8E8' }}>{text}</span>
+  return <span style={{ color: 'var(--color-text)' }}>{text}</span>
 }
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -177,9 +177,9 @@ export default function Boot() {
       transition={{ duration: 0.7, ease: 'easeInOut' }}
       style={{
         position: 'fixed', inset: 0,
-        backgroundColor: '#000',
+        backgroundColor: 'var(--color-shadow)',
         zIndex: 9999,
-        fontFamily: '"JetBrains Mono", monospace',
+        fontFamily: 'var(--font-mono)',
         display: 'flex',
         flexDirection: 'column',
         padding: '24px 5%',
@@ -188,8 +188,8 @@ export default function Boot() {
       {/* ── ASCII art header ── */}
       <div style={{ flexShrink: 0 }}>
         <pre style={{
-          color: '#00D4FF',
-          fontSize: '11px',
+          color: 'var(--color-blue)',
+          fontSize: 'var(--text-xs)',
           lineHeight: '15px',
           margin: 0,
           letterSpacing: '0.01em',
@@ -197,15 +197,15 @@ export default function Boot() {
           {ASCII_ART}
         </pre>
         <div style={{
-          color: '#3a5070',
-          fontSize: '11px',
+          color: 'var(--color-muted)',
+          fontSize: 'var(--text-xs)',
           marginTop: '8px',
           letterSpacing: '0.04em',
         }}>
           version 2.1.0 &nbsp;·&nbsp; kernel 6.1.0-deanos &nbsp;·&nbsp; x86_64
         </div>
         <div style={{
-          borderBottom: '1px solid #1a2535',
+          borderBottom: '1px solid var(--color-surface)',
           marginTop: '12px',
           marginBottom: '14px',
         }} />
@@ -219,7 +219,7 @@ export default function Boot() {
           }}>
             <div style={{
               transform: `translateY(${translateY}px)`,
-              transition: 'transform 100ms linear',
+              transition: 'transform var(--duration-fast) linear',
             }}>
               {POST_LINES.slice(0, visibleLines).map((entry, i) => (
                 <motion.p
@@ -228,7 +228,7 @@ export default function Boot() {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.05 }}
                   style={{
-                    fontSize: '11px',
+                    fontSize: 'var(--text-xs)',
                     lineHeight: `${LINE_H}px`,
                     margin: 0,
                     whiteSpace: 'nowrap',

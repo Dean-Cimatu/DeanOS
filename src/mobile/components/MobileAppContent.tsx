@@ -47,8 +47,8 @@ const Fallback = () => (
   <div style={{
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     height: '100%',
-    color: '#8899AA', fontSize: 13,
-    fontFamily: '"JetBrains Mono", monospace',
+    color: 'var(--color-muted)', fontSize: 'var(--text-base)',
+    fontFamily: 'var(--font-mono)',
   }}>
     Loading...
   </div>
@@ -58,8 +58,8 @@ export const MobileAppContent = ({ appId }: { appId: string }) => {
   const Component = mobileAppMap[appId]
   if (!Component) return (
     <div style={{
-      padding: 32, color: '#8899AA', fontSize: 13,
-      fontFamily: '"JetBrains Mono", monospace',
+      padding: 32, color: 'var(--color-muted)', fontSize: 'var(--text-base)',
+      fontFamily: 'var(--font-mono)',
     }}>
       App not found: {appId}
     </div>

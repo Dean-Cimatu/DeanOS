@@ -6,7 +6,7 @@ import { MobileAppContent } from './MobileAppContent'
 type Origin = { x: number; y: number; width: number; height: number }
 
 function getInitial(origin: Origin | null) {
-  if (!origin) return { scale: 0.92, opacity: 0, x: 0, y: 0, borderRadius: 20 }
+  if (!origin) return { scale: 0.92, opacity: 0, x: 0, y: 0, borderRadius: 'var(--radius-window)' }
 
   const scaleX = origin.width  / window.innerWidth
   const scaleY = origin.height / window.innerHeight
@@ -16,11 +16,11 @@ function getInitial(origin: Origin | null) {
   const tx = (origin.x + origin.width  / 2) - window.innerWidth  / 2
   const ty = (origin.y + origin.height / 2) - window.innerHeight / 2
 
-  return { x: tx, y: ty, scale, borderRadius: 24, opacity: 0.7 }
+  return { x: tx, y: ty, scale, borderRadius: 'var(--radius-window)', opacity: 0.7 }
 }
 
 function getExit(origin: Origin | null) {
-  if (!origin) return { scale: 0.92, opacity: 0, x: 0, y: 0, borderRadius: 20 }
+  if (!origin) return { scale: 0.92, opacity: 0, x: 0, y: 0, borderRadius: 'var(--radius-window)' }
 
   const scale = Math.max(
     origin.width  / window.innerWidth,
@@ -29,7 +29,7 @@ function getExit(origin: Origin | null) {
   const tx = (origin.x + origin.width  / 2) - window.innerWidth  / 2
   const ty = (origin.y + origin.height / 2) - window.innerHeight / 2
 
-  return { x: tx, y: ty, scale, borderRadius: 24, opacity: 0 }
+  return { x: tx, y: ty, scale, borderRadius: 'var(--radius-window)', opacity: 0 }
 }
 
 export const MobileAppView = () => {
@@ -51,7 +51,7 @@ export const MobileAppView = () => {
             top: 0, right: 0, bottom: 0, left: 0,
             zIndex: 500,
             display: 'flex', flexDirection: 'column',
-            background: '#0A0F1E',
+            background: 'var(--color-bg)',
             overflow: 'hidden',
           }}
         >

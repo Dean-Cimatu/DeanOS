@@ -26,27 +26,27 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
   return (
     <div style={{
       width: '100%', height: '100%',
-      backgroundColor: '#0A0F1E',
+      backgroundColor: 'var(--color-bg)',
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
-      fontFamily: '"JetBrains Mono", monospace',
+      fontFamily: 'var(--font-mono)',
       padding: '32px',
       textAlign: 'center',
     }}>
       {/* Controller icon */}
-      <div style={{ fontSize: '64px', marginBottom: '16px', lineHeight: 1 }}>🎮</div>
+      <div style={{ fontSize: 'var(--text-5xl)', marginBottom: '16px', lineHeight: 1 }}>🎮</div>
 
       {/* Title */}
       <div style={{
-        fontSize: '20px', fontWeight: 700,
-        color: '#E8F4F8', marginBottom: '8px',
+        fontSize: 'var(--text-xl)', fontWeight: 700,
+        color: 'var(--color-text)', marginBottom: '8px',
       }}>
         {title}
       </div>
 
       {/* Description */}
       <div style={{
-        fontSize: '13px', color: '#8899AA',
+        fontSize: 'var(--text-base)', color: 'var(--color-muted)',
         maxWidth: '280px', lineHeight: 1.6, marginBottom: '16px',
       }}>
         {description}
@@ -55,9 +55,9 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
       {/* Status badge */}
       <div style={{
         display: 'inline-block',
-        backgroundColor: '#FFD700', color: '#0A0F1E',
-        fontSize: '11px', fontWeight: 700,
-        padding: '4px 14px', borderRadius: '999px',
+        backgroundColor: 'var(--color-yellow)', color: 'var(--color-muted)',
+        fontSize: 'var(--text-xs)', fontWeight: 700,
+        padding: '4px 14px', borderRadius: 'var(--radius-round)',
         letterSpacing: '0.08em',
         marginBottom: '14px',
       }}>
@@ -68,10 +68,10 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center' }}>
         {tags.map(tag => (
           <span key={tag} style={{
-            backgroundColor: '#1E2D45',
-            border: '1px solid #2A3F5F',
-            color: '#8899AA', fontSize: '11px',
-            padding: '2px 8px', borderRadius: '4px',
+            backgroundColor: 'var(--color-raised)',
+            border: '1px solid var(--color-raised)',
+            color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+            padding: '2px 8px', borderRadius: 'var(--radius-control)',
           }}>
             {tag}
           </span>

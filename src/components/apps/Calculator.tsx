@@ -219,9 +219,9 @@ const BUTTONS: Btn[] = [
   { label: '=',   variant: 'operator',  action: { type: 'EQUALS' } },
 ]
 
-const BG: Record<Variant, string>       = { number: '#1E2D45', operator: '#00D4FF', function: '#2A3F5F' }
-const BG_HOVER: Record<Variant, string> = { number: '#243355', operator: '#00BBEE', function: '#344F73' }
-const FG: Record<Variant, string>       = { number: '#E8F4F8', operator: '#0A0F1E', function: '#E8F4F8' }
+const BG: Record<Variant, string>       = { number: 'var(--color-raised)', operator: 'var(--color-blue)', function: 'var(--color-raised)' }
+const BG_HOVER: Record<Variant, string> = { number: 'var(--color-raised)', operator: 'var(--color-blue)', function: 'var(--color-muted)' }
+const FG: Record<Variant, string>       = { number: 'var(--color-text)', operator: 'var(--color-bg)', function: 'var(--color-text)' }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -252,15 +252,15 @@ export default function Calculator() {
     <div style={{
       display: 'flex', flexDirection: 'column',
       width: '100%', height: '100%',
-      backgroundColor: '#0A0F1E',
-      fontFamily: '"JetBrains Mono", monospace',
+      backgroundColor: 'var(--color-bg)',
+      fontFamily: 'var(--font-mono)',
       userSelect: 'none',
     }}>
       {/* Display */}
       <div style={{ flexShrink: 0, padding: '16px 16px 8px' }}>
         {/* Expression line — muted, right-aligned, truncates on left if long */}
         <div style={{
-          textAlign: 'right', color: '#8899AA', fontSize: '13px',
+          textAlign: 'right', color: 'var(--color-muted)', fontSize: 'var(--text-base)',
           minHeight: '20px', overflow: 'hidden', whiteSpace: 'nowrap',
           textOverflow: 'ellipsis',
         }}>
@@ -269,12 +269,12 @@ export default function Calculator() {
         {/* Main display — left-to-right, right-aligned, shrinks font for long numbers */}
         <div style={{
           textAlign: 'right',
-          fontSize: s.display.length > 9 ? '26px' : s.display.length > 6 ? '32px' : '40px',
+          fontSize: s.display.length > 9 ? 'var(--text-2xl)' : s.display.length > 6 ? 'var(--text-3xl)' : 'var(--text-4xl)',
           fontWeight: 300, lineHeight: 1.15, marginTop: '4px',
           overflow: 'hidden', whiteSpace: 'nowrap',
           textOverflow: 'clip',
-          color: isError ? '#FF4444' : '#E8F4F8',
-          transition: 'font-size 0.08s',
+          color: isError ? 'var(--color-red)' : 'var(--color-text)',
+          transition: 'font-size var(--duration-fast)',
         }}>
           {s.display}
         </div>
@@ -295,12 +295,12 @@ export default function Calculator() {
               gridColumn: btn.colSpan ? `span ${btn.colSpan}` : undefined,
               backgroundColor: BG[btn.variant],
               color: FG[btn.variant],
-              border: 'none', borderRadius: '12px',
-              fontSize: '20px',
+              border: 'none', borderRadius: 'var(--radius-window)',
+              fontSize: 'var(--text-xl)',
               fontWeight: btn.variant === 'number' ? 500 : 600,
-              fontFamily: '"JetBrains Mono", monospace',
+              fontFamily: 'var(--font-mono)',
               cursor: 'pointer',
-              transition: 'background-color 80ms, transform 80ms',
+              transition: 'background-color var(--duration-fast), transform var(--duration-fast)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
             onMouseEnter={e => (e.currentTarget.style.backgroundColor = BG_HOVER[btn.variant])}

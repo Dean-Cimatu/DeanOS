@@ -52,14 +52,14 @@ export default function LockScreen() {
       style={{
         position: 'fixed', inset: 0,
         background: `
-          radial-gradient(ellipse 140% 90% at 50% 110%, rgba(0,40,70,0.9) 0%, transparent 55%),
-          radial-gradient(ellipse 80% 60% at 15% 40%, rgba(0,80,60,0.35) 0%, transparent 50%),
-          radial-gradient(ellipse 60% 70% at 85% 25%, rgba(30,0,80,0.4) 0%, transparent 55%),
-          linear-gradient(170deg, #050D1A 0%, #081420 40%, #0A1628 100%)
+          radial-gradient(ellipse 140% 90% at 50% 110%, color-mix(in srgb, var(--color-raised) 90%, transparent) 0%, transparent 55%),
+          radial-gradient(ellipse 80% 60% at 15% 40%, color-mix(in srgb, var(--color-raised) 35%, transparent) 0%, transparent 50%),
+          radial-gradient(ellipse 60% 70% at 85% 25%, color-mix(in srgb, var(--color-raised) 40%, transparent) 0%, transparent 55%),
+          linear-gradient(170deg, var(--color-bg) 0%, var(--color-bg) 40%, var(--color-surface) 100%)
         `,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center',
-        fontFamily: 'Ubuntu, sans-serif',
+        fontFamily: 'var(--font-ui)',
         overflow: 'hidden',
         userSelect: 'none',
         // Blur effect to show "something is behind" like a real lock screen
@@ -69,7 +69,7 @@ export default function LockScreen() {
       {/* Vignette */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0,0,0,0.6) 100%)',
+        background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, color-mix(in srgb, var(--color-shadow) 60%, transparent) 100%)',
       }} />
 
       {/* Lock indicator top-right */}
@@ -80,8 +80,8 @@ export default function LockScreen() {
         style={{
           position: 'absolute', top: '16px', right: '20px',
           display: 'flex', alignItems: 'center', gap: '6px',
-          color: 'rgba(255,255,255,0.25)', fontSize: '12px',
-          fontFamily: '"JetBrains Mono", monospace',
+          color: 'color-mix(in srgb, var(--color-text) 25%, transparent)', fontSize: 'var(--text-sm)',
+          fontFamily: 'var(--font-mono)',
         }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -99,14 +99,14 @@ export default function LockScreen() {
         style={{ textAlign: 'center', marginTop: 'auto', paddingTop: '80px', zIndex: 1 }}
       >
         <div style={{
-          fontSize: '88px', fontWeight: 200, color: 'rgba(255,255,255,0.88)',
+          fontSize: 'var(--text-6xl)', fontWeight: 200, color: 'color-mix(in srgb, var(--color-text) 88%, transparent)',
           lineHeight: 1, letterSpacing: '-0.03em',
-          textShadow: '0 2px 40px rgba(0,0,0,0.4)',
+          textShadow: '0 2px 40px color-mix(in srgb, var(--color-shadow) 40%, transparent)',
         }}>
           {timeStr}
         </div>
         <div style={{
-          fontSize: '18px', color: 'rgba(255,255,255,0.4)',
+          fontSize: 'var(--text-xl)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
           marginTop: '10px', fontWeight: 300,
         }}>
           {dateStr}
@@ -125,16 +125,16 @@ export default function LockScreen() {
       >
         {/* Avatar */}
         <div style={{
-          width: 72, height: 72, borderRadius: '50%',
-          background: 'linear-gradient(135deg, #0EA5E9, #7C3AED)',
+          width: 72, height: 72, borderRadius: 'var(--radius-round)',
+          background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '22px', fontWeight: 700, color: 'white',
-          fontFamily: '"JetBrains Mono", monospace',
-          boxShadow: '0 4px 24px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,255,255,0.1)',
+          fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'white',
+          fontFamily: 'var(--font-mono)',
+          boxShadow: '0 4px 24px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 2px color-mix(in srgb, var(--color-text) 10%, transparent)',
           marginBottom: '12px',
         }}>DC</div>
 
-        <div style={{ color: 'rgba(255,255,255,0.85)', fontSize: '17px', marginBottom: '20px' }}>
+        <div style={{ color: 'color-mix(in srgb, var(--color-text) 85%, transparent)', fontSize: 'var(--text-lg)', marginBottom: '20px' }}>
           Dean Cimatu
         </div>
 
@@ -142,14 +142,14 @@ export default function LockScreen() {
         <div style={{
           width: '100%',
           display: 'flex', alignItems: 'center',
-          backgroundColor: 'rgba(255,255,255,0.09)',
-          border: `1px solid ${error ? 'rgba(255,80,80,0.7)' : focused ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.15)'}`,
-          borderRadius: '8px',
+          backgroundColor: 'color-mix(in srgb, var(--color-text) 9%, transparent)',
+          border: `1px solid ${error ? 'color-mix(in srgb, var(--color-red) 70%, transparent)' : focused ? 'color-mix(in srgb, var(--color-text) 40%, transparent)' : 'color-mix(in srgb, var(--color-text) 15%, transparent)'}`,
+          borderRadius: 'var(--radius-window)',
           backdropFilter: 'blur(8px)',
-          transition: 'border-color 0.15s',
+          transition: 'border-color var(--duration-fast)',
           marginBottom: '8px',
         }}>
-          <span style={{ padding: '0 12px', color: 'rgba(255,255,255,0.3)', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+          <span style={{ padding: '0 12px', color: 'color-mix(in srgb, var(--color-text) 30%, transparent)', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
@@ -165,19 +165,19 @@ export default function LockScreen() {
             onBlur={() => setFocused(false)}
             style={{
               flex: 1, background: 'transparent', border: 'none', outline: 'none',
-              padding: '12px 0', color: 'rgba(255,255,255,0.9)',
-              fontSize: '14px', fontFamily: 'Ubuntu, sans-serif', caretColor: '#00D4FF',
+              padding: '12px 0', color: 'color-mix(in srgb, var(--color-text) 90%, transparent)',
+              fontSize: 'var(--text-md)', fontFamily: 'var(--font-ui)', caretColor: 'var(--color-blue)',
             }}
           />
           <button
             onClick={handleUnlock}
             style={{
               padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer',
-              color: password.length > 0 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.18)',
-              display: 'flex', alignItems: 'center', flexShrink: 0, transition: 'color 0.15s',
+              color: password.length > 0 ? 'color-mix(in srgb, var(--color-text) 80%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)',
+              display: 'flex', alignItems: 'center', flexShrink: 0, transition: 'color var(--duration-fast)',
             }}
-            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = '#00D4FF' }}
-            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.18)' }}
+            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = 'var(--color-blue)' }}
+            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'color-mix(in srgb, var(--color-text) 80%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)' }}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -189,10 +189,10 @@ export default function LockScreen() {
         <div style={{ minHeight: '20px', textAlign: 'center', width: '100%' }}>
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <span style={{ color: 'rgba(255,100,100,0.9)', fontSize: '12px' }}>Incorrect password</span>
+              <span style={{ color: 'color-mix(in srgb, var(--color-red) 90%, transparent)', fontSize: 'var(--text-sm)' }}>Incorrect password</span>
               {attempts >= 1 && (
-                <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '12px' }}>
-                  {' — '}hint: <span style={{ color: '#00D4FF', fontFamily: '"JetBrains Mono", monospace' }}>password</span>
+                <span style={{ color: 'color-mix(in srgb, var(--color-text) 30%, transparent)', fontSize: 'var(--text-sm)' }}>
+                  {' — '}hint: <span style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-mono)' }}>password</span>
                 </span>
               )}
             </motion.div>
@@ -204,12 +204,12 @@ export default function LockScreen() {
           onClick={() => logout()}
           style={{
             marginTop: '16px', background: 'none', border: 'none',
-            color: 'rgba(255,255,255,0.3)', fontSize: '12px',
-            cursor: 'pointer', fontFamily: 'Ubuntu, sans-serif',
-            transition: 'color 0.15s',
+            color: 'color-mix(in srgb, var(--color-text) 30%, transparent)', fontSize: 'var(--text-sm)',
+            cursor: 'pointer', fontFamily: 'var(--font-ui)',
+            transition: 'color var(--duration-fast)',
           }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.65)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.3)')}
+          onMouseEnter={e => (e.currentTarget.style.color = 'color-mix(in srgb, var(--color-text) 65%, transparent)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'color-mix(in srgb, var(--color-text) 30%, transparent)')}
         >
           Switch user
         </button>
@@ -221,8 +221,8 @@ export default function LockScreen() {
         height: '48px', zIndex: 10,
         display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
         padding: '0 12px',
-        borderTop: '1px solid rgba(255,255,255,0.05)',
-        backgroundColor: 'rgba(0,0,0,0.3)',
+        borderTop: '1px solid color-mix(in srgb, var(--color-text) 5%, transparent)',
+        backgroundColor: 'color-mix(in srgb, var(--color-shadow) 30%, transparent)',
         backdropFilter: 'blur(12px)',
         gap: '4px',
       }}>
@@ -250,11 +250,11 @@ function BottomBtn({ children, label, danger = false, onClick }: {
       onMouseLeave={() => setHov(false)}
       style={{
         display: 'flex', alignItems: 'center', gap: '6px',
-        padding: '6px 12px', borderRadius: '6px', border: 'none',
-        background: hov ? 'rgba(255,255,255,0.12)' : 'transparent',
-        color: hov && danger ? '#FF6B6B' : hov ? '#E8F4F8' : 'rgba(255,255,255,0.4)',
-        fontSize: '12px', cursor: 'pointer', fontFamily: 'Ubuntu, sans-serif',
-        transition: 'background 0.12s, color 0.12s',
+        padding: '6px 12px', borderRadius: 'var(--radius-window)', border: 'none',
+        background: hov ? 'color-mix(in srgb, var(--color-text) 12%, transparent)' : 'transparent',
+        color: hov && danger ? 'var(--color-red)' : hov ? 'var(--color-text)' : 'color-mix(in srgb, var(--color-text) 40%, transparent)',
+        fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
+        transition: 'background var(--duration-fast), color var(--duration-fast)',
       }}
     >
       {children}{label}

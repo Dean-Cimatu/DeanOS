@@ -72,12 +72,12 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
       {/* Icon + badge wrapper — ref here for getBoundingClientRect */}
       <motion.div
         ref={iconRef}
-        whileTap={{ scale: 0.82, boxShadow: '0 0 0 6px rgba(0,212,255,0.15)' }}
+        whileTap={{ scale: 0.82, boxShadow: '0 0 0 6px color-mix(in srgb, var(--color-blue) 15%, transparent)' }}
         transition={{ type: 'spring', stiffness: 600, damping: 20 }}
         animate={{
           backgroundColor: flashing
-            ? 'rgba(255,255,255,0.25)'
-            : 'rgba(255,255,255,0)',
+            ? 'color-mix(in srgb, var(--color-text) 25%, transparent)'
+            : 'transparent',
         }}
         style={{
           flexShrink: 0,
@@ -100,17 +100,17 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
                 position: 'absolute',
                 top: -5, right: -5,
                 minWidth: 18, height: 18,
-                background: '#FF3B30',
-                borderRadius: 9999,
+                background: 'var(--color-red)',
+                borderRadius: 'var(--radius-round)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 padding: '0 4px',
-                border: '1.5px solid #0A0F1E',
+                border: '1.5px solid var(--color-bg)',
                 zIndex: 10,
               }}
             >
               <span style={{
-                color: 'white', fontSize: 10, fontWeight: 700, lineHeight: 1,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                color: 'white', fontSize: 'var(--text-xs)', fontWeight: 700, lineHeight: 1,
+                fontFamily: 'var(--font-ui)',
               }}>
                 {badgeCount > 99 ? '99+' : badgeCount}
               </span>
@@ -130,7 +130,7 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
                 position: 'absolute',
                 top: 0, right: 0, bottom: 0, left: 0,
                 borderRadius: Math.round(iconPx * 0.22),
-                background: 'rgba(0,212,255,0.2)',
+                background: 'color-mix(in srgb, var(--color-blue) 20%, transparent)',
                 pointerEvents: 'none',
               }}
             />
@@ -139,12 +139,12 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
       </motion.div>
 
       <span style={{
-        color: 'white', fontSize: 11,
-        fontFamily: 'Inter, -apple-system, sans-serif',
+        color: 'white', fontSize: 'var(--text-xs)',
+        fontFamily: 'var(--font-ui)',
         textAlign: 'center', lineHeight: 1.25,
         maxWidth: 68, overflow: 'hidden',
         textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-        textShadow: '0 1px 3px rgba(0,0,0,0.6)',
+        textShadow: '0 1px 3px color-mix(in srgb, var(--color-shadow) 60%, transparent)',
       }}>
         {name}
       </span>

@@ -22,30 +22,30 @@ export default function Toast({ title, message, onDismiss }: ToastProps) {
     <div style={{
       position: 'relative',
       width: '288px',
-      backgroundColor: '#1E2D45',
+      backgroundColor: 'var(--color-raised)',
       borderLeft: `4px solid ${accent}`,
-      borderRadius: '8px',
+      borderRadius: 'var(--radius-window)',
       padding: '12px 14px',
       display: 'flex',
       gap: '10px',
       alignItems: 'flex-start',
-      boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+      boxShadow: 'var(--shadow-menu)',
       overflow: 'hidden',
-      fontFamily: 'Ubuntu, sans-serif',
+      fontFamily: 'var(--font-ui)',
     }}>
       {/* Colour dot */}
       <div style={{
-        width: 8, height: 8, borderRadius: '50%',
+        width: 8, height: 8, borderRadius: 'var(--radius-round)',
         backgroundColor: accent,
         flexShrink: 0, marginTop: 3,
       }} />
 
       {/* Text */}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ color: '#dce8f5', fontSize: '13px', fontWeight: 600, margin: 0, fontFamily: 'Ubuntu, sans-serif' }}>
+        <p style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600, margin: 0, fontFamily: 'var(--font-ui)' }}>
           {title}
         </p>
-        <p style={{ color: '#7d95af', fontSize: '12px', margin: '3px 0 0', fontFamily: 'Ubuntu, sans-serif' }}>
+        <p style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', margin: '3px 0 0', fontFamily: 'var(--font-ui)' }}>
           {message}
         </p>
       </div>
@@ -55,11 +55,11 @@ export default function Toast({ title, message, onDismiss }: ToastProps) {
         onClick={onDismiss}
         style={{
           background: 'none', border: 'none', cursor: 'pointer',
-          color: '#8899AA', fontSize: '14px', lineHeight: 1,
+          color: 'var(--color-muted)', fontSize: 'var(--text-md)', lineHeight: 1,
           padding: '0 2px', flexShrink: 0,
         }}
-        onMouseEnter={e => (e.currentTarget.style.color = '#E8F4F8')}
-        onMouseLeave={e => (e.currentTarget.style.color = '#8899AA')}
+        onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
+        onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
       >
         ×
       </button>

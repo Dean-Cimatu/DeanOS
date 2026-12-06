@@ -32,21 +32,21 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
         onMouseLeave={() => setHovered(false)}
         style={{
           position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '3px 7px', borderRadius: '5px', cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? '#1E2D45' : 'transparent', transition: 'background-color 0.12s',
+          padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
+          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent', transition: 'background-color var(--duration-fast)',
         }}
       >
         <svg width="16" height="17" viewBox="0 0 16 17" fill="none">
-          <path d="M8 1C5.515 1 3.5 3.015 3.5 5.5V9.5L2 11.5h12L12.5 9.5V5.5C12.5 3.015 10.485 1 8 1z" fill="#8899AA" />
-          <path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" stroke="#8899AA" strokeWidth="1.2" strokeLinecap="round" />
+          <path d="M8 1C5.515 1 3.5 3.015 3.5 5.5V9.5L2 11.5h12L12.5 9.5V5.5C12.5 3.015 10.485 1 8 1z" fill="var(--color-muted)" />
+          <path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" stroke="var(--color-muted)" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
         {unreadCount > 0 && (
           <span style={{
             position: 'absolute', top: '2px', right: '2px',
-            width: '14px', height: '14px', borderRadius: '50%',
-            backgroundColor: '#f87171', fontSize: '9px', color: 'white',
+            width: '14px', height: '14px', borderRadius: 'var(--radius-round)',
+            backgroundColor: 'var(--color-red)', fontSize: 'var(--text-xs)', color: 'white',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 700, fontFamily: 'Ubuntu, sans-serif',
+            fontWeight: 700, fontFamily: 'var(--font-ui)',
             animation: pulsing ? 'bellPulse 0.3s ease-out' : 'none',
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}

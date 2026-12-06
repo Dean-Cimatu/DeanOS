@@ -101,7 +101,7 @@ export default function Window({ id, windowData }: WindowProps) {
         borderRadius: windowData.maximised ? '0' : '10px',
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
-        boxShadow: '0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06)',
+        boxShadow: '0 20px 60px color-mix(in srgb, var(--color-shadow) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-text) 6%, transparent)',
       }}
     >
       {/* Resize handles — hidden when maximised */}
@@ -114,7 +114,7 @@ export default function Window({ id, windowData }: WindowProps) {
         onMouseDown={handleTitleMouseDown}
         style={{
           position: 'relative', height: '38px', flexShrink: 0,
-          backgroundColor: '#1A2744', borderBottom: '1px solid #2A3F5F',
+          backgroundColor: 'var(--color-raised)', borderBottom: '1px solid var(--color-raised)',
           display: 'flex', alignItems: 'center',
           padding: '0 12px', userSelect: 'none', cursor: 'default',
         }}
@@ -124,17 +124,17 @@ export default function Window({ id, windowData }: WindowProps) {
           <button
             onClick={() => closeWindow(id)}
             onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FF5F57', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
+            style={{ width: 12, height: 12, borderRadius: 'var(--radius-round)', backgroundColor: 'var(--color-red)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
           />
           <button
             onClick={() => minimiseWindow(id)}
             onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FEBC2E', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
+            style={{ width: 12, height: 12, borderRadius: 'var(--radius-round)', backgroundColor: 'var(--color-yellow)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
           />
           <button
             onClick={() => maximiseWindow(id)}
             onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#28C840', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
+            style={{ width: 12, height: 12, borderRadius: 'var(--radius-round)', backgroundColor: 'var(--color-green)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
           />
         </div>
 
@@ -144,7 +144,7 @@ export default function Window({ id, windowData }: WindowProps) {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           pointerEvents: 'none',
         }}>
-          <span style={{ color: '#8899AA', fontSize: '12px', fontFamily: '"JetBrains Mono", monospace', fontWeight: 500 }}>
+          <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)', fontWeight: 500 }}>
             {windowData.title}
           </span>
         </div>
@@ -154,19 +154,19 @@ export default function Window({ id, windowData }: WindowProps) {
       <div style={{
         flex: 1, overflow: 'hidden',
         backgroundColor:
-          id.startsWith('browser')     ? '#121929' :
-          id.startsWith('terminal')    ? '#0A0F1E' :
-          id.startsWith('settings')    ? '#0D1828' :
-          id.startsWith('files')       ? '#0D1828' :
-          id.startsWith('fileviewer')  ? '#0D1828' :
-          id.startsWith('music')       ? '#0A0F1E' :
-          id.startsWith('photos')      ? '#0A0F1E' :
-          id.startsWith('coderunner')   ? '#0A0F1E' :
-          id.startsWith('calculator')    ? '#0A0F1E' :
-          id.startsWith('weather')       ? '#0a1628' :
-          id.startsWith('gamelibrary')   ? '#0D1828' :
-          id.startsWith('picoracer')     ? '#0A0F1E' :
-          id.startsWith('roguesurvivor') ? '#0A0F1E' :
+          id.startsWith('browser')     ? 'var(--color-surface)' :
+          id.startsWith('terminal')    ? 'var(--color-bg)' :
+          id.startsWith('settings')    ? 'var(--color-surface)' :
+          id.startsWith('files')       ? 'var(--color-surface)' :
+          id.startsWith('fileviewer')  ? 'var(--color-surface)' :
+          id.startsWith('music')       ? 'var(--color-bg)' :
+          id.startsWith('photos')      ? 'var(--color-bg)' :
+          id.startsWith('coderunner')   ? 'var(--color-bg)' :
+          id.startsWith('calculator')    ? 'var(--color-bg)' :
+          id.startsWith('weather')       ? 'var(--color-surface)' :
+          id.startsWith('gamelibrary')   ? 'var(--color-surface)' :
+          id.startsWith('picoracer')     ? 'var(--color-bg)' :
+          id.startsWith('roguesurvivor') ? 'var(--color-bg)' :
           'white',
         display: 'flex',
       }}>

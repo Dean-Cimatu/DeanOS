@@ -4,10 +4,10 @@ import { useMobileStore } from '../store/mobileStore'
 import { useSystemStore } from '../../store/systemStore'
 
 const TYPE_COLORS: Record<string, string> = {
-  success: '#00FF88',
-  warning: '#FFD700',
-  error:   '#FF3B30',
-  info:    '#00D4FF',
+  success: 'var(--color-green)',
+  warning: 'var(--color-yellow)',
+  error:   'var(--color-red)',
+  info:    'var(--color-blue)',
 }
 
 export const MobileNotificationCentre = () => {
@@ -48,7 +48,7 @@ export const MobileNotificationCentre = () => {
               position: 'fixed',
               top: 0, right: 0, bottom: 0, left: 0,
               zIndex: 800,
-              background: 'rgba(0,0,0,0.3)',
+              background: 'color-mix(in srgb, var(--color-shadow) 30%, transparent)',
               backdropFilter: 'blur(4px)',
               WebkitBackdropFilter: 'blur(4px)',
             }}
@@ -70,10 +70,10 @@ export const MobileNotificationCentre = () => {
               zIndex: 900,
               maxHeight: '80vh',
               display: 'flex', flexDirection: 'column',
-              background: 'rgba(10,15,30,0.94)',
+              background: 'color-mix(in srgb, var(--color-bg) 94%, transparent)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
-              borderBottom: '1px solid rgba(42,63,95,0.8)',
+              borderBottom: '1px solid color-mix(in srgb, var(--color-raised) 80%, transparent)',
               borderBottomLeftRadius: 24,
               borderBottomRightRadius: 24,
               paddingTop: 'env(safe-area-inset-top, 0px)',
@@ -86,8 +86,8 @@ export const MobileNotificationCentre = () => {
               flexShrink: 0,
             }}>
               <span style={{
-                color: '#E8F4F8', fontSize: 18, fontWeight: 600,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                color: 'var(--color-text)', fontSize: 'var(--text-xl)', fontWeight: 600,
+                fontFamily: 'var(--font-ui)',
               }}>
                 Notifications
               </span>
@@ -95,8 +95,8 @@ export const MobileNotificationCentre = () => {
                 onPointerUp={e => { e.stopPropagation(); clearNotifications(); close() }}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: '#00D4FF', fontSize: 14,
-                  fontFamily: 'Inter, -apple-system, sans-serif',
+                  color: 'var(--color-blue)', fontSize: 'var(--text-md)',
+                  fontFamily: 'var(--font-ui)',
                   padding: '4px 0',
                   WebkitTapHighlightColor: 'transparent',
                 }}
@@ -117,10 +117,10 @@ export const MobileNotificationCentre = () => {
                   alignItems: 'center', justifyContent: 'center',
                   padding: '48px 0', gap: 12,
                 }}>
-                  <span style={{ fontSize: 40 }}>🔔</span>
+                  <span style={{ fontSize: 'var(--text-4xl)' }}>🔔</span>
                   <span style={{
-                    color: '#8899AA', fontSize: 14,
-                    fontFamily: 'Inter, -apple-system, sans-serif',
+                    color: 'var(--color-muted)', fontSize: 'var(--text-md)',
+                    fontFamily: 'var(--font-ui)',
                   }}>
                     No notifications
                   </span>
@@ -136,40 +136,40 @@ export const MobileNotificationCentre = () => {
                       transition={{ delay: i * 0.04, duration: 0.2 }}
                       style={{
                         display: 'flex', alignItems: 'flex-start', gap: 12,
-                        background: 'rgba(255,255,255,0.05)',
-                        borderRadius: 16,
+                        background: 'color-mix(in srgb, var(--color-text) 5%, transparent)',
+                        borderRadius: 'var(--radius-window)',
                         padding: '12px 14px',
                         marginBottom: 8,
-                        border: '1px solid rgba(255,255,255,0.07)',
+                        border: '1px solid color-mix(in srgb, var(--color-text) 7%, transparent)',
                         overflow: 'hidden',
                       }}
                     >
                       {/* Type dot */}
                       <div style={{
-                        width: 8, height: 8, borderRadius: 9999,
-                        background: TYPE_COLORS[n.type] ?? '#00D4FF',
+                        width: 8, height: 8, borderRadius: 'var(--radius-round)',
+                        background: TYPE_COLORS[n.type] ?? 'var(--color-blue)',
                         flexShrink: 0, marginTop: 5,
                       }} />
 
                       {/* Content */}
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p style={{
-                          color: '#E8F4F8', fontSize: 13, fontWeight: 600, lineHeight: 1.3,
-                          fontFamily: 'Inter, -apple-system, sans-serif',
+                          color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600, lineHeight: 1.3,
+                          fontFamily: 'var(--font-ui)',
                           margin: 0,
                         }}>
                           {n.title}
                         </p>
                         <p style={{
-                          color: '#8899AA', fontSize: 12, lineHeight: 1.5,
-                          fontFamily: 'Inter, -apple-system, sans-serif',
+                          color: 'var(--color-muted)', fontSize: 'var(--text-sm)', lineHeight: 1.5,
+                          fontFamily: 'var(--font-ui)',
                           margin: '3px 0 0',
                         }}>
                           {n.message}
                         </p>
                         <p style={{
-                          color: '#4A5F72', fontSize: 10,
-                          fontFamily: 'Inter, -apple-system, sans-serif',
+                          color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+                          fontFamily: 'var(--font-ui)',
                           margin: '4px 0 0',
                         }}>
                           {new Date(n.timestamp).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
@@ -181,7 +181,7 @@ export const MobileNotificationCentre = () => {
                         onPointerUp={e => { e.stopPropagation(); dismissNotification(n.id) }}
                         style={{
                           background: 'none', border: 'none', cursor: 'pointer',
-                          color: '#8899AA', fontSize: 20, lineHeight: 1,
+                          color: 'var(--color-muted)', fontSize: 'var(--text-xl)', lineHeight: 1,
                           padding: '0 0 0 4px', flexShrink: 0,
                           marginTop: -2,
                           WebkitTapHighlightColor: 'transparent',
@@ -202,8 +202,8 @@ export const MobileNotificationCentre = () => {
             }}>
               <div style={{
                 width: 40, height: 4,
-                background: 'rgba(255,255,255,0.2)',
-                borderRadius: 9999,
+                background: 'color-mix(in srgb, var(--color-text) 20%, transparent)',
+                borderRadius: 'var(--radius-round)',
               }} />
             </div>
           </motion.div>

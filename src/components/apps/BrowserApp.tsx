@@ -61,8 +61,8 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
           display: 'flex',
           alignItems: 'center',
           height: '44px',
-          backgroundColor: '#1E2D45',
-          borderBottom: '1px solid #2A3F5F',
+          backgroundColor: 'var(--color-raised)',
+          borderBottom: '1px solid var(--color-raised)',
           gap: '4px',
           padding: '0 8px',
           flexShrink: 0,
@@ -83,29 +83,29 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
           style={{
             flex: 1,
             height: '32px',
-            backgroundColor: '#0A0F1E',
-            color: '#E0E8F0',
-            border: '1px solid #2A3F5F',
-            borderRadius: '6px',
+            backgroundColor: 'var(--color-bg)',
+            color: 'var(--color-text)',
+            border: '1px solid var(--color-raised)',
+            borderRadius: 'var(--radius-window)',
             padding: '0 10px',
-            fontFamily: '"JetBrains Mono", monospace',
-            fontSize: '13px',
+            fontFamily: 'var(--font-mono)',
+            fontSize: 'var(--text-base)',
             outline: 'none',
             marginLeft: '4px',
           }}
           onFocusCapture={(e) => {
-            ;(e.target as HTMLInputElement).style.borderColor = '#00D4FF'
-            ;(e.target as HTMLInputElement).style.boxShadow = '0 0 0 1px #00D4FF'
+            ;(e.target as HTMLInputElement).style.borderColor = 'var(--color-blue)'
+            ;(e.target as HTMLInputElement).style.boxShadow = '0 0 0 1px var(--color-blue)'
           }}
           onBlur={(e) => {
-            ;(e.target as HTMLInputElement).style.borderColor = '#2A3F5F'
+            ;(e.target as HTMLInputElement).style.borderColor = 'var(--color-raised)'
             ;(e.target as HTMLInputElement).style.boxShadow = 'none'
           }}
         />
       </div>
 
       {/* Content area */}
-      <div style={{ flex: 1, overflow: 'hidden', backgroundColor: '#121929', position: 'relative' }}>
+      <div style={{ flex: 1, overflow: 'hidden', backgroundColor: 'var(--color-surface)', position: 'relative' }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPage}
@@ -140,7 +140,7 @@ function NavButton({ onClick, disabled, title, children }: NavButtonProps) {
     if (ref.current) ref.current.style.transform = 'scale(1)'
   }
   const handleMouseEnter = () => {
-    if (!disabled && ref.current) ref.current.style.backgroundColor = '#2A3F5F'
+    if (!disabled && ref.current) ref.current.style.backgroundColor = 'var(--color-raised)'
   }
   const handleMouseLeave = () => {
     if (ref.current) {
@@ -164,14 +164,14 @@ function NavButton({ onClick, disabled, title, children }: NavButtonProps) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: '6px',
+        borderRadius: 'var(--radius-window)',
         border: 'none',
         backgroundColor: 'transparent',
-        color: disabled ? '#4A5568' : '#00D4FF',
+        color: disabled ? 'var(--color-muted)' : 'var(--color-blue)',
         cursor: disabled ? 'default' : 'pointer',
-        fontSize: '16px',
+        fontSize: 'var(--text-lg)',
         flexShrink: 0,
-        transition: 'background-color 0.1s, transform 0.08s',
+        transition: 'background-color var(--duration-fast), transform var(--duration-fast)',
       }}
     >
       {children}

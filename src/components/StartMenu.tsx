@@ -113,47 +113,47 @@ export default function StartMenu() {
       style={{
         position: 'absolute', bottom: '0', left: 0,
         width: 540, height: menuH,
-        backgroundColor: '#0e1828',
-        border: '1px solid #1a2d44',
+        backgroundColor: 'var(--color-surface)',
+        border: '1px solid var(--color-raised)',
         borderRadius: '12px 12px 0 0',
-        boxShadow: '0 -12px 48px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04)',
+        boxShadow: '0 -12px 48px color-mix(in srgb, var(--color-shadow) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-text) 4%, transparent)',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden', zIndex: 2000,
-        fontFamily: 'Ubuntu, sans-serif',
+        fontFamily: 'var(--font-ui)',
       }}
     >
       {/* ── Header: user info ── */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: '14px',
         padding: '16px 18px 12px',
-        background: 'linear-gradient(180deg, #121f33 0%, #0e1828 100%)',
-        borderBottom: '1px solid #182840',
+        background: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface) 100%)',
+        borderBottom: '1px solid var(--color-raised)',
         flexShrink: 0,
       }}>
         <div style={{
-          width: 42, height: 42, borderRadius: '50%',
-          background: 'linear-gradient(135deg, #00D4FF, #7C3AED)',
+          width: 42, height: 42, borderRadius: 'var(--radius-round)',
+          background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '15px', fontWeight: 700, color: 'white', flexShrink: 0,
-          fontFamily: 'Ubuntu, sans-serif',
-          boxShadow: '0 2px 8px rgba(0,212,255,0.3)',
+          fontSize: 'var(--text-lg)', fontWeight: 700, color: 'white', flexShrink: 0,
+          fontFamily: 'var(--font-ui)',
+          boxShadow: '0 2px 8px color-mix(in srgb, var(--color-blue) 30%, transparent)',
         }}>
           DC
         </div>
         <div>
-          <div style={{ color: '#E8F4F8', fontSize: '14px', fontWeight: 600 }}>dean</div>
-          <div style={{ color: '#8899AA', fontSize: '11px', marginTop: '1px' }}>DeanOS v2.1.0</div>
+          <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600 }}>dean</div>
+          <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', marginTop: '1px' }}>DeanOS v2.1.0</div>
         </div>
         {/* Search */}
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '8px' }}>
           <div style={{
             flex: 1, display: 'flex', alignItems: 'center',
-            backgroundColor: '#0A1525', border: '1px solid #1E2D45',
-            borderRadius: '8px', padding: '6px 12px', gap: '7px',
+            backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)',
+            borderRadius: 'var(--radius-window)', padding: '6px 12px', gap: '7px',
           }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-              <circle cx="11" cy="11" r="8" stroke="#8899AA" strokeWidth="2"/>
-              <path d="m21 21-4.35-4.35" stroke="#8899AA" strokeWidth="2" strokeLinecap="round"/>
+              <circle cx="11" cy="11" r="8" stroke="var(--color-muted)" strokeWidth="2"/>
+              <path d="m21 21-4.35-4.35" stroke="var(--color-muted)" strokeWidth="2" strokeLinecap="round"/>
             </svg>
             <input
               ref={searchRef}
@@ -162,14 +162,14 @@ export default function StartMenu() {
               placeholder="Search..."
               style={{
                 background: 'none', border: 'none', outline: 'none',
-                color: '#E8F4F8', fontSize: '13px', flex: 1, minWidth: 0,
-                fontFamily: 'Ubuntu, sans-serif',
+                color: 'var(--color-text)', fontSize: 'var(--text-base)', flex: 1, minWidth: 0,
+                fontFamily: 'var(--font-ui)',
               }}
             />
             {query && (
               <button onClick={() => setQuery('')} style={{
-                background: 'none', border: 'none', color: '#8899AA',
-                cursor: 'pointer', padding: 0, fontSize: '14px', lineHeight: 1,
+                background: 'none', border: 'none', color: 'var(--color-muted)',
+                cursor: 'pointer', padding: 0, fontSize: 'var(--text-md)', lineHeight: 1,
               }}>×</button>
             )}
           </div>
@@ -182,21 +182,21 @@ export default function StartMenu() {
         {/* Left column: Favourites + Categories */}
         <div style={{
           width: 192, flexShrink: 0,
-          borderRight: '1px solid #1A2D45',
+          borderRight: '1px solid var(--color-raised)',
           display: 'flex', flexDirection: 'column',
           overflowY: 'auto', padding: '10px 8px',
         }}>
           {/* Favourites — only shown when not searching */}
           {!query && (
             <>
-              <div style={{ fontSize: '10px', color: '#3A5070', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, padding: '2px 10px 8px' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, padding: '2px 10px 8px' }}>
                 Favourites
               </div>
               {favApps.map(app => (
                 <FavRow key={app.id} app={app} onLaunch={() => launch(app)} />
               ))}
-              <div style={{ borderTop: '1px solid #1A2D45', margin: '10px 4px' }} />
-              <div style={{ fontSize: '10px', color: '#3A5070', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, padding: '2px 10px 8px' }}>
+              <div style={{ borderTop: '1px solid var(--color-raised)', margin: '10px 4px' }} />
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, padding: '2px 10px 8px' }}>
                 Categories
               </div>
               {CATEGORIES.map(cat => (
@@ -210,7 +210,7 @@ export default function StartMenu() {
             </>
           )}
           {query && (
-            <div style={{ padding: '8px 10px', color: '#8899AA', fontSize: '12px' }}>
+            <div style={{ padding: '8px 10px', color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>
               Searching all apps…
             </div>
           )}
@@ -219,7 +219,7 @@ export default function StartMenu() {
         {/* Right column: App list */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '10px 6px' }}>
           {filtered.length === 0 ? (
-            <div style={{ padding: '24px 16px', color: '#3A5070', fontSize: '13px', textAlign: 'center' }}>
+            <div style={{ padding: '24px 16px', color: 'var(--color-muted)', fontSize: 'var(--text-base)', textAlign: 'center' }}>
               No apps found for "{query}"
             </div>
           ) : (
@@ -242,12 +242,12 @@ function FavRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   return (
     <button onClick={onLaunch} style={{
       display: 'flex', alignItems: 'center', gap: '10px',
-      padding: '7px 10px', borderRadius: '7px', border: 'none',
-      background: 'transparent', color: '#C0D4E8',
-      fontSize: '12px', cursor: 'pointer', width: '100%', textAlign: 'left',
-      fontFamily: 'Ubuntu, sans-serif', transition: 'background 0.1s',
+      padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
+      background: 'transparent', color: 'var(--color-text)',
+      fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
+      fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = '#1A2D45' }}
+      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)' }}
       onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
     >
       <AppIcon iconId={app.iconId} size={22} />
@@ -262,16 +262,16 @@ function CatRow({ cat, active, onClick }: {
   return (
     <button onClick={onClick} style={{
       display: 'flex', alignItems: 'center', gap: '10px',
-      padding: '7px 10px', borderRadius: '7px', border: 'none',
-      background: active ? '#1A3050' : 'transparent',
-      color: active ? '#00D4FF' : '#8899AA',
-      fontSize: '12px', cursor: 'pointer', width: '100%', textAlign: 'left',
-      fontFamily: 'Ubuntu, sans-serif', transition: 'background 0.1s, color 0.1s',
+      padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
+      background: active ? 'var(--color-raised)' : 'transparent',
+      color: active ? 'var(--color-blue)' : 'var(--color-muted)',
+      fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
+      fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
-      onMouseEnter={e => { if (!active) e.currentTarget.style.background = '#1A2D45' }}
+      onMouseEnter={e => { if (!active) e.currentTarget.style.background = 'var(--color-raised)' }}
       onMouseLeave={e => { if (!active) e.currentTarget.style.background = 'transparent' }}
     >
-      <span style={{ width: 22, textAlign: 'center', fontSize: '13px' }}>{cat.icon}</span>
+      <span style={{ width: 22, textAlign: 'center', fontSize: 'var(--text-base)' }}>{cat.icon}</span>
       {cat.label}
     </button>
   )
@@ -281,18 +281,18 @@ function AppRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   return (
     <button onClick={onLaunch} style={{
       display: 'flex', alignItems: 'center', gap: '12px',
-      padding: '8px 10px', borderRadius: '8px', border: 'none',
-      background: 'transparent', color: '#C0D4E8',
+      padding: '8px 10px', borderRadius: 'var(--radius-window)', border: 'none',
+      background: 'transparent', color: 'var(--color-text)',
       cursor: 'pointer', width: '100%', textAlign: 'left',
-      fontFamily: 'Ubuntu, sans-serif', transition: 'background 0.1s',
+      fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = '#1A2D45' }}
+      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)' }}
       onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
     >
       <AppIcon iconId={app.iconId} size={32} />
       <div>
-        <div style={{ fontSize: '13px', fontWeight: 500, color: '#E8F4F8' }}>{app.name}</div>
-        <div style={{ fontSize: '11px', color: '#8899AA', marginTop: '1px' }}>{app.description}</div>
+        <div style={{ fontSize: 'var(--text-base)', fontWeight: 500, color: 'var(--color-text)' }}>{app.name}</div>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', marginTop: '1px' }}>{app.description}</div>
       </div>
     </button>
   )
@@ -313,23 +313,23 @@ function BottomBar({ onLaunch, openWindow, windows, focusWindow }: {
   const iconBtn = (label: string, onClick: () => void, title: string): React.ReactNode => (
     <button key={label} title={title} onClick={onClick} style={{
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px',
-      background: 'none', border: 'none', color: '#8899AA',
-      cursor: 'pointer', padding: '6px 10px', borderRadius: '7px',
-      fontSize: '10px', fontFamily: 'Ubuntu, sans-serif',
-      transition: 'background 0.1s, color 0.1s',
+      background: 'none', border: 'none', color: 'var(--color-muted)',
+      cursor: 'pointer', padding: '6px 10px', borderRadius: 'var(--radius-window)',
+      fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)',
+      transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = '#1A2D45'; e.currentTarget.style.color = '#E8F4F8' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = '#8899AA' }}
+      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)'; e.currentTarget.style.color = 'var(--color-text)' }}
+      onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = 'var(--color-muted)' }}
     >
-      <span style={{ fontSize: '16px' }}>{label}</span>
+      <span style={{ fontSize: 'var(--text-lg)' }}>{label}</span>
       {title}
     </button>
   )
 
   return (
     <div style={{
-      borderTop: '1px solid #182840', padding: '6px 12px',
-      backgroundColor: '#0b1420',
+      borderTop: '1px solid var(--color-raised)', padding: '6px 12px',
+      backgroundColor: 'var(--color-bg)',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       flexShrink: 0,
     }}>
@@ -354,13 +354,13 @@ function PlaceBtn({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   return (
     <button onClick={onLaunch} title={app.name} style={{
       display: 'flex', alignItems: 'center', gap: '7px',
-      background: 'none', border: 'none', color: '#8899AA',
-      cursor: 'pointer', padding: '5px 10px', borderRadius: '7px',
-      fontSize: '12px', fontFamily: 'Ubuntu, sans-serif',
-      transition: 'background 0.1s, color 0.1s',
+      background: 'none', border: 'none', color: 'var(--color-muted)',
+      cursor: 'pointer', padding: '5px 10px', borderRadius: 'var(--radius-window)',
+      fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
+      transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = '#1A2D45'; e.currentTarget.style.color = '#E8F4F8' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = '#8899AA' }}
+      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)'; e.currentTarget.style.color = 'var(--color-text)' }}
+      onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = 'var(--color-muted)' }}
     >
       <AppIcon iconId={app.iconId} size={18} />
       {app.name}

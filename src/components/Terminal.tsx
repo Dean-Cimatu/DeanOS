@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useWindowStore } from '../store/windowStore'
+import { resolveToken } from '../styles/color'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -15,12 +16,12 @@ const err = (text: string): Line => [s(text, RED)]
 const dim = (text: string): Line => [s(text, DIM)]
 const EMPTY: Line = [s('')]
 
-const CYAN   = '#00D4FF'
-const GREEN  = '#00FF88'
-const WHITE  = '#E8F4F8'
-const DIM    = '#8899AA'
-const RED    = '#FF4444'
-const YELLOW = '#FFD700'
+const CYAN   = 'var(--color-blue)'
+const GREEN  = 'var(--color-green)'
+const WHITE  = 'var(--color-text)'
+const DIM    = 'var(--color-muted)'
+const RED    = 'var(--color-red)'
+const YELLOW = 'var(--color-yellow)'
 
 // ── Virtual filesystem ─────────────────────────────────────────────────────
 
@@ -42,8 +43,8 @@ const WELCOME: Line[] = [
   EMPTY,
 ]
 
-const GRASS = '#4ADE80'
-const DIRT  = '#92400E'
+const GRASS = 'var(--color-green)'
+const DIRT  = 'var(--color-muted)'
 
 const NEOFETCH_LINES: Line[] = [
   // Grass — solid top row
@@ -373,15 +374,23 @@ function MatrixCanvas({ onDone }: { onDone: () => void }) {
       onDone()
     }, 5000)
 
+    // Canvas cannot read var(), so look the tokens up once before drawing
+    const shadow = resolveToken('--color-shadow')
+    const head = resolveToken('--color-text')
+    const trail = resolveToken('--color-green')
+    const font = `13px ${resolveToken('--font-mono')}`
+
     const draw = () => {
-      ctx.fillStyle = 'rgba(0,0,0,0.06)'
+      ctx.globalAlpha = 0.06
+      ctx.fillStyle = shadow
       ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.font = '13px "JetBrains Mono", monospace'
+      ctx.globalAlpha = 1
+      ctx.font = font
 
       for (let i = 0; i < drops.length; i++) {
         const char = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)]
         const y = drops[i] * 14
-        ctx.fillStyle = drops[i] < 1 ? '#FFFFFF' : '#00FF88'
+        ctx.fillStyle = drops[i] < 1 ? head : trail
         ctx.fillText(char, i * 14, y)
         if (y > canvas.height && Math.random() > 0.975) drops[i] = 0
         drops[i] += 1
@@ -540,8 +549,8 @@ export default function Terminal() {
     <div
       style={{
         position: 'relative', width: '100%', height: '100%',
-        backgroundColor: '#0A0F1E', fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '13px', display: 'flex', flexDirection: 'column', overflow: 'hidden',
+        backgroundColor: 'var(--color-bg)', fontFamily: 'var(--font-mono)',
+        fontSize: 'var(--text-base)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}
       onClick={() => inputRef.current?.focus()}
     >

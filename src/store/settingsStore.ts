@@ -2,7 +2,7 @@ import { create } from 'zustand'
 
 const DEFAULTS = {
   theme: 'dark' as const,
-  accentColor: '#00D4FF',
+  accentColor: 'var(--color-blue)',
   wallpaper: 'aurora' as const,
   fontSize: 'medium' as const,
 }

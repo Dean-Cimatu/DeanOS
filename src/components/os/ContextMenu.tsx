@@ -53,33 +53,33 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
       transition={{ duration: 0.1, ease: 'easeOut' }}
       style={{
         position: 'fixed', left: x, top: y, zIndex: 7000, width: MENU_W,
-        backgroundColor: '#1E2D45', border: '1px solid #2A3F5F', borderRadius: '8px',
-        padding: '4px 0', boxShadow: '0 25px 50px rgba(0,0,0,0.6)',
+        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '4px 0', boxShadow: 'var(--shadow-window)',
         transformOrigin: 'top left', userSelect: 'none',
       }}
     >
       {items.map((item, i) =>
         item.divider ? (
-          <div key={i} style={{ borderTop: '1px solid #2A3F5F', margin: '4px 0' }} />
+          <div key={i} style={{ borderTop: '1px solid var(--color-raised)', margin: '4px 0' }} />
         ) : (
           <div
             key={i}
             onClick={() => { item.onClick?.(); onClose() }}
             style={{
-              padding: '7px 12px', fontSize: '13px',
-              color: item.danger ? '#FF4444' : '#E8F4F8',
+              padding: '7px 12px', fontSize: 'var(--text-base)',
+              color: item.danger ? 'var(--color-red)' : 'var(--color-text)',
               cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px',
-              fontFamily: 'Ubuntu, sans-serif', transition: 'background-color 0.08s',
+              fontFamily: 'var(--font-ui)', transition: 'background-color var(--duration-fast)',
             }}
             onMouseEnter={e => {
-              e.currentTarget.style.backgroundColor = item.danger ? '#3A1A1A' : '#243355'
+              e.currentTarget.style.backgroundColor = item.danger ? 'var(--color-raised)' : 'var(--color-raised)'
             }}
             onMouseLeave={e => {
               e.currentTarget.style.backgroundColor = 'transparent'
             }}
           >
             {item.icon && (
-              <span style={{ fontSize: '13px', width: '16px', textAlign: 'center', flexShrink: 0 }}>
+              <span style={{ fontSize: 'var(--text-base)', width: '16px', textAlign: 'center', flexShrink: 0 }}>
                 {item.icon}
               </span>
             )}

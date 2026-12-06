@@ -79,10 +79,10 @@ const AppCard = ({ appId, index }: AppCardProps) => {
         width: '72vw',
         maxWidth: 320,
         height: '58vh',
-        borderRadius: 20,
+        borderRadius: 'var(--radius-window)',
         overflow: 'hidden',
-        background: 'linear-gradient(145deg, #1E2D45, #121929)',
-        border: '1px solid #2A3F5F',
+        background: 'linear-gradient(145deg, var(--color-raised), var(--color-surface))',
+        border: '1px solid var(--color-raised)',
         cursor: 'grab',
         display: 'flex',
         flexDirection: 'column',
@@ -92,14 +92,14 @@ const AppCard = ({ appId, index }: AppCardProps) => {
       <div style={{
         display: 'flex', alignItems: 'center', gap: 10,
         padding: '12px 14px',
-        borderBottom: '1px solid #2A3F5F',
+        borderBottom: '1px solid var(--color-raised)',
         flexShrink: 0,
-        background: '#121929',
+        background: 'var(--color-surface)',
       }}>
         <AppIcon iconId={appId} size={28} />
         <span style={{
-          color: '#E8F4F8', fontSize: 14, fontWeight: 600,
-          fontFamily: 'Inter, -apple-system, sans-serif',
+          color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600,
+          fontFamily: 'var(--font-ui)',
           flex: 1,
         }}>
           {app.name}
@@ -108,9 +108,9 @@ const AppCard = ({ appId, index }: AppCardProps) => {
           onPointerDown={e => e.stopPropagation()}
           onPointerUp={e => { e.stopPropagation(); dismiss() }}
           style={{
-            background: 'rgba(255,255,255,0.08)', border: 'none',
-            color: '#8899AA', fontSize: 16, lineHeight: 1,
-            width: 26, height: 26, borderRadius: 6,
+            background: 'color-mix(in srgb, var(--color-text) 8%, transparent)', border: 'none',
+            color: 'var(--color-muted)', fontSize: 'var(--text-lg)', lineHeight: 1,
+            width: 26, height: 26, borderRadius: 'var(--radius-window)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: 'pointer', flexShrink: 0,
             WebkitTapHighlightColor: 'transparent',
@@ -137,8 +137,8 @@ const AppCard = ({ appId, index }: AppCardProps) => {
         pointerEvents: 'none',
       }}>
         <span style={{
-          color: 'rgba(255,255,255,0.2)', fontSize: 10,
-          fontFamily: 'Inter, -apple-system, sans-serif',
+          color: 'color-mix(in srgb, var(--color-text) 20%, transparent)', fontSize: 'var(--text-xs)',
+          fontFamily: 'var(--font-ui)',
         }}>
           Swipe up to close
         </span>
@@ -174,7 +174,7 @@ export const MobileAppSwitcher = () => {
             top: 0, right: 0, bottom: 0, left: 0,
             zIndex: 700,
             display: 'flex', flexDirection: 'column',
-            background: 'rgba(10,15,30,0.92)',
+            background: 'color-mix(in srgb, var(--color-bg) 92%, transparent)',
             backdropFilter: 'blur(24px)',
             WebkitBackdropFilter: 'blur(24px)',
           }}
@@ -186,8 +186,8 @@ export const MobileAppSwitcher = () => {
             flexShrink: 0,
           }}>
             <span style={{
-              color: '#E8F4F8', fontSize: 22, fontWeight: 700,
-              fontFamily: 'Inter, -apple-system, sans-serif',
+              color: 'var(--color-text)', fontSize: 'var(--text-2xl)', fontWeight: 700,
+              fontFamily: 'var(--font-ui)',
             }}>
               Recent Apps
             </span>
@@ -200,8 +200,8 @@ export const MobileAppSwitcher = () => {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <span style={{
-                color: '#8899AA', fontSize: 15,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                color: 'var(--color-muted)', fontSize: 'var(--text-lg)',
+                fontFamily: 'var(--font-ui)',
               }}>
                 No recent apps
               </span>
@@ -244,10 +244,10 @@ export const MobileAppSwitcher = () => {
               onPointerUp={clearAll}
               style={{
                 background: 'none',
-                border: '1px solid rgba(255,59,48,0.4)',
-                borderRadius: 9999,
-                color: '#FF3B30', fontSize: 14,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                border: '1px solid color-mix(in srgb, var(--color-red) 40%, transparent)',
+                borderRadius: 'var(--radius-round)',
+                color: 'var(--color-red)', fontSize: 'var(--text-md)',
+                fontFamily: 'var(--font-ui)',
                 padding: '8px 28px',
                 cursor: 'pointer',
                 WebkitTapHighlightColor: 'transparent',

@@ -20,17 +20,17 @@ import Screensaver from './os/Screensaver'
 
 const WALLPAPERS: Record<string, string> = {
   aurora: [
-    'radial-gradient(ellipse 80% 50% at 16% 24%, rgba(58,80,185,0.22) 0%, transparent 55%)',
-    'radial-gradient(ellipse 60% 44% at 83% 72%, rgba(105,42,175,0.18) 0%, transparent 50%)',
-    'radial-gradient(ellipse 50% 35% at 50% 105%, rgba(18,38,115,0.25) 0%, transparent 40%)',
-    'linear-gradient(165deg, #07090e 0%, #0b1120 48%, #08091a 100%)',
+    'radial-gradient(ellipse 80% 50% at 16% 24%, color-mix(in srgb, var(--color-blue) 22%, transparent) 0%, transparent 55%)',
+    'radial-gradient(ellipse 60% 44% at 83% 72%, color-mix(in srgb, var(--color-blue) 18%, transparent) 0%, transparent 50%)',
+    'radial-gradient(ellipse 50% 35% at 50% 105%, color-mix(in srgb, var(--color-blue) 25%, transparent) 0%, transparent 40%)',
+    'linear-gradient(165deg, var(--color-shadow) 0%, var(--color-bg) 48%, var(--color-bg) 100%)',
   ].join(', '),
   grid: [
-    'repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(38,58,100,0.22) 39px, rgba(38,58,100,0.22) 40px)',
-    'repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(38,58,100,0.22) 39px, rgba(38,58,100,0.22) 40px)',
-    'linear-gradient(155deg, #06080e 0%, #09101c 100%)',
+    'repeating-linear-gradient(0deg, transparent, transparent 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 40px)',
+    'repeating-linear-gradient(90deg, transparent, transparent 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 39px, color-mix(in srgb, var(--color-raised) 22%, transparent) 40px)',
+    'linear-gradient(155deg, var(--color-shadow) 0%, var(--color-bg) 100%)',
   ].join(', '),
-  minimal: 'linear-gradient(160deg, #0a0c14 0%, #0d1320 55%, #0a0e18 100%)',
+  minimal: 'linear-gradient(160deg, var(--color-bg) 0%, var(--color-bg) 55%, var(--color-bg) 100%)',
 }
 
 export default function Desktop() {
@@ -162,7 +162,7 @@ export default function Desktop() {
       {/* Taskbar */}
       <div
         style={{
-          height: '40px', backgroundColor: 'rgba(10,15,30,0.95)', borderTop: '1px solid #1E2D45',
+          height: '40px', backgroundColor: 'color-mix(in srgb, var(--color-bg) 95%, transparent)', borderTop: '1px solid var(--color-raised)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 8px', backdropFilter: 'blur(8px)', zIndex: 1000, flexShrink: 0,
         }}
@@ -172,10 +172,10 @@ export default function Desktop() {
           ref={startBtnRef}
           onMouseDown={e => { e.stopPropagation(); setMenuOpen(o => !o); setActiveTray(null) }}
           style={{
-            backgroundColor: menuOpen ? '#00D4FF' : '#1E2D45', color: menuOpen ? '#0A0F1E' : '#E8F4F8',
-            border: '1px solid #2A3F5F', borderRadius: '6px', padding: '4px 14px',
-            fontFamily: '"JetBrains Mono", monospace', fontSize: '13px', fontWeight: 600,
-            cursor: 'pointer', transition: 'background-color 0.15s, color 0.15s',
+            backgroundColor: menuOpen ? 'var(--color-blue)' : 'var(--color-raised)', color: menuOpen ? 'var(--color-muted)' : 'var(--color-text)',
+            border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)', padding: '4px 14px',
+            fontFamily: 'var(--font-mono)', fontSize: 'var(--text-base)', fontWeight: 600,
+            cursor: 'pointer', transition: 'background-color var(--duration-fast), color var(--duration-fast)',
           }}
         >
           D

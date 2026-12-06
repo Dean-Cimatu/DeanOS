@@ -1,4 +1,5 @@
 import { useWindowStore } from '../../store/windowStore'
+import { alpha } from '../../styles/color'
 
 interface GameCard {
   id: string
@@ -22,7 +23,7 @@ const GAMES: GameCard[] = [
     tags: ['Pico-8', 'Lua', 'Pseudo-3D'],
     engine: 'Pico-8',
     iconEmoji: '🏎️',
-    color: '#c8894a',
+    color: 'var(--color-yellow)',
     windowId: 'picoracer',
     windowTitle: 'Pico Racer',
     width: 640,
@@ -35,7 +36,7 @@ const GAMES: GameCard[] = [
     tags: ['Godot 4', 'GDScript', 'Roguelike'],
     engine: 'Godot 4',
     iconEmoji: '⚔️',
-    color: '#8a78e8',
+    color: 'var(--color-blue)',
     windowId: 'roguesurvivor',
     windowTitle: 'Rogue Survivor',
     width: 800,
@@ -65,19 +66,19 @@ export default function GameLibrary() {
   return (
     <div style={{
       width: '100%', height: '100%',
-      backgroundColor: '#0D1828',
-      fontFamily: 'Ubuntu, sans-serif',
+      backgroundColor: 'var(--color-surface)',
+      fontFamily: 'var(--font-ui)',
       display: 'flex', flexDirection: 'column',
     }}>
       {/* Header */}
       <div style={{
         padding: '16px 24px 12px',
-        borderBottom: '1px solid #1E2D45',
-        backgroundColor: '#0A0F1E',
+        borderBottom: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--color-bg)',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: '16px', fontWeight: 700, color: '#E8F4F8' }}>Games</div>
-        <div style={{ fontSize: '12px', color: '#4A6080', marginTop: '2px' }}>
+        <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text)' }}>Games</div>
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: '2px' }}>
           {GAMES.length} games — in development
         </div>
       </div>
@@ -96,22 +97,22 @@ export default function GameLibrary() {
             key={game.id}
             onClick={() => launch(game)}
             style={{
-              backgroundColor: '#111E30',
-              border: '1px solid #1E2D45',
-              borderRadius: '12px',
+              backgroundColor: 'var(--color-surface)',
+              border: '1px solid var(--color-raised)',
+              borderRadius: 'var(--radius-window)',
               overflow: 'hidden',
               cursor: 'pointer',
-              transition: 'border-color 0.15s, transform 0.15s, box-shadow 0.15s',
+              transition: 'border-color var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast)',
             }}
             onMouseEnter={e => {
               const el = e.currentTarget as HTMLElement
               el.style.borderColor = game.color
               el.style.transform = 'translateY(-2px)'
-              el.style.boxShadow = `0 8px 28px rgba(0,0,0,0.4), 0 0 0 1px ${game.color}44`
+              el.style.boxShadow = `0 8px 28px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 1px ${alpha(game.color, 27)}`
             }}
             onMouseLeave={e => {
               const el = e.currentTarget as HTMLElement
-              el.style.borderColor = '#1E2D45'
+              el.style.borderColor = 'var(--color-raised)'
               el.style.transform = 'none'
               el.style.boxShadow = 'none'
             }}
@@ -119,19 +120,19 @@ export default function GameLibrary() {
             {/* Banner */}
             <div style={{
               height: '110px',
-              backgroundColor: '#0A0F1E',
+              backgroundColor: 'var(--color-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '52px', position: 'relative',
-              borderBottom: `2px solid ${game.color}33`,
+              fontSize: 'var(--text-4xl)', position: 'relative',
+              borderBottom: `2px solid ${alpha(game.color, 20)}`,
             }}>
               {game.iconEmoji}
               {/* IN DEV badge */}
               <div style={{
                 position: 'absolute', top: '10px', right: '10px',
-                backgroundColor: '#FFD700', color: '#0A0F1E',
-                fontSize: '9px', fontWeight: 700,
-                padding: '2px 8px', borderRadius: '999px',
-                letterSpacing: '0.07em', fontFamily: '"JetBrains Mono", monospace',
+                backgroundColor: 'var(--color-yellow)', color: 'var(--color-muted)',
+                fontSize: 'var(--text-xs)', fontWeight: 700,
+                padding: '2px 8px', borderRadius: 'var(--radius-round)',
+                letterSpacing: '0.07em', fontFamily: 'var(--font-mono)',
               }}>
                 IN DEV
               </div>
@@ -139,10 +140,10 @@ export default function GameLibrary() {
 
             {/* Info */}
             <div style={{ padding: '12px 14px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: '#dce8f5', marginBottom: '4px' }}>
+              <div style={{ fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--color-text)', marginBottom: '4px' }}>
                 {game.title}
               </div>
-              <div style={{ fontSize: '12px', color: '#5A6F88', lineHeight: 1.5, marginBottom: '10px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', lineHeight: 1.5, marginBottom: '10px' }}>
                 {game.description}
               </div>
 
@@ -150,11 +151,11 @@ export default function GameLibrary() {
               <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
                 {game.tags.map(tag => (
                   <span key={tag} style={{
-                    backgroundColor: '#0D1828',
-                    border: '1px solid #1E3045',
-                    color: '#8298b0', fontSize: '10px',
-                    padding: '2px 7px', borderRadius: '4px',
-                    fontFamily: '"JetBrains Mono", monospace',
+                    backgroundColor: 'var(--color-surface)',
+                    border: '1px solid var(--color-raised)',
+                    color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+                    padding: '2px 7px', borderRadius: 'var(--radius-control)',
+                    fontFamily: 'var(--font-mono)',
                   }}>
                     {tag}
                   </span>
@@ -164,16 +165,16 @@ export default function GameLibrary() {
 
             {/* Launch row */}
             <div style={{
-              borderTop: '1px solid #1A2D3A',
+              borderTop: '1px solid var(--color-raised)',
               padding: '8px 14px',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             }}>
-              <span style={{ fontSize: '11px', color: '#3A5070' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>
                 Built with {game.engine}
               </span>
               <span style={{
-                fontSize: '11px', color: game.color,
-                fontFamily: '"JetBrains Mono", monospace',
+                fontSize: 'var(--text-xs)', color: game.color,
+                fontFamily: 'var(--font-mono)',
               }}>
                 Open ›
               </span>

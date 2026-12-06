@@ -35,8 +35,8 @@ export const MobileHomeScreen = () => {
         top: 0, right: 0, bottom: 0, left: 0,
         zIndex: 0,
         background: [
-          'radial-gradient(ellipse at 30% 20%, #003355 0%, #0A0F1E 60%)',
-          'radial-gradient(ellipse at 70% 80%, #001a33 0%, transparent 50%)',
+          'radial-gradient(ellipse at 30% 20%, var(--color-raised) 0%, var(--color-bg) 60%)',
+          'radial-gradient(ellipse at 70% 80%, var(--color-surface) 0%, transparent 50%)',
         ].join(', '),
       }} />
 
@@ -47,7 +47,7 @@ export const MobileHomeScreen = () => {
         top: 0, left: 0, right: 0,
         height: '12%',
         zIndex: 1,
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%)',
+        background: 'linear-gradient(to bottom, color-mix(in srgb, var(--color-shadow) 45%, transparent) 0%, transparent 100%)',
         pointerEvents: 'none',
       }} />
 
@@ -98,11 +98,11 @@ export const MobileHomeScreen = () => {
       {/* Dock — leave 36px at bottom for the home indicator pill */}
       <div style={{ position: 'relative', zIndex: 10, margin: '0 16px 36px' }}>
         <div style={{
-          background: 'rgba(255,255,255,0.1)',
+          background: 'color-mix(in srgb, var(--color-text) 10%, transparent)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          borderRadius: 24,
-          border: '1px solid rgba(255,255,255,0.15)',
+          borderRadius: 'var(--radius-window)',
+          border: '1px solid color-mix(in srgb, var(--color-text) 15%, transparent)',
           padding: '12px 16px',
           display: 'flex', justifyContent: 'space-around', alignItems: 'center',
         }}>
@@ -132,9 +132,9 @@ export const MobileHomeScreen = () => {
             exit={{ opacity: 0 }}
           >
             <span style={{
-              color: 'rgba(255,255,255,0.4)',
-              fontSize: 12,
-              fontFamily: 'Inter, -apple-system, sans-serif',
+              color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
+              fontSize: 'var(--text-sm)',
+              fontFamily: 'var(--font-ui)',
             }}>
               ↑ Swipe up for all apps
             </span>

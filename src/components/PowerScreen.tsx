@@ -33,9 +33,9 @@ export default function PowerScreen() {
   return (
     // Outer wrapper stays black always — never fades
     <div style={{
-      position: 'fixed', inset: 0, backgroundColor: '#000',
+      position: 'fixed', inset: 0, backgroundColor: 'var(--color-shadow)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontFamily: 'Ubuntu, sans-serif', zIndex: 99999,
+      fontFamily: 'var(--font-ui)', zIndex: 99999,
     }}>
       {/* "Shutting down / Restarting" message — fades out */}
       {phase === 'message' && (
@@ -52,30 +52,30 @@ export default function PowerScreen() {
                 animate={{ rotate: -360 }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
               >
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="color-mix(in srgb, var(--color-text) 70%, transparent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="1 4 1 10 7 10"/>
                   <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
                 </svg>
               </motion.div>
-              <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: '18px', fontWeight: 300, letterSpacing: '0.04em' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-text) 80%, transparent)', fontSize: 'var(--text-xl)', fontWeight: 300, letterSpacing: '0.04em' }}>
                 Restarting…
               </div>
-              <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: '12px', fontFamily: '"JetBrains Mono", monospace' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-text) 25%, transparent)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)' }}>
                 DeanOS v2.1.0
               </div>
             </>
           ) : (
             <>
-              <div style={{ color: 'rgba(255,255,255,0.5)' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-text) 50%, transparent)' }}>
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
                   <line x1="12" y1="2" x2="12" y2="12"/>
                 </svg>
               </div>
-              <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '18px', fontWeight: 300, letterSpacing: '0.04em' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-text) 70%, transparent)', fontSize: 'var(--text-xl)', fontWeight: 300, letterSpacing: '0.04em' }}>
                 Shutting down…
               </div>
-              <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '12px', fontFamily: '"JetBrains Mono", monospace' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-text) 20%, transparent)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)' }}>
                 Please wait
               </div>
             </>
@@ -96,15 +96,15 @@ export default function PowerScreen() {
           }}
           whileHover={{ opacity: 0.7, scale: 1.06 }}
           style={{
-            width: 72, height: 72, borderRadius: '50%',
-            border: '1.5px solid rgba(255,255,255,0.35)',
+            width: 72, height: 72, borderRadius: 'var(--radius-round)',
+            border: '1.5px solid color-mix(in srgb, var(--color-text) 35%, transparent)',
             background: 'transparent', cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             outline: 'none',
           }}
         >
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
-            stroke="rgba(255,255,255,0.9)" strokeWidth="1.5"
+            stroke="color-mix(in srgb, var(--color-text) 90%, transparent)" strokeWidth="1.5"
             strokeLinecap="round" strokeLinejoin="round"
           >
             <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>

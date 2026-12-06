@@ -52,7 +52,7 @@ export const MobileAppDrawer = () => {
             top: 0, right: 0, bottom: 0, left: 0,
             zIndex: 600,
             display: 'flex', flexDirection: 'column',
-            background: 'rgba(10,15,30,0.97)',
+            background: 'color-mix(in srgb, var(--color-bg) 97%, transparent)',
             backdropFilter: 'blur(24px)',
             WebkitBackdropFilter: 'blur(24px)',
           }}
@@ -71,8 +71,8 @@ export const MobileAppDrawer = () => {
           >
             <div style={{
               width: 40, height: 4,
-              background: 'rgba(255,255,255,0.3)',
-              borderRadius: 9999,
+              background: 'color-mix(in srgb, var(--color-text) 30%, transparent)',
+              borderRadius: 'var(--radius-round)',
             }} />
           </div>
 
@@ -83,8 +83,8 @@ export const MobileAppDrawer = () => {
             flexShrink: 0,
           }}>
             <span style={{
-              fontSize: 20, fontWeight: 700, color: '#E8F4F8',
-              fontFamily: 'Inter, -apple-system, sans-serif',
+              fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--color-text)',
+              fontFamily: 'var(--font-ui)',
             }}>
               All Apps
             </span>
@@ -92,10 +92,10 @@ export const MobileAppDrawer = () => {
               onClick={closeDrawer}
               onTouchEnd={e => { e.preventDefault(); closeDrawer() }}
               style={{
-                background: 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer',
-                color: 'rgba(255,255,255,0.7)', fontSize: 13,
-                fontFamily: 'Inter, -apple-system, sans-serif',
-                padding: '6px 14px', borderRadius: 20,
+                background: 'color-mix(in srgb, var(--color-text) 10%, transparent)', border: 'none', cursor: 'pointer',
+                color: 'color-mix(in srgb, var(--color-text) 70%, transparent)', fontSize: 'var(--text-base)',
+                fontFamily: 'var(--font-ui)',
+                padding: '6px 14px', borderRadius: 'var(--radius-window)',
                 WebkitTapHighlightColor: 'transparent',
               }}
             >
@@ -106,13 +106,13 @@ export const MobileAppDrawer = () => {
           {/* Search bar */}
           <div style={{
             display: 'flex', alignItems: 'center', gap: 8,
-            background: 'rgba(255,255,255,0.08)',
-            borderRadius: 12, padding: '10px 14px',
+            background: 'color-mix(in srgb, var(--color-text) 8%, transparent)',
+            borderRadius: 'var(--radius-window)', padding: '10px 14px',
             margin: '0 16px 16px',
-            border: '1px solid rgba(255,255,255,0.08)',
+            border: '1px solid color-mix(in srgb, var(--color-text) 8%, transparent)',
             flexShrink: 0,
           }}>
-            <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 14 }}>🔍</span>
+            <span style={{ color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', fontSize: 'var(--text-md)' }}>🔍</span>
             <input
               type="text"
               placeholder="Search apps..."
@@ -123,8 +123,8 @@ export const MobileAppDrawer = () => {
               autoCapitalize="off"
               style={{
                 flex: 1, background: 'transparent', border: 'none', outline: 'none',
-                color: 'white', fontSize: 15,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                color: 'white', fontSize: 'var(--text-lg)',
+                fontFamily: 'var(--font-ui)',
               }}
             />
             {search && (
@@ -132,7 +132,7 @@ export const MobileAppDrawer = () => {
                 onClick={() => setSearch('')}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: 'rgba(255,255,255,0.4)', fontSize: 14, padding: 2,
+                  color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', fontSize: 'var(--text-md)', padding: 2,
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
@@ -150,8 +150,8 @@ export const MobileAppDrawer = () => {
                 <div style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   padding: '32px 0',
-                  color: 'rgba(255,255,255,0.4)',
-                  fontSize: 14, fontFamily: 'Inter, -apple-system, sans-serif',
+                  color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
+                  fontSize: 'var(--text-md)', fontFamily: 'var(--font-ui)',
                 }}>
                   No apps found
                 </div>
@@ -174,11 +174,11 @@ export const MobileAppDrawer = () => {
             {!filtered && grouped.map(({ category, apps }) => (
               <div key={category}>
                 <div style={{
-                  fontSize: 10, fontWeight: 700,
-                  color: 'rgba(255,255,255,0.4)',
+                  fontSize: 'var(--text-xs)', fontWeight: 700,
+                  color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
                   letterSpacing: '0.15em',
                   textTransform: 'uppercase',
-                  fontFamily: 'Inter, -apple-system, sans-serif',
+                  fontFamily: 'var(--font-ui)',
                   marginTop: 20, marginBottom: 10,
                 }}>
                   {CATEGORY_LABELS[category] ?? category}

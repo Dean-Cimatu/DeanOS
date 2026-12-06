@@ -5,10 +5,10 @@ import { useClickOutside } from '../../../hooks/useClickOutside'
 
 
 function batteryColor(level: number) {
-  if (level > 60) return '#00FF88'
-  if (level > 30) return '#E8F4F8'
-  if (level > 10) return '#FFD700'
-  return '#FF4444'
+  if (level > 60) return 'var(--color-green)'
+  if (level > 30) return 'var(--color-text)'
+  if (level > 10) return 'var(--color-yellow)'
+  return 'var(--color-red)'
 }
 
 function BatteryIcon({ level, color }: { level: number; color: string }) {
@@ -36,17 +36,17 @@ function BatteryPopover({ level, onClose }: { level: number; onClose: () => void
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', bottom: '44px', right: 0, width: '224px',
-        backgroundColor: '#1E2D45', border: '1px solid #2A3F5F', borderRadius: '12px',
-        padding: '16px', boxShadow: '0 25px 50px rgba(0,0,0,0.6)', zIndex: 9999,
-        fontFamily: '"JetBrains Mono", monospace',
+        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '16px', boxShadow: 'var(--shadow-window)', zIndex: 9999,
+        fontFamily: 'var(--font-mono)',
       }}
     >
-      <div style={{ color: '#E8F4F8', fontSize: '13px', fontWeight: 700, marginBottom: '12px' }}>Battery</div>
-      <div style={{ height: '8px', borderRadius: '4px', backgroundColor: '#0A0F1E', overflow: 'hidden', marginBottom: '10px' }}>
-        <div style={{ height: '100%', width: `${level}%`, borderRadius: '4px', backgroundColor: color, transition: 'width 0.3s ease' }} />
+      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '12px' }}>Battery</div>
+      <div style={{ height: '8px', borderRadius: 'var(--radius-control)', backgroundColor: 'var(--color-bg)', overflow: 'hidden', marginBottom: '10px' }}>
+        <div style={{ height: '100%', width: `${level}%`, borderRadius: 'var(--radius-control)', backgroundColor: color, transition: 'width var(--duration-base) ease' }} />
       </div>
-      <div style={{ color: '#E8F4F8', fontSize: '12px', marginBottom: '4px' }}>{level}% — Plugged in</div>
-      <div style={{ color: '#8899AA', fontSize: '11px' }}>About 6 hours remaining</div>
+      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', marginBottom: '4px' }}>{level}% — Plugged in</div>
+      <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)' }}>About 6 hours remaining</div>
     </motion.div>
   )
 }
@@ -68,14 +68,14 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
         onMouseLeave={() => setHovered(false)}
         style={{
           display: 'flex', alignItems: 'center', gap: '5px',
-          padding: '3px 7px', borderRadius: '5px', cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? '#1E2D45' : 'transparent', transition: 'background-color 0.12s',
+          padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
+          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent', transition: 'background-color var(--duration-fast)',
         }}
       >
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>
           <BatteryIcon level={batteryLevel} color={color} />
         </div>
-        <span style={{ color: '#8899AA', fontSize: '10px', fontFamily: '"JetBrains Mono", monospace' }}>
+        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)' }}>
           {batteryLevel}%
         </span>
       </div>

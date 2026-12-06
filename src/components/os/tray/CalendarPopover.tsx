@@ -48,18 +48,18 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
         bottom: '44px',
         right: 0,
         width: '256px',
-        backgroundColor: '#1E2D45',
-        border: '1px solid #2A3F5F',
-        borderRadius: '12px',
+        backgroundColor: 'var(--color-raised)',
+        border: '1px solid var(--color-raised)',
+        borderRadius: 'var(--radius-window)',
         padding: '16px',
-        boxShadow: '0 25px 50px rgba(0,0,0,0.6)',
+        boxShadow: 'var(--shadow-window)',
         zIndex: 9999,
-        fontFamily: '"JetBrains Mono", monospace',
+        fontFamily: 'var(--font-mono)',
       }}
     >
       {/* Digital clock */}
-      <div style={{ textAlign: 'center', marginBottom: '14px', paddingBottom: '12px', borderBottom: '1px solid #2A3F5F' }}>
-        <span style={{ color: '#00D4FF', fontSize: '22px', fontWeight: 700, letterSpacing: '0.05em' }}>
+      <div style={{ textAlign: 'center', marginBottom: '14px', paddingBottom: '12px', borderBottom: '1px solid var(--color-raised)' }}>
+        <span style={{ color: 'var(--color-blue)', fontSize: 'var(--text-2xl)', fontWeight: 700, letterSpacing: '0.05em' }}>
           {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
         </span>
       </div>
@@ -67,19 +67,19 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
         <button
-          style={{ background: 'none', border: 'none', color: '#8899AA', cursor: 'pointer', fontSize: '14px', padding: '2px 6px', borderRadius: '4px' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#E8F4F8')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#8899AA')}
+          style={{ background: 'none', border: 'none', color: 'var(--color-muted)', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
         >
           ‹
         </button>
-        <span style={{ color: '#E8F4F8', fontSize: '13px', fontWeight: 700 }}>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700 }}>
           {monthName} {year}
         </span>
         <button
-          style={{ background: 'none', border: 'none', color: '#8899AA', cursor: 'pointer', fontSize: '14px', padding: '2px 6px', borderRadius: '4px' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#E8F4F8')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#8899AA')}
+          style={{ background: 'none', border: 'none', color: 'var(--color-muted)', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
         >
           ›
         </button>
@@ -88,7 +88,7 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
       {/* Day labels */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', marginBottom: '4px' }}>
         {DAY_LABELS.map(d => (
-          <div key={d} style={{ textAlign: 'center', fontSize: '10px', color: '#8899AA', padding: '2px 0' }}>
+          <div key={d} style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--color-muted)', padding: '2px 0' }}>
             {d}
           </div>
         ))}
@@ -117,10 +117,10 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      borderRadius: '50%',
-                      fontSize: '11px',
-                      backgroundColor: isToday ? '#00D4FF' : 'transparent',
-                      color: isToday ? '#0A0F1E' : '#C8D8E8',
+                      borderRadius: 'var(--radius-round)',
+                      fontSize: 'var(--text-xs)',
+                      backgroundColor: isToday ? 'var(--color-blue)' : 'transparent',
+                      color: isToday ? 'var(--color-muted)' : 'var(--color-text)',
                       fontWeight: isToday ? 700 : 400,
                     }}
                   >

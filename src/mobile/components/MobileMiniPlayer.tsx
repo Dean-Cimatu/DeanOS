@@ -10,8 +10,8 @@ const Waveform = () => (
       <motion.div
         key={i}
         style={{
-          width: 3, borderRadius: 9999,
-          background: '#00D4FF',
+          width: 3, borderRadius: 'var(--radius-round)',
+          background: 'var(--color-blue)',
           originY: 1,
         }}
         animate={{ height: ['4px', '14px', '4px'] }}
@@ -57,37 +57,37 @@ export const MobileMiniPlayer = () => {
             style={{
               display: 'flex', alignItems: 'center', gap: 12,
               padding: '10px 14px',
-              borderRadius: 20,
-              background: 'rgba(30,45,69,0.92)',
+              borderRadius: 'var(--radius-window)',
+              background: 'color-mix(in srgb, var(--color-raised) 92%, transparent)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
-              border: '1px solid rgba(42,63,95,0.8)',
+              border: '1px solid color-mix(in srgb, var(--color-raised) 80%, transparent)',
               cursor: 'pointer',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+              boxShadow: 'var(--shadow-menu)',
             }}
           >
             {/* Album art */}
             <div style={{
-              width: 40, height: 40, borderRadius: 10, flexShrink: 0,
-              background: 'linear-gradient(135deg, rgba(0,212,255,0.3), #003355)',
+              width: 40, height: 40, borderRadius: 'var(--radius-window)', flexShrink: 0,
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--color-blue) 30%, transparent), var(--color-raised))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              <span style={{ fontSize: 18 }}>🎵</span>
+              <span style={{ fontSize: 'var(--text-xl)' }}>🎵</span>
             </div>
 
             {/* Track info */}
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{
-                color: '#E8F4F8', fontSize: 13, fontWeight: 600, lineHeight: 1.2,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600, lineHeight: 1.2,
+                fontFamily: 'var(--font-ui)',
                 margin: 0,
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
               }}>
                 Dean's Playlist
               </p>
               <p style={{
-                color: '#8899AA', fontSize: 11,
-                fontFamily: 'Inter, -apple-system, sans-serif',
+                color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+                fontFamily: 'var(--font-ui)',
                 margin: '2px 0 0',
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
               }}>
@@ -108,7 +108,7 @@ export const MobileMiniPlayer = () => {
                 width: 32, height: 32, flexShrink: 0,
                 background: 'none', border: 'none', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: '#E8F4F8', fontSize: 18,
+                color: 'var(--color-text)', fontSize: 'var(--text-xl)',
                 WebkitTapHighlightColor: 'transparent',
                 padding: 0,
               }}

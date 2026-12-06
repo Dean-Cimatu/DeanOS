@@ -79,11 +79,11 @@ function BarBtn({ children, title, danger = false, onClick }: {
       onMouseLeave={() => setHov(false)}
       style={{
         display: 'flex', alignItems: 'center', gap: '6px',
-        padding: '6px 12px', borderRadius: '6px', border: 'none',
-        background: hov ? 'rgba(255,255,255,0.12)' : 'transparent',
-        color: hov && danger ? '#FF6B6B' : hov ? '#E8F4F8' : 'rgba(255,255,255,0.5)',
-        fontSize: '12px', cursor: 'pointer', fontFamily: 'Ubuntu, sans-serif',
-        transition: 'background 0.12s, color 0.12s',
+        padding: '6px 12px', borderRadius: 'var(--radius-window)', border: 'none',
+        background: hov ? 'color-mix(in srgb, var(--color-text) 12%, transparent)' : 'transparent',
+        color: hov && danger ? 'var(--color-red)' : hov ? 'var(--color-text)' : 'color-mix(in srgb, var(--color-text) 50%, transparent)',
+        fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
+        transition: 'background var(--duration-fast), color var(--duration-fast)',
       }}
     >
       {children}
@@ -172,14 +172,14 @@ export default function Login() {
         position: 'fixed', inset: 0,
         // Mint-like wallpaper: deep, atmospheric, slightly colourful
         background: [
-          'radial-gradient(ellipse 130% 70% at 50% 110%, rgba(12,50,105,0.55) 0%, transparent 55%)',
-          'radial-gradient(ellipse 90% 60% at 8% 30%, rgba(50,15,110,0.2) 0%, transparent 50%)',
-          'radial-gradient(ellipse 70% 60% at 92% 18%, rgba(60,12,120,0.15) 0%, transparent 55%)',
-          'linear-gradient(170deg, #06080e 0%, #080e1a 42%, #07091a 100%)',
+          'radial-gradient(ellipse 130% 70% at 50% 110%, color-mix(in srgb, var(--color-raised) 55%, transparent) 0%, transparent 55%)',
+          'radial-gradient(ellipse 90% 60% at 8% 30%, color-mix(in srgb, var(--color-raised) 20%, transparent) 0%, transparent 50%)',
+          'radial-gradient(ellipse 70% 60% at 92% 18%, color-mix(in srgb, var(--color-blue) 15%, transparent) 0%, transparent 55%)',
+          'linear-gradient(170deg, var(--color-shadow) 0%, var(--color-bg) 42%, var(--color-bg) 100%)',
         ].join(', '),
         display: 'flex', flexDirection: 'column',
         alignItems: 'center',
-        fontFamily: 'Ubuntu, sans-serif',
+        fontFamily: 'var(--font-ui)',
         overflow: 'hidden',
         userSelect: 'none',
       }}
@@ -187,7 +187,7 @@ export default function Login() {
       {/* ── Faint vignette ── */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0,0,0,0.55) 100%)',
+        background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, color-mix(in srgb, var(--color-shadow) 55%, transparent) 100%)',
       }} />
 
       {/* ── Top bar: clock (left) ── */}
@@ -205,8 +205,8 @@ export default function Login() {
         {/* Clock centred in bar */}
         <div style={{ textAlign: 'center' }}>
           <div style={{
-            fontSize: '14px', fontWeight: 500, color: 'rgba(255,255,255,0.75)',
-            fontFamily: 'Ubuntu, sans-serif', letterSpacing: '0.04em',
+            fontSize: 'var(--text-md)', fontWeight: 500, color: 'color-mix(in srgb, var(--color-text) 75%, transparent)',
+            fontFamily: 'var(--font-ui)', letterSpacing: '0.04em',
           }}>
             {timeStr} &nbsp;·&nbsp; {dateStr}
           </div>
@@ -225,12 +225,12 @@ export default function Login() {
       >
         {/* Avatar */}
         <div style={{
-          width: 96, height: 96, borderRadius: '50%',
-          background: 'linear-gradient(145deg, #1b5c9e 0%, #2d1878 100%)',
+          width: 96, height: 96, borderRadius: 'var(--radius-round)',
+          background: 'linear-gradient(145deg, var(--color-blue) 0%, var(--color-blue) 100%)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '30px', fontWeight: 700, color: 'white',
-          fontFamily: '"JetBrains Mono", monospace',
-          boxShadow: '0 4px 32px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,255,255,0.1)',
+          fontSize: 'var(--text-3xl)', fontWeight: 700, color: 'white',
+          fontFamily: 'var(--font-mono)',
+          boxShadow: '0 4px 32px color-mix(in srgb, var(--color-shadow) 50%, transparent), 0 0 0 3px color-mix(in srgb, var(--color-text) 10%, transparent)',
           marginBottom: '18px',
         }}>
           DC
@@ -238,14 +238,14 @@ export default function Login() {
 
         {/* Name */}
         <div style={{
-          fontSize: '20px', fontWeight: 400, color: 'rgba(255,255,255,0.92)',
+          fontSize: 'var(--text-xl)', fontWeight: 400, color: 'color-mix(in srgb, var(--color-text) 92%, transparent)',
           letterSpacing: '0.01em', marginBottom: '4px',
         }}>
           Dean Cimatu
         </div>
         <div style={{
-          fontSize: '13px', color: 'rgba(255,255,255,0.35)',
-          fontFamily: '"JetBrains Mono", monospace', marginBottom: '28px',
+          fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 35%, transparent)',
+          fontFamily: 'var(--font-mono)', marginBottom: '28px',
         }}>
           dean
         </div>
@@ -254,16 +254,16 @@ export default function Login() {
         <div style={{
           width: '100%', position: 'relative',
           display: 'flex', alignItems: 'center',
-          backgroundColor: 'rgba(255,255,255,0.1)',
-          border: `1px solid ${error ? 'rgba(255,80,80,0.7)' : focused ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.18)'}`,
-          borderRadius: '8px',
+          backgroundColor: 'color-mix(in srgb, var(--color-text) 10%, transparent)',
+          border: `1px solid ${error ? 'color-mix(in srgb, var(--color-red) 70%, transparent)' : focused ? 'color-mix(in srgb, var(--color-text) 45%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)'}`,
+          borderRadius: 'var(--radius-window)',
           backdropFilter: 'blur(12px)',
-          transition: 'border-color 0.15s',
+          transition: 'border-color var(--duration-fast)',
           marginBottom: '10px',
         }}>
           {/* Lock icon */}
           <span style={{
-            padding: '0 12px', color: 'rgba(255,255,255,0.35)',
+            padding: '0 12px', color: 'color-mix(in srgb, var(--color-text) 35%, transparent)',
             display: 'flex', alignItems: 'center', flexShrink: 0,
           }}>
             <LockIcon />
@@ -289,10 +289,10 @@ export default function Login() {
               border: 'none',
               outline: 'none',
               padding: '13px 0',
-              color: autoTyping ? 'rgba(0,212,255,0.85)' : 'rgba(255,255,255,0.92)',
-              fontSize: '15px',
-              fontFamily: 'Ubuntu, sans-serif',
-              caretColor: '#00D4FF',
+              color: autoTyping ? 'color-mix(in srgb, var(--color-blue) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 92%, transparent)',
+              fontSize: 'var(--text-lg)',
+              fontFamily: 'var(--font-ui)',
+              caretColor: 'var(--color-blue)',
               cursor: autoTyping ? 'default' : 'text',
             }}
           />
@@ -302,12 +302,12 @@ export default function Login() {
             onClick={handleLogin}
             style={{
               padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer',
-              color: password.length > 0 ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.2)',
+              color: password.length > 0 ? 'color-mix(in srgb, var(--color-text) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 20%, transparent)',
               display: 'flex', alignItems: 'center', flexShrink: 0,
-              transition: 'color 0.15s',
+              transition: 'color var(--duration-fast)',
             }}
-            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = '#00D4FF' }}
-            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.2)' }}
+            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = 'var(--color-blue)' }}
+            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'color-mix(in srgb, var(--color-text) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 20%, transparent)' }}
           >
             <ArrowIcon />
           </button>
@@ -316,24 +316,24 @@ export default function Login() {
         {/* Caps lock + error */}
         <div style={{ width: '100%', minHeight: '20px', textAlign: 'center' }}>
           {!autoTyping && capsLock && (
-            <div style={{ color: '#FFD700', fontSize: '12px' }}>
+            <div style={{ color: 'var(--color-yellow)', fontSize: 'var(--text-sm)' }}>
               Caps Lock is on
             </div>
           )}
           {autoTyping && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div style={{ color: 'rgba(0,212,255,0.7)', fontSize: '12px', fontFamily: '"JetBrains Mono", monospace' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-blue) 70%, transparent)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)' }}>
                 entering password automatically…
               </div>
             </motion.div>
           )}
           {!autoTyping && error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div style={{ color: 'rgba(255,100,100,0.9)', fontSize: '12px' }}>
+              <div style={{ color: 'color-mix(in srgb, var(--color-red) 90%, transparent)', fontSize: 'var(--text-sm)' }}>
                 Incorrect password
                 {attempts >= 1 && (
-                  <span style={{ color: 'rgba(255,255,255,0.3)' }}>
-                    {' — '}hint: <span style={{ color: '#00D4FF', fontFamily: '"JetBrains Mono", monospace' }}>password</span>
+                  <span style={{ color: 'color-mix(in srgb, var(--color-text) 30%, transparent)' }}>
+                    {' — '}hint: <span style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-mono)' }}>password</span>
                   </span>
                 )}
               </div>
@@ -352,8 +352,8 @@ export default function Login() {
           height: '48px', zIndex: 10,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 12px',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          backgroundColor: 'rgba(0,0,0,0.35)',
+          borderTop: '1px solid color-mix(in srgb, var(--color-text) 6%, transparent)',
+          backgroundColor: 'color-mix(in srgb, var(--color-shadow) 35%, transparent)',
           backdropFilter: 'blur(12px)',
         }}
       >
@@ -375,7 +375,7 @@ export default function Login() {
         </div>
 
         {/* Centre: hostname */}
-        <span style={{ color: 'rgba(255,255,255,0.18)', fontSize: '11px', fontFamily: '"JetBrains Mono", monospace' }}>
+        <span style={{ color: 'color-mix(in srgb, var(--color-text) 18%, transparent)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)' }}>
           deanos-pc
         </span>
 

@@ -42,18 +42,18 @@ export const MobileBootScreen = () => {
               width: 80,
               height: 80,
               background: 'white',
-              borderRadius: 22,
+              borderRadius: 'var(--radius-window)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
+              boxShadow: 'var(--shadow-window)',
             }}
           >
             <span style={{
-              color: '#0A0F1E',
-              fontSize: '2.25rem',
+              color: 'var(--color-muted)',
+              fontSize: 'var(--text-3xl)',
               fontWeight: 700,
-              fontFamily: 'Inter, sans-serif',
+              fontFamily: 'var(--font-ui)',
             }}>
               D
             </span>
@@ -67,15 +67,15 @@ export const MobileBootScreen = () => {
           bottom: 48,
           width: 120,
           height: 4,
-          background: '#333333',
-          borderRadius: 9999,
+          background: 'var(--color-surface)',
+          borderRadius: 'var(--radius-round)',
           overflow: 'hidden',
         }}>
           <motion.div
             style={{
               height: '100%',
               background: 'white',
-              borderRadius: 9999,
+              borderRadius: 'var(--radius-round)',
             }}
             initial={{ width: '0%' }}
             animate={{ width: '100%' }}

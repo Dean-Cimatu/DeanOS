@@ -186,15 +186,15 @@ export default function FileIcon({ file }: Props) {
         onContextMenu={handleContextMenu}
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
-          gap: '6px', padding: '8px 6px', borderRadius: '8px',
+          gap: '6px', padding: '8px 6px', borderRadius: 'var(--radius-window)',
           cursor: 'default', userSelect: 'none', outline: 'none',
           width: 80,
-          backgroundColor: selected ? 'rgba(0,212,255,0.14)' : 'transparent',
-          border: selected ? '1px solid rgba(0,212,255,0.3)' : '1px solid transparent',
-          transition: 'background-color 0.1s, border-color 0.1s',
+          backgroundColor: selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent',
+          border: selected ? '1px solid color-mix(in srgb, var(--color-blue) 30%, transparent)' : '1px solid transparent',
+          transition: 'background-color var(--duration-fast), border-color var(--duration-fast)',
         }}
         onMouseEnter={e => {
-          if (!selected) e.currentTarget.style.backgroundColor = 'rgba(0,212,255,0.07)'
+          if (!selected) e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--color-blue) 7%, transparent)'
         }}
         onMouseLeave={e => {
           if (!selected) e.currentTarget.style.backgroundColor = 'transparent'
@@ -202,10 +202,10 @@ export default function FileIcon({ file }: Props) {
       >
         <AppIcon iconId={file.iconId} size={48} />
         <span style={{
-          fontSize: '11px', color: '#E8F4F8', textAlign: 'center',
-          fontFamily: "'Ubuntu', sans-serif", lineHeight: 1.3,
+          fontSize: 'var(--text-xs)', color: 'var(--color-text)', textAlign: 'center',
+          fontFamily: 'var(--font-ui)', lineHeight: 1.3,
           wordBreak: 'break-word', maxWidth: '72px',
-          textShadow: '0 1px 4px rgba(0,0,0,0.9)',
+          textShadow: '0 1px 4px color-mix(in srgb, var(--color-shadow) 90%, transparent)',
         }}>
           {file.name}
         </span>
