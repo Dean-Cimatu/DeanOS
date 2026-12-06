@@ -62,10 +62,10 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
         item.divider ? (
           <div key={i} style={{ borderTop: '1px solid var(--color-raised)', margin: '4px 0' }} />
         ) : (
-          <div
+          <button type="button"
             key={i}
             onClick={() => { item.onClick?.(); onClose() }}
-            className="hv-bg"
+            className="btn-reset hv-bg"
             style={{
               '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
               padding: '7px 12px', fontSize: 'var(--text-base)',
@@ -80,7 +80,7 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
               </span>
             )}
             {item.label}
-          </div>
+          </button>
         )
       )}
     </motion.div>

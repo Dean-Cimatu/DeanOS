@@ -18,6 +18,12 @@ export default function Screensaver() {
   const colourIndex = useRef(0)
   const rafRef = useRef(0)
 
+  // Any key wakes the screen, not just a click
+  useEffect(() => {
+    window.addEventListener('keydown', dismissScreensaver)
+    return () => window.removeEventListener('keydown', dismissScreensaver)
+  }, [dismissScreensaver])
+
   useEffect(() => {
     const animate = () => {
       pos.current.x += vel.current.x

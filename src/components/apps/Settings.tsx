@@ -172,7 +172,7 @@ export default function Settings() {
               <span style={fieldLabel}>Accent Color</span>
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 {ACCENTS.map(({ hex, name }) => (
-                  <div
+                  <button type="button" className="btn-reset" aria-label={name} aria-pressed={accentColor === hex}
                     key={hex}
                     title={name}
                     onClick={() => { setAccentColor(hex); notify('info', 'Accent updated', `Now using ${name}.`) }}
@@ -235,7 +235,7 @@ export default function Settings() {
               <span style={fieldLabel}>Gradient</span>
               <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
                 {WALLPAPERS.map(w => (
-                  <div
+                  <button type="button" className="btn-reset" aria-pressed={wallpaper === w.id}
                     key={w.id}
                     onClick={() => { setWallpaper(w.id); notify('success', 'Wallpaper changed', `Now using ${w.label}.`) }}
                     style={{
@@ -254,7 +254,7 @@ export default function Settings() {
                     }}>
                       {w.label}
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -269,7 +269,7 @@ export default function Settings() {
                   { label: 'Deep Ocean', preview: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-raised) 30%, var(--color-blue) 65%, var(--color-blue) 100%)', desc: 'Pacific blue' },
                   { label: 'Desert Dusk', preview: 'linear-gradient(180deg, var(--color-raised) 0%, var(--color-blue) 30%, var(--color-yellow) 65%, var(--color-yellow) 100%)', desc: 'Sahara at golden hour' },
                 ].map(w => (
-                  <div className="hv-op"
+                  <button type="button" className="btn-reset hv-op"
                     key={w.label}
                     onClick={() => notify('info', 'Photos coming soon', 'Upload your own photos in a future update.')}
                     style={{
@@ -297,7 +297,7 @@ export default function Settings() {
                     }}>
                       {w.label}
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
               <div style={{ marginTop: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>

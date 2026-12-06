@@ -93,10 +93,10 @@ export default function GameLibrary() {
         alignContent: 'start',
       }}>
         {GAMES.map(game => (
-          <div
+          <button type="button"
             key={game.id}
             onClick={() => launch(game)}
-            className="hv-bd hv-tf hv-sh"
+            className="btn-reset hv-bd hv-tf hv-sh"
             style={{
               '--bd': 'var(--color-raised)', '--bd-hover': game.color,
               '--tf': 'none', '--tf-hover': 'translateY(-2px)',
@@ -170,7 +170,7 @@ export default function GameLibrary() {
                 Open ›
               </span>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>

@@ -178,17 +178,18 @@ export default function FileIcon({ file }: Props) {
 
   return (
     <>
-      <div
-        tabIndex={0}
+      <button
+        type="button"
         onDoubleClick={handleOpen}
+        onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleOpen() } }}
         onClick={() => setSelected(true)}
         onBlur={() => setSelected(false)}
         onContextMenu={handleContextMenu}
-        className="hv-bg"
+        className="btn-reset hv-bg"
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
           gap: '6px', padding: '8px 6px', borderRadius: 'var(--radius-window)',
-          cursor: 'default', userSelect: 'none', outline: 'none',
+          cursor: 'default', userSelect: 'none',
           width: 80,
           '--bg': selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent',
           '--bg-hover': selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'color-mix(in srgb, var(--color-blue) 7%, transparent)',
@@ -205,7 +206,7 @@ export default function FileIcon({ file }: Props) {
         }}>
           {file.name}
         </span>
-      </div>
+      </button>
 
       {ctx && (
         <ContextMenu

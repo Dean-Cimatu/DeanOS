@@ -22,10 +22,13 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
     <div
       style={{ position: 'relative' }}
       onMouseDown={e => e.stopPropagation()}
-      onClick={e => { e.stopPropagation(); onToggle() }}
     >
-      <div
-        className="hv-bg"
+      <button
+        type="button"
+        aria-label="Notifications"
+        aria-expanded={open}
+        onClick={e => { e.stopPropagation(); onToggle() }}
+        className="btn-reset hv-bg"
         style={{
           position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
           padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
@@ -48,7 +51,7 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
-      </div>
+      </button>
       <style>{`@keyframes bellPulse { 0%{transform:scale(0.8)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }`}</style>
     </div>
   )

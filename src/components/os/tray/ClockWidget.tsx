@@ -24,11 +24,14 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
     <div
       ref={containerRef}
       style={{ position: 'relative' }}
-      onClick={(e) => { e.stopPropagation(); onToggle() }}
       onMouseDown={(e) => e.stopPropagation()}
     >
-      <div
-        className="hv-bg"
+      <button
+        type="button"
+        aria-label="Calendar"
+        aria-expanded={open}
+        onClick={(e) => { e.stopPropagation(); onToggle() }}
+        className="btn-reset hv-bg"
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -50,7 +53,7 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
         <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', lineHeight: 1.2 }}>
           {dateStr}
         </span>
-      </div>
+      </button>
 
       <AnimatePresence>
         {open && <CalendarPopover date={currentTime} onClose={handleClose} />}

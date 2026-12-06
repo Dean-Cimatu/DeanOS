@@ -170,7 +170,10 @@ export default function Desktop() {
         {/* Left: Start button */}
         <button
           ref={startBtnRef}
-          onMouseDown={e => { e.stopPropagation(); setMenuOpen(o => !o); setActiveTray(null) }}
+          aria-label="Start menu"
+          aria-expanded={menuOpen}
+          onMouseDown={e => e.stopPropagation()}
+          onClick={() => { setMenuOpen(o => !o); setActiveTray(null) }}
           style={{
             backgroundColor: menuOpen ? 'var(--color-blue)' : 'var(--color-raised)', color: menuOpen ? 'var(--color-muted)' : 'var(--color-text)',
             border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)', padding: '4px 14px',

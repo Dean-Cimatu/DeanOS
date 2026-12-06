@@ -190,7 +190,7 @@ export default function FileManager() {
           {view === 'grid' ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignContent: 'start' }}>
               {files.map(f => (
-                <div className="hv-bg"
+                <button type="button" onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleDoubleClick(f) } }} className="btn-reset hv-bg"
                   key={f.name}
                   onClick={() => setSelected(f.name)}
                   onDoubleClick={() => handleDoubleClick(f)}
@@ -207,7 +207,7 @@ export default function FileManager() {
                   <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text)', textAlign: 'center', wordBreak: 'break-word', lineHeight: 1.3 }}>
                     {f.name}
                   </span>
-                </div>
+                </button>
               ))}
               {files.length === 0 && (
                 <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)', padding: '20px' }}>
@@ -230,8 +230,11 @@ export default function FileManager() {
                 {files.map(f => (
                   <tr className="hv-bg"
                     key={f.name}
+                    tabIndex={0}
+                    onFocus={() => setSelected(f.name)}
                     onClick={() => setSelected(f.name)}
                     onDoubleClick={() => handleDoubleClick(f)}
+                    onKeyDown={e => { if (e.key === 'Enter') handleDoubleClick(f) }}
                     style={{
                       '--bg': selected === f.name ? 'color-mix(in srgb, var(--color-blue) 10%, transparent)' : 'transparent', '--bg-hover': selected === f.name ? 'color-mix(in srgb, var(--color-blue) 10%, transparent)' : 'color-mix(in srgb, var(--color-text) 3%, transparent)',
                       cursor: 'default', userSelect: 'none',

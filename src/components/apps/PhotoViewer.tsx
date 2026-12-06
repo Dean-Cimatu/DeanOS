@@ -129,10 +129,10 @@ export default function PhotoViewer() {
           alignContent: 'start',
         }}>
           {PHOTOS.map(photo => (
-            <div
+            <button type="button"
               key={photo.id}
               onClick={() => setSelected(photo)}
-              className="hv-tf hv-sh"
+              className="btn-reset hv-tf hv-sh"
               style={{
                 '--tf': 'none', '--tf-hover': 'translateY(-2px)',
                 '--sh': 'none', '--sh-hover': 'var(--shadow-menu)',
@@ -155,7 +155,7 @@ export default function PhotoViewer() {
                   {photo.date}
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       )}

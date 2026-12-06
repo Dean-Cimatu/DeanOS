@@ -68,10 +68,13 @@ export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => 
     <div
       style={{ position: 'relative' }}
       onMouseDown={e => e.stopPropagation()}
-      onClick={e => { e.stopPropagation(); onToggle() }}
     >
-      <div
-        className="hv-bg"
+      <button
+        type="button"
+        aria-label="Wi-Fi"
+        aria-expanded={open}
+        onClick={e => { e.stopPropagation(); onToggle() }}
+        className="btn-reset hv-bg"
         style={{
           display: 'flex', alignItems: 'center', padding: '3px 7px', borderRadius: 'var(--radius-control)',
           cursor: 'pointer', height: '30px',
@@ -79,7 +82,7 @@ export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => 
         }}
       >
         <WiFiIcon />
-      </div>
+      </button>
       <AnimatePresence>
         {open && <WiFiPopover onClose={onToggle} />}
       </AnimatePresence>
