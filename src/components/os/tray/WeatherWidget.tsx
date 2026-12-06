@@ -26,8 +26,8 @@ function WeatherPopover({ onClose }: { onClose: () => void }) {
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', bottom: '44px', right: 0, width: '240px',
-        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
-        padding: '16px', boxShadow: 'var(--shadow-window)', zIndex: 9999,
+        backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
         fontFamily: 'var(--font-ui)',
       }}
     >

@@ -127,7 +127,7 @@ export default function FileManager() {
           flex: 1, marginLeft: '8px',
           backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
           padding: '4px 12px', display: 'flex', alignItems: 'center', gap: '4px',
-          fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)', color: 'var(--color-muted)',
+          fontFamily: 'var(--font-ui)', fontSize: 'var(--text-sm)', color: 'var(--color-muted)',
         }}>
           {dirAlias(dir).split('/').filter(Boolean).reduce<React.ReactNode[]>((acc, part, i) => {
             acc.push(<span key={`sep-${i}`} style={{ color: 'var(--color-muted)' }}>/</span>)
@@ -159,7 +159,7 @@ export default function FileManager() {
           backgroundColor: 'var(--color-surface)', borderRight: '1px solid var(--color-raised)',
           padding: '12px 8px', overflowY: 'auto',
         }}>
-          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', padding: '4px 10px 8px', fontWeight: 600 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', padding: '4px 10px 8px', fontWeight: 600 }}>
             Places
           </div>
           {PLACES.map(p => (
@@ -178,7 +178,7 @@ export default function FileManager() {
           ))}
 
           <div style={{ borderTop: '1px solid var(--color-raised)', margin: '12px 0 8px' }} />
-          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', padding: '0 10px 8px', fontWeight: 600 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', padding: '0 10px 8px', fontWeight: 600 }}>
             Bookmarks
           </div>
           <div style={{ padding: '4px 10px', fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>
@@ -271,7 +271,7 @@ export default function FileManager() {
           {files.length} item{files.length !== 1 ? 's' : ''}
           {selected && ` — ${selected} selected`}
         </span>
-        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}>
+        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-ui)' }}>
           dean@deanos:{dirAlias(dir)}
         </span>
       </div>

@@ -37,7 +37,6 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
           flexDirection: 'column',
           alignItems: 'flex-end',
           padding: '2px 8px',
-          borderLeft: '1px solid var(--color-raised)',
           marginLeft: '4px',
           borderRadius: 'var(--radius-control)',
           '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
@@ -47,10 +46,10 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
           justifyContent: 'center',
         }}
       >
-        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)', fontWeight: 500, lineHeight: 1.2 }}>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontFamily: 'var(--font-display)', lineHeight: 1.1 }}>
           {timeStr}
         </span>
-        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', lineHeight: 1.2 }}>
+        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)', lineHeight: 1.2 }}>
           {dateStr}
         </span>
       </button>

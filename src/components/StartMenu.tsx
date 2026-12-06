@@ -84,7 +84,7 @@ function launchApp(app: AppEntry, openWindow: (w: WindowState) => void, windows:
 
 // ── Component ─────────────────────────────────────────────────────────────
 
-export default function StartMenu() {
+export default function StartMenu({ onClose }: { onClose: () => void }) {
   const { openWindow, windows, focusWindow } = useWindowStore()
   const [query, setQuery]     = useState('')
   const [category, setCategory] = useState<'all' | AppEntry['category']>('all')
@@ -103,21 +103,24 @@ export default function StartMenu() {
 
   const favApps = useMemo(() => ALL_APPS.filter(a => FAVOURITES.includes(a.id)), [])
 
-  const launch = (app: AppEntry) => launchApp(app, openWindow, windows, focusWindow)
+  const launch = (app: AppEntry) => { launchApp(app, openWindow, windows, focusWindow); onClose() }
 
   const menuH = 472
 
   return (
     <div
+      role="dialog"
+      aria-label="Start menu"
       onMouseDown={e => e.stopPropagation()}
       onClick={e => e.stopPropagation()}
+      onKeyDown={e => { if (e.key === 'Escape') onClose() }}
       style={{
-        position: 'absolute', bottom: '0', left: 0,
+        position: 'absolute', bottom: 6, left: 6,
         width: 540, height: menuH,
         backgroundColor: 'var(--color-surface)',
         border: '1px solid var(--color-raised)',
-        borderRadius: 'var(--radius-window) var(--radius-window) 0 0',
-        boxShadow: '0 -12px 48px color-mix(in srgb, var(--color-shadow) 70%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-text) 4%, transparent)',
+        borderRadius: 'var(--radius-window)',
+        boxShadow: 'var(--shadow-menu)',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden', zIndex: 2000,
         fontFamily: 'var(--font-ui)',
@@ -127,20 +130,10 @@ export default function StartMenu() {
       <div style={{
         display: 'flex', alignItems: 'center', gap: '14px',
         padding: '16px 18px 12px',
-        background: 'linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface) 100%)',
         borderBottom: '1px solid var(--color-raised)',
         flexShrink: 0,
       }}>
-        <div style={{
-          width: 42, height: 42, borderRadius: 'var(--radius-round)',
-          background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text)', flexShrink: 0,
-          fontFamily: 'var(--font-ui)',
-          boxShadow: '0 2px 8px color-mix(in srgb, var(--color-blue) 30%, transparent)',
-        }}>
-          DC
-        </div>
+        <AppIcon iconId="about" size={32} />
         <div>
           <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600 }}>dean</div>
           <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', marginTop: '1px' }}>DeanOS v2.1.0</div>
@@ -152,15 +145,13 @@ export default function StartMenu() {
             backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)',
             borderRadius: 'var(--radius-window)', padding: '6px 12px', gap: '7px',
           }}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-              <circle cx="11" cy="11" r="8" stroke="var(--color-muted)" strokeWidth="2"/>
-              <path d="m21 21-4.35-4.35" stroke="var(--color-muted)" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
+            <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="search" /></span>
             <input
               ref={searchRef}
               value={query}
               onChange={e => { setQuery(e.target.value); setCategory('all') }}
-              placeholder="Search..."
+              placeholder="Search apps"
+              aria-label="Search apps"
               style={{
                 background: 'none', border: 'none', outline: 'none',
                 color: 'var(--color-text)', fontSize: 'var(--text-base)', flex: 1, minWidth: 0,
@@ -168,10 +159,9 @@ export default function StartMenu() {
               }}
             />
             {query && (
-              <button onClick={() => setQuery('')} style={{
-                background: 'none', border: 'none', color: 'var(--color-muted)',
-                cursor: 'pointer', padding: 0, fontSize: 'var(--text-md)', lineHeight: 1,
-              }}>×</button>
+              <button type="button" aria-label="Clear search" onClick={() => setQuery('')} className="btn-reset hv-fg" style={{
+                '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', display: 'flex',
+              }}><PixelIcon name="close" /></button>
             )}
           </div>
         </div>
@@ -190,14 +180,14 @@ export default function StartMenu() {
           {/* Favourites — only shown when not searching */}
           {!query && (
             <>
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, padding: '2px 10px 8px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', fontWeight: 600, padding: '2px 10px 8px' }}>
                 Favourites
               </div>
               {favApps.map(app => (
                 <FavRow key={app.id} app={app} onLaunch={() => launch(app)} />
               ))}
               <div style={{ borderTop: '1px solid var(--color-raised)', margin: '10px 4px' }} />
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, padding: '2px 10px 8px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', fontWeight: 600, padding: '2px 10px 8px' }}>
                 Categories
               </div>
               {CATEGORIES.map(cat => (

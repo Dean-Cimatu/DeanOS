@@ -53,13 +53,13 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
         bottom: '44px',
         right: 0,
         width: '256px',
-        backgroundColor: 'var(--color-raised)',
+        backgroundColor: 'var(--color-surface)',
         border: '1px solid var(--color-raised)',
         borderRadius: 'var(--radius-window)',
         padding: '16px',
-        boxShadow: 'var(--shadow-window)',
+        boxShadow: 'var(--shadow-menu)',
         zIndex: 9999,
-        fontFamily: 'var(--font-mono)',
+        fontFamily: 'var(--font-ui)',
       }}
     >
       {/* Digital clock */}

@@ -227,9 +227,7 @@ export default function CodeRunner() {
         }}>
           <div style={{
             padding: '8px 12px', borderBottom: '1px solid var(--color-raised)',
-            fontSize: 'var(--text-xs)', color: 'var(--color-muted)',
-            textTransform: 'uppercase', letterSpacing: '0.1em',
-            fontWeight: 600,
+            fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontWeight: 600,
           }}>
             Output
           </div>

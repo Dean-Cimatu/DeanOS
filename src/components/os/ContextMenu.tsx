@@ -55,8 +55,8 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
       transition={{ duration: 0.1, ease: 'easeOut' }}
       style={{
         position: 'fixed', left: x, top: y, zIndex: 7000, width: MENU_W,
-        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
-        padding: '4px 0', boxShadow: 'var(--shadow-window)',
+        backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '4px 0', boxShadow: 'var(--shadow-menu)',
         transformOrigin: 'top left', userSelect: 'none',
       }}
     >

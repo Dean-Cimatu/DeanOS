@@ -2,31 +2,13 @@ import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
 import { useClickOutside } from '../../../hooks/useClickOutside'
+import { PixelIcon } from '../PixelIcon'
 
 function VolumeIcon({ volume, muted, color = 'var(--color-text)' }: { volume: number; muted: boolean; color?: string }) {
-  if (muted || volume === 0) {
-    return (
-      <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-        <path d="M1 4.5H3.5L7 2V12L3.5 9.5H1V4.5Z" fill={color} />
-        <line x1="10" y1="4.5" x2="14" y2="8.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="14" y1="4.5" x2="10" y2="8.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    )
-  }
-  if (volume < 50) {
-    return (
-      <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-        <path d="M1 4.5H3.5L7 2V12L3.5 9.5H1V4.5Z" fill={color} />
-        <path d="M9.5 5A2.5 2.5 0 0 1 9.5 9" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    )
-  }
   return (
-    <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-      <path d="M1 4.5H3.5L7 2V12L3.5 9.5H1V4.5Z" fill={color} />
-      <path d="M9.5 5A2.5 2.5 0 0 1 9.5 9" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M11.5 3A5.5 5.5 0 0 1 11.5 11" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <span style={{ color, display: 'flex' }}>
+      <PixelIcon name={muted || volume === 0 ? 'mute' : 'volume'} />
+    </span>
   )
 }
 
@@ -48,9 +30,9 @@ function VolumePopover({ onClose }: { onClose: () => void }) {
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', bottom: '44px', right: 0, width: '200px',
-        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
-        padding: '16px', boxShadow: 'var(--shadow-window)', zIndex: 9999,
-        fontFamily: 'var(--font-mono)',
+        backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
+        fontFamily: 'var(--font-ui)',
       }}
     >
       <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '14px' }}>Volume</div>
@@ -77,7 +59,7 @@ function VolumePopover({ onClose }: { onClose: () => void }) {
           width: '100%', padding: '6px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid',
           backgroundColor: isMuted ? 'color-mix(in srgb, var(--color-blue) 13%, transparent)' : 'transparent',
           color: isMuted ? 'var(--color-blue)' : 'var(--color-muted)', fontSize: 'var(--text-xs)', cursor: 'pointer',
-          fontFamily: 'var(--font-mono)', transition: 'all var(--duration-fast)',
+          fontFamily: 'var(--font-ui)', transition: 'all var(--duration-fast)',
         }}
       >
         {isMuted ? 'Unmute' : 'Mute'}

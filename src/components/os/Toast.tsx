@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { useSettingsStore } from '../../store/settingsStore'
+import { statusColor } from '../../styles/color'
+import { PixelIcon } from './PixelIcon'
 
 interface ToastProps {
   id: string
@@ -10,8 +11,8 @@ interface ToastProps {
   onDismiss: () => void
 }
 
-export default function Toast({ title, message, onDismiss }: ToastProps) {
-  const accent = useSettingsStore(s => s.accentColor)
+export default function Toast({ type, title, message, onDismiss }: ToastProps) {
+  const accent = statusColor(type)
 
   useEffect(() => {
     const t = setTimeout(onDismiss, 7000)
@@ -19,10 +20,11 @@ export default function Toast({ title, message, onDismiss }: ToastProps) {
   }, [])
 
   return (
-    <div style={{
+    <div role="status" style={{
       position: 'relative',
       width: '288px',
-      backgroundColor: 'var(--color-raised)',
+      backgroundColor: 'var(--color-surface)',
+      border: '1px solid var(--color-raised)',
       borderLeft: `4px solid ${accent}`,
       borderRadius: 'var(--radius-window)',
       padding: '12px 14px',
@@ -33,13 +35,6 @@ export default function Toast({ title, message, onDismiss }: ToastProps) {
       overflow: 'hidden',
       fontFamily: 'var(--font-ui)',
     }}>
-      {/* Colour dot */}
-      <div style={{
-        width: 8, height: 8, borderRadius: 'var(--radius-round)',
-        backgroundColor: accent,
-        flexShrink: 0, marginTop: 3,
-      }} />
-
       {/* Text */}
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600, margin: 0, fontFamily: 'var(--font-ui)' }}>
@@ -51,16 +46,14 @@ export default function Toast({ title, message, onDismiss }: ToastProps) {
       </div>
 
       {/* Dismiss button */}
-      <button className="hv-fg"
+      <button type="button" aria-label="Dismiss" className="btn-reset hv-fg"
         onClick={onDismiss}
         style={{
-      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
-          background: 'none', border: 'none', cursor: 'pointer',
-          fontSize: 'var(--text-md)', lineHeight: 1,
-          padding: '0 2px', flexShrink: 0,
+          '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+          display: 'flex', flexShrink: 0,
         }}
       >
-        ×
+        <PixelIcon name="close" />
       </button>
 
       {/* Drain bar */}

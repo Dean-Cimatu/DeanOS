@@ -16,6 +16,9 @@ import RogueSurvivor from './apps/RogueSurvivor'
 import { MobileWeather as WeatherApp } from '../mobile/components/MobileWeather'
 import ResizeHandle from './ResizeHandle'
 import type { ResizeDirection } from './ResizeHandle'
+import { APP_REGISTRY } from '../data/appRegistry'
+import { AppIcon } from './os/AppIcon'
+import { PixelIcon } from './os/PixelIcon'
 
 interface WindowProps {
   id: string
@@ -29,6 +32,12 @@ const DIRECTIONS: ResizeDirection[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw
 
 export default function Window({ id, windowData }: WindowProps) {
   const { closeWindow, focusWindow, moveWindow, minimiseWindow, maximiseWindow, updateWindowSize } = useWindowStore()
+
+  // The focused window is the one on top. It gets the blue edge.
+  const isActive = useWindowStore(s =>
+    windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => !w.minimised).map(w => w.zIndex)))
+  const app = APP_REGISTRY.find(a => id === a.id || id.startsWith(a.id + '-'))
+  const iconId = app?.iconId ?? id.split('-')[0]
 
   const isDragging = useRef(false)
   const dragStart = useRef({ mouseX: 0, mouseY: 0, winX: 0, winY: 0 })
@@ -101,7 +110,9 @@ export default function Window({ id, windowData }: WindowProps) {
         borderRadius: windowData.maximised ? '0' : 'var(--radius-window)',
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
-        boxShadow: '0 20px 60px color-mix(in srgb, var(--color-shadow) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-text) 6%, transparent)',
+        boxShadow: isActive
+          ? 'var(--shadow-window), 0 0 0 1px var(--color-blue)'
+          : 'var(--shadow-menu), 0 0 0 1px var(--color-raised)',
       }}
     >
       {/* Resize handles — hidden when maximised */}
@@ -112,41 +123,29 @@ export default function Window({ id, windowData }: WindowProps) {
       {/* Titlebar */}
       <div
         onMouseDown={handleTitleMouseDown}
+        onDoubleClick={() => maximiseWindow(id)}
         style={{
-          position: 'relative', height: '38px', flexShrink: 0,
-          backgroundColor: 'var(--color-raised)', borderBottom: '1px solid var(--color-raised)',
-          display: 'flex', alignItems: 'center',
-          padding: '0 12px', userSelect: 'none', cursor: 'default',
+          height: '36px', flexShrink: 0,
+          backgroundColor: 'var(--color-raised)',
+          display: 'flex', alignItems: 'center', gap: '8px',
+          padding: '0 4px 0 10px', userSelect: 'none', cursor: 'default',
         }}
       >
-        {/* Traffic lights */}
-        <div style={{ display: 'flex', gap: '8px', zIndex: 1 }} onMouseDown={e => e.stopPropagation()}>
-          <button
-            onClick={() => closeWindow(id)}
-            onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: 'var(--radius-round)', backgroundColor: 'var(--color-red)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
-          />
-          <button
-            onClick={() => minimiseWindow(id)}
-            onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: 'var(--radius-round)', backgroundColor: 'var(--color-yellow)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
-          />
-          <button
-            onClick={() => maximiseWindow(id)}
-            onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: 'var(--radius-round)', backgroundColor: 'var(--color-green)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
-          />
-        </div>
-
-        {/* Centered title */}
-        <div style={{
-          position: 'absolute', left: 0, right: 0, top: 0, bottom: 0,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          pointerEvents: 'none',
+        <AppIcon iconId={iconId} size={16} />
+        <h2 style={{
+          flex: 1, minWidth: 0, margin: 0,
+          color: isActive ? 'var(--color-text)' : 'var(--color-muted)',
+          fontSize: 'var(--text-base)', fontWeight: 600, fontFamily: 'var(--font-ui)',
+          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
         }}>
-          <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)', fontWeight: 500 }}>
-            {windowData.title}
-          </span>
+          {windowData.title}
+        </h2>
+
+        {/* Window controls. stopPropagation keeps a click from starting a drag. */}
+        <div style={{ display: 'flex', gap: '2px' }} onMouseDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
+          <WindowButton label="Minimise" icon="minimise" onClick={() => minimiseWindow(id)} />
+          <WindowButton label={windowData.maximised ? 'Restore' : 'Maximise'} icon="maximise" onClick={() => maximiseWindow(id)} />
+          <WindowButton label="Close" icon="close" danger onClick={() => closeWindow(id)} />
         </div>
       </div>
 
@@ -185,5 +184,27 @@ export default function Window({ id, windowData }: WindowProps) {
         {id.startsWith('roguesurvivor') && <RogueSurvivor />}
       </div>
     </div>
+  )
+}
+
+function WindowButton({ label, icon, danger = false, onClick }: {
+  label: string; icon: string; danger?: boolean; onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="btn-reset hv-bg hv-fg"
+      style={{
+        '--bg': 'transparent', '--bg-hover': danger ? 'var(--color-red)' : 'var(--color-surface)',
+        '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+        width: 32, height: 28, borderRadius: 'var(--radius-control)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}
+    >
+      <PixelIcon name={icon} />
+    </button>
   )
 }

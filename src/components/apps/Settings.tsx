@@ -67,9 +67,7 @@ const sectionTitle: CSSProperties = {
 }
 
 const fieldLabel: CSSProperties = {
-  fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-ui)',
-  textTransform: 'uppercase', letterSpacing: '0.08em',
-  marginBottom: '12px', display: 'block',
+  fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-ui)', marginBottom: '12px', display: 'block',
 }
 
 const card: CSSProperties = {
@@ -108,8 +106,7 @@ export default function Settings() {
       }}>
         <div style={{
           padding: '8px 12px 16px', color: 'var(--color-muted)',
-          fontSize: 'var(--text-xs)', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase',
-        }}>
+          fontSize: 'var(--text-xs)', fontWeight: 600, }}>
           Settings
         </div>
 
@@ -316,7 +313,7 @@ export default function Settings() {
                 width: 64, height: 64, borderRadius: 'var(--radius-window)',
                 background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0, fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-mono)',
+                flexShrink: 0, fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-ui)',
                 fontWeight: 700, color: 'var(--color-text)',
               }}>D</div>
               <div>
@@ -344,14 +341,14 @@ export default function Settings() {
                   borderBottom: i < arr.length - 1 ? '1px solid var(--color-raised)' : 'none',
                 }}>
                   <span style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', width: 120, flexShrink: 0 }}>{k}</span>
-                  <span style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text)', fontFamily: 'var(--font-mono)' }}>{v}</span>
+                  <span style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text)', fontFamily: 'var(--font-ui)' }}>{v}</span>
                 </div>
               ))}
             </div>
 
             {/* Tech stack */}
             <div style={{ ...card, marginBottom: '20px' }}>
-              <div style={{ padding: '14px 20px 10px', fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ padding: '14px 20px 10px', fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontWeight: 600, letterSpacing: '0.08em' }}>
                 Tech Stack
               </div>
               {[
@@ -369,7 +366,7 @@ export default function Settings() {
                   <span style={{ fontSize: 'var(--text-sm)', color, width: 100, flexShrink: 0, fontWeight: 600 }}>{category}</span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                     {items.map(item => (
-                      <span key={item} style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text)', fontFamily: 'var(--font-mono)' }}>{item}</span>
+                      <span key={item} style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text)', fontFamily: 'var(--font-ui)' }}>{item}</span>
                     ))}
                   </div>
                 </div>
@@ -399,7 +396,7 @@ export default function Settings() {
                     fontSize: 'var(--text-base)', fontFamily: 'var(--font-ui)',
                   }}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>{icon}</span>
+                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>{icon}</span>
                   {label}
                 </a>
               ))}

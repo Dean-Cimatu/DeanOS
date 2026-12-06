@@ -18,6 +18,7 @@ import ToastContainer from './os/ToastContainer'
 import { ContextMenu } from './os/ContextMenu'
 import Screensaver from './os/Screensaver'
 import { useWallpaper } from '../lib/wallpaper'
+import { TaskbarWindows } from './os/TaskbarWindows'
 
 export default function Desktop() {
   const windows = useWindowStore(s => s.windows)
@@ -104,7 +105,7 @@ export default function Desktop() {
         {/* Start Menu */}
         {menuOpen && (
           <div ref={menuRef} onClick={e => e.stopPropagation()}>
-            <StartMenu />
+            <StartMenu onClose={() => { setMenuOpen(false); startBtnRef.current?.focus() }} />
           </div>
         )}
 
@@ -149,9 +150,9 @@ export default function Desktop() {
       {/* Taskbar */}
       <div
         style={{
-          height: '40px', backgroundColor: 'color-mix(in srgb, var(--color-bg) 95%, transparent)', borderTop: '1px solid var(--color-raised)',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 8px', backdropFilter: 'blur(8px)', zIndex: 1000, flexShrink: 0,
+          height: '40px', backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-raised)',
+          display: 'flex', alignItems: 'center',
+          padding: '0 6px', zIndex: 1000, flexShrink: 0,
         }}
       >
         {/* Left: Start button */}
@@ -161,18 +162,21 @@ export default function Desktop() {
           aria-expanded={menuOpen}
           onMouseDown={e => e.stopPropagation()}
           onClick={() => { setMenuOpen(o => !o); setActiveTray(null) }}
+          className="btn-reset hv-bg"
           style={{
-            backgroundColor: menuOpen ? 'var(--color-blue)' : 'var(--color-raised)', color: menuOpen ? 'var(--color-muted)' : 'var(--color-text)',
-            border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)', padding: '4px 14px',
-            fontFamily: 'var(--font-mono)', fontSize: 'var(--text-base)', fontWeight: 600,
-            cursor: 'pointer', transition: 'background-color var(--duration-fast), color var(--duration-fast)',
+            '--bg': menuOpen ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
+            boxShadow: menuOpen ? 'inset 0 -2px 0 var(--color-blue)' : 'none',
+            borderRadius: 'var(--radius-control)', padding: '0 12px', height: '30px',
+            fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-text)',
           }}
         >
-          D
+          DeanOS
         </button>
 
+        <TaskbarWindows />
+
         {/* Right: System Tray */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flexShrink: 0 }}>
           <NotificationBell open={activeTray === 'notif'} onToggle={() => toggleTray('notif')} />
           <WeatherWidget open={activeTray === 'weather'} onToggle={() => toggleTray('weather')} />
           <WiFiWidget open={activeTray === 'wifi'} onToggle={() => toggleTray('wifi')} />

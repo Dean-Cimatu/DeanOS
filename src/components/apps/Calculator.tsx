@@ -253,7 +253,7 @@ export default function Calculator() {
       display: 'flex', flexDirection: 'column',
       width: '100%', height: '100%',
       backgroundColor: 'var(--color-bg)',
-      fontFamily: 'var(--font-mono)',
+      fontFamily: 'var(--font-ui)',
       userSelect: 'none',
     }}>
       {/* Display */}
@@ -298,7 +298,7 @@ export default function Calculator() {
               border: 'none', borderRadius: 'var(--radius-window)',
               fontSize: 'var(--text-xl)',
               fontWeight: btn.variant === 'number' ? 500 : 600,
-              fontFamily: 'var(--font-mono)',
+              fontFamily: 'var(--font-ui)',
               cursor: 'pointer',
               transition: 'background-color var(--duration-fast), transform var(--duration-fast)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',

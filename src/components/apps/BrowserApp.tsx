@@ -88,7 +88,7 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
             border: '1px solid var(--color-raised)',
             borderRadius: 'var(--radius-window)',
             padding: '0 10px',
-            fontFamily: 'var(--font-mono)',
+            fontFamily: 'var(--font-ui)',
             fontSize: 'var(--text-base)',
             outline: 'none',
             marginLeft: '4px',

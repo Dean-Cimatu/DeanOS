@@ -4,20 +4,21 @@ import { useSystemStore } from '../../../store/systemStore'
 import { useClickOutside } from '../../../hooks/useClickOutside'
 
 
+// Colour only when it means something: yellow is a warning, red is critical
 function batteryColor(level: number) {
-  if (level > 60) return 'var(--color-green)'
-  if (level > 30) return 'var(--color-text)'
+  if (level > 20) return 'var(--color-text)'
   if (level > 10) return 'var(--color-yellow)'
   return 'var(--color-red)'
 }
 
+// Drawn on the same 16px pixel grid as the icon set, with a fill that tracks the level
 function BatteryIcon({ level, color }: { level: number; color: string }) {
-  const fill = Math.round(13 * Math.max(0, Math.min(100, level)) / 100)
+  const fill = Math.round(10 * Math.max(0, Math.min(100, level)) / 100)
   return (
-    <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
-      <rect x="0.5" y="0.5" width="16" height="11" rx="2" stroke={color} strokeWidth="1" />
-      <rect x="17" y="4" width="2.5" height="4" rx="1" fill={color} />
-      {fill > 0 && <rect x="2" y="2" width={fill} height="8" rx="1" fill={color} />}
+    <svg width="16" height="16" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden style={{ display: 'block' }}>
+      <path d="M1 4h13v8H1zM2 5v6h11V5z" fill="var(--color-muted)" fillRule="evenodd" />
+      <path d="M14 6h1v4h-1z" fill="var(--color-muted)" />
+      {fill > 0 && <path d={`M3 6h${fill}v4h-${fill}z`} fill={color} />}
     </svg>
   )
 }
@@ -36,9 +37,9 @@ function BatteryPopover({ level, onClose }: { level: number; onClose: () => void
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', bottom: '44px', right: 0, width: '224px',
-        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
-        padding: '16px', boxShadow: 'var(--shadow-window)', zIndex: 9999,
-        fontFamily: 'var(--font-mono)',
+        backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
+        fontFamily: 'var(--font-ui)',
       }}
     >
       <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '12px' }}>Battery</div>
@@ -76,7 +77,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>
           <BatteryIcon level={batteryLevel} color={color} />
         </div>
-        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)' }}>
+        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)' }}>
           {batteryLevel}%
         </span>
       </button>

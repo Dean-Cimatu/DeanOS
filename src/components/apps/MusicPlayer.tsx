@@ -38,7 +38,7 @@ export default function MusicPlayer() {
             '--op': '0.8', '--op-hover': '1',
             display: 'flex', alignItems: 'center', gap: 5,
             fontSize: 'var(--text-xs)', color: 'var(--color-green)',
-            textDecoration: 'none', fontFamily: 'var(--font-mono)',
+            textDecoration: 'none', fontFamily: 'var(--font-ui)',
             transition: 'opacity var(--duration-fast)',
           }}
         >

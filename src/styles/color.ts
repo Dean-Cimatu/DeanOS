@@ -28,3 +28,14 @@ export function alpha(color: string, percent: number): string {
 export function resolveToken(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 }
+
+/**
+ * The colour that carries a notification's meaning. Info stays neutral so the
+ * four status colours keep their single jobs.
+ */
+export function statusColor(type: string): string {
+  if (type === 'success') return 'var(--color-green)'
+  if (type === 'warning') return 'var(--color-yellow)'
+  if (type === 'error') return 'var(--color-red)'
+  return 'var(--color-muted)'
+}

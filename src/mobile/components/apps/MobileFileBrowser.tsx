@@ -210,7 +210,7 @@ export const MobileFileBrowser = () => {
           style={{
             background: 'none', border: 'none', cursor: view.type === 'folders' ? 'default' : 'pointer',
             color: 'var(--color-blue)', fontSize: 'var(--text-base)',
-            fontFamily: 'var(--font-mono)',
+            fontFamily: 'var(--font-ui)',
             opacity: view.type === 'folders' ? 0.4 : 1,
             padding: 0,
           }}
@@ -228,7 +228,7 @@ export const MobileFileBrowser = () => {
                 background: 'none', border: 'none',
                 cursor: view.type === 'files' ? 'default' : 'pointer',
                 color: 'var(--color-blue)', fontSize: 'var(--text-base)',
-                fontFamily: 'var(--font-mono)',
+                fontFamily: 'var(--font-ui)',
                 opacity: view.type === 'files' ? 0.4 : 1,
                 padding: 0,
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -245,7 +245,7 @@ export const MobileFileBrowser = () => {
             <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)' }}>/</span>
             <span style={{
               color: 'var(--color-muted)', fontSize: 'var(--text-sm)',
-              fontFamily: 'var(--font-mono)',
+              fontFamily: 'var(--font-ui)',
               flex: 1, minWidth: 0,
               overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             }}>
@@ -265,7 +265,7 @@ export const MobileFileBrowser = () => {
                     borderRadius: 'var(--radius-window)',
                     color: fontSize === s ? 'var(--color-shadow)' : 'var(--color-muted)',
                     fontSize: (['var(--text-xs)', 'var(--text-sm)', 'var(--text-base)'] as const)[i],
-                    fontFamily: 'var(--font-mono)',
+                    fontFamily: 'var(--font-ui)',
                     fontWeight: 600,
                     padding: '2px 6px',
                     cursor: 'pointer',

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useSystemStore } from '../../../store/systemStore'
+import { PixelIcon } from '../PixelIcon'
 
 interface NotificationBellProps {
   open: boolean
@@ -35,10 +36,9 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
           '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <svg width="16" height="17" viewBox="0 0 16 17" fill="none">
-          <path d="M8 1C5.515 1 3.5 3.015 3.5 5.5V9.5L2 11.5h12L12.5 9.5V5.5C12.5 3.015 10.485 1 8 1z" fill="var(--color-muted)" />
-          <path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" stroke="var(--color-muted)" strokeWidth="1.2" strokeLinecap="round" />
-        </svg>
+        <span style={{ color: 'var(--color-text)', display: 'flex' }}>
+          <PixelIcon name="bell" />
+        </span>
         {unreadCount > 0 && (
           <span key={pulseKey} style={{
             position: 'absolute', top: '2px', right: '2px',

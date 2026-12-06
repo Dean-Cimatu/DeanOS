@@ -140,7 +140,7 @@ export default function GameLibrary() {
                     border: '1px solid var(--color-raised)',
                     color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
                     padding: '2px 7px', borderRadius: 'var(--radius-control)',
-                    fontFamily: 'var(--font-mono)',
+                    fontFamily: 'var(--font-ui)',
                   }}>
                     {tag}
                   </span>
@@ -159,7 +159,7 @@ export default function GameLibrary() {
               </span>
               <span style={{
                 fontSize: 'var(--text-xs)', color: 'var(--color-muted)',
-                fontFamily: 'var(--font-mono)',
+                fontFamily: 'var(--font-ui)',
               }}>
                 Play
               </span>

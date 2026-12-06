@@ -176,10 +176,7 @@ export const MobileAppDrawer = () => {
               <div key={category}>
                 <div style={{
                   fontSize: 'var(--text-xs)', fontWeight: 700,
-                  color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  fontFamily: 'var(--font-ui)',
+                  color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', fontFamily: 'var(--font-ui)',
                   marginTop: 20, marginBottom: 10,
                 }}>
                   {CATEGORY_LABELS[category] ?? category}

@@ -22,9 +22,7 @@ const FONT_SIZES = [
 // Shared styles
 const groupHeader: React.CSSProperties = {
   fontSize: 'var(--text-xs)', fontWeight: 700,
-  color: 'var(--color-muted)',
-  textTransform: 'uppercase', letterSpacing: '0.1em',
-  fontFamily: 'var(--font-ui)',
+  color: 'var(--color-muted)', fontFamily: 'var(--font-ui)',
   padding: '20px 20px 6px',
 }
 
@@ -86,7 +84,7 @@ export const MobileSettings = () => {
           background: 'linear-gradient(135deg,var(--color-blue),var(--color-blue))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'var(--color-text)',
-          fontFamily: 'var(--font-mono)',
+          fontFamily: 'var(--font-ui)',
         }}>D</div>
         <div>
           <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, color: accentColor }}>DeanOS</div>
@@ -194,7 +192,7 @@ export const MobileSettings = () => {
           </div>
           <span style={{
             fontSize: 'var(--text-sm)', color: 'var(--color-blue)',
-            fontFamily: 'var(--font-mono)',
+            fontFamily: 'var(--font-ui)',
           }}>Up to date</span>
         </div>
 
@@ -243,7 +241,7 @@ export const MobileSettings = () => {
         ] as const).map(([k, v], i, arr) => (
           <div key={k} style={i < arr.length - 1 ? row : lastRow}>
             <span style={{ ...rowLabel, flex: 'none', width: 80, color: 'var(--color-muted)', fontSize: 'var(--text-md)' }}>{k}</span>
-            <span style={{ fontSize: 'var(--text-md)', color: 'var(--color-text)', fontFamily: 'var(--font-mono)', flex: 1 }}>{v}</span>
+            <span style={{ fontSize: 'var(--text-md)', color: 'var(--color-text)', fontFamily: 'var(--font-ui)', flex: 1 }}>{v}</span>
           </div>
         ))}
       </div>
@@ -269,7 +267,7 @@ export const MobileSettings = () => {
           >
             <div style={{ flex: 1 }}>
               <div style={rowLabel}>{label}</div>
-              <div style={{ ...rowSub, fontFamily: 'var(--font-mono)' }}>{sub}</div>
+              <div style={{ ...rowSub, fontFamily: 'var(--font-ui)' }}>{sub}</div>
             </div>
             <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="forward" /></span>
           </a>

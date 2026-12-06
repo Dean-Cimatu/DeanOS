@@ -41,10 +41,11 @@ export const useWindowStore = create<StoreType>((set) => ({
         delete rest[id]
         return { windows: rest }
     }),
+    // Focusing also restores a minimised window, otherwise it could never come back
     focusWindow: (id) => set((state) => ({
         windows: {
             ...state.windows,
-            [id]: { ...state.windows[id], zIndex: state.nextZIndex }
+            [id]: { ...state.windows[id], zIndex: state.nextZIndex, minimised: false }
         },
         nextZIndex: state.nextZIndex + 1
     })),

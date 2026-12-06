@@ -1,15 +1,13 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useClickOutside } from '../../../hooks/useClickOutside'
+import { PixelIcon } from '../PixelIcon'
 
-function WiFiIcon({ color = 'var(--color-blue)' }: { color?: string }) {
+function WiFiIcon({ color = 'var(--color-text)' }: { color?: string }) {
   return (
-    <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
-      <circle cx="9" cy="13" r="1.5" fill={color} />
-      <path d="M5.8 10.2A4.5 4.5 0 0 1 12.2 10.2" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M3 7A7.5 7.5 0 0 1 15 7" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M0.5 4A10.5 10.5 0 0 1 17.5 4" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <span style={{ color, display: 'flex' }}>
+      <PixelIcon name="wifi" />
+    </span>
   )
 }
 
@@ -26,9 +24,9 @@ function WiFiPopover({ onClose }: { onClose: () => void }) {
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', bottom: '44px', right: 0, width: '224px',
-        backgroundColor: 'var(--color-raised)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
-        padding: '16px', boxShadow: 'var(--shadow-window)', zIndex: 9999,
-        fontFamily: 'var(--font-mono)',
+        backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
+        fontFamily: 'var(--font-ui)',
       }}
     >
       <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '12px' }}>Network</div>
@@ -55,7 +53,7 @@ function WiFiPopover({ onClose }: { onClose: () => void }) {
       {/* Forget */}
       <button className="hv-fg"
         style={{
-      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-red)', background: 'none', border: 'none', fontSize: 'var(--text-xs)', cursor: 'pointer', fontFamily: 'var(--font-mono)', padding: 0 }}
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-red)', background: 'none', border: 'none', fontSize: 'var(--text-xs)', cursor: 'pointer', fontFamily: 'var(--font-ui)', padding: 0 }}
       >
         Forget Network
       </button>

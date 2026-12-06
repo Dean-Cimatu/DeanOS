@@ -59,7 +59,7 @@ export default function FileViewer({ filename }: FileViewerProps) {
       style={{
         '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
         background: 'none', borderWidth: '1px', borderStyle: 'solid', borderRadius: 'var(--radius-control)',
-        fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)',
+        fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
         padding: '3px 9px', cursor: 'pointer', transition: 'color var(--duration-fast), border-color var(--duration-fast)',
         lineHeight: 1.5,
       }}
@@ -84,7 +84,7 @@ export default function FileViewer({ filename }: FileViewerProps) {
             <polyline points="14 2 14 8 20 8" stroke="var(--color-muted)" strokeWidth="1.5"/>
           </svg>
           <span style={{
-            fontSize: 'var(--text-base)', fontFamily: 'var(--font-mono)',
+            fontSize: 'var(--text-base)', fontFamily: 'var(--font-ui)',
             color: 'var(--color-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
           }}>
             {filename}
@@ -103,7 +103,7 @@ export default function FileViewer({ filename }: FileViewerProps) {
         {/* Controls */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
           {toolbarBtn('A−', shrink, 'Decrease font size')}
-          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)', width: 16, textAlign: 'center' }}>
+          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-ui)', width: 16, textAlign: 'center' }}>
             {fontSizeLabel[fontSize]}
           </span>
           {toolbarBtn('A+', grow, 'Increase font size')}
@@ -118,7 +118,7 @@ export default function FileViewer({ filename }: FileViewerProps) {
           <div style={{ textAlign: 'center', paddingTop: '60px' }}>
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><AppIcon iconId="document" size={48} /></div>
             <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-lg)', marginBottom: '8px' }}>File not found</div>
-            <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)', fontFamily: 'var(--font-ui)' }}>
               {filename}
             </div>
           </div>

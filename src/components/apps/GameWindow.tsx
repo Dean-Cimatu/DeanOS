@@ -30,7 +30,7 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
       backgroundColor: 'var(--color-bg)',
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
-      fontFamily: 'var(--font-mono)',
+      fontFamily: 'var(--font-ui)',
       padding: '32px',
       textAlign: 'center',
     }}>
@@ -56,13 +56,12 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
       {/* Status badge */}
       <div style={{
         display: 'inline-block',
-        backgroundColor: 'var(--color-yellow)', color: 'var(--color-muted)',
+        backgroundColor: 'var(--color-yellow)', color: 'var(--color-bg)',
         fontSize: 'var(--text-xs)', fontWeight: 700,
-        padding: '4px 14px', borderRadius: 'var(--radius-round)',
-        letterSpacing: '0.08em',
+        padding: '4px 10px', borderRadius: 'var(--radius-control)',
         marginBottom: '14px',
       }}>
-        IN DEVELOPMENT
+        In development
       </div>
 
       {/* Tech tags */}
