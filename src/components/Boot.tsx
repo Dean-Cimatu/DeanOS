@@ -152,7 +152,6 @@ export default function Boot() {
   // Sequential line ticker
   useEffect(() => {
     if (bootPhase !== 1) return
-    setVisibleLines(0)
     let stopped = false
     const show = async () => {
       for (let i = 0; i < POST_LINES.length; i++) {

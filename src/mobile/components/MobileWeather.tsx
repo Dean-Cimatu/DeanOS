@@ -49,7 +49,7 @@ export const MobileWeather = () => {
         <span style={{ fontSize: 'var(--text-5xl)', lineHeight: 1 }}>{emoji}</span>
 
         <div style={{
-          fontSize: 'var(--text-5xl)', fontWeight: 200, color: 'white',
+          fontSize: 'var(--text-5xl)', fontWeight: 200, color: 'var(--color-text)',
           letterSpacing: '-0.04em', lineHeight: 1.1, marginTop: 16,
         }}>
           {data.current.temp}°
@@ -84,7 +84,7 @@ export const MobileWeather = () => {
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
           }}>
             <span style={{ fontSize: 'var(--text-xl)' }}>{icon}</span>
-            <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'white' }}>{value}</span>
+            <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{value}</span>
             <span style={{ fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)' }}>{label}</span>
           </div>
         ))}
@@ -111,7 +111,7 @@ export const MobileWeather = () => {
               </span>
               <span style={{ fontSize: 'var(--text-xl)', marginRight: 10 }}>{fe}</span>
               <span style={{ flex: 1, fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 50%, transparent)' }}>{fl}</span>
-              <span style={{ fontSize: 'var(--text-base)', color: 'white', fontWeight: 600 }}>{day.high}°</span>
+              <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', fontWeight: 600 }}>{day.high}°</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', marginLeft: 8 }}>{day.low}°</span>
             </div>
           )

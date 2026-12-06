@@ -128,7 +128,7 @@ export default function LockScreen() {
           width: 72, height: 72, borderRadius: 'var(--radius-round)',
           background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'white',
+          fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'var(--color-text)',
           fontFamily: 'var(--font-mono)',
           boxShadow: '0 4px 24px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 2px color-mix(in srgb, var(--color-text) 10%, transparent)',
           marginBottom: '12px',

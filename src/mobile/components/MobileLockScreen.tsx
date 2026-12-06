@@ -130,7 +130,7 @@ export const MobileLockScreen = () => {
           paddingTop: '15vh',
         }}>
           <span style={{
-            color: 'white',
+            color: 'var(--color-text)',
             fontSize: 'var(--text-5xl)',
             fontWeight: 100,
             fontFamily: 'var(--font-ui)',
@@ -173,7 +173,7 @@ export const MobileLockScreen = () => {
                 >
                   <span style={{ fontSize: 'var(--text-2xl)', lineHeight: 1 }}>{emoji}</span>
                   <span style={{
-                    color: 'white', fontSize: 'var(--text-2xl)', fontWeight: 300,
+                    color: 'var(--color-text)', fontSize: 'var(--text-2xl)', fontWeight: 300,
                     fontFamily: 'var(--font-ui)',
                   }}>
                     {weather.current.temp}°C

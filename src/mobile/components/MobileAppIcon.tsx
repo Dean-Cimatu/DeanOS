@@ -42,7 +42,8 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
       })
     } else {
       // Fallback: no position data
-      onTap ? onTap() : useMobileStore.getState().openApp(id)
+      if (onTap) onTap()
+      else useMobileStore.getState().openApp(id)
     }
   }
 
@@ -109,7 +110,7 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
               }}
             >
               <span style={{
-                color: 'white', fontSize: 'var(--text-xs)', fontWeight: 700, lineHeight: 1,
+                color: 'var(--color-text)', fontSize: 'var(--text-xs)', fontWeight: 700, lineHeight: 1,
                 fontFamily: 'var(--font-ui)',
               }}>
                 {badgeCount > 99 ? '99+' : badgeCount}
@@ -139,7 +140,7 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
       </motion.div>
 
       <span style={{
-        color: 'white', fontSize: 'var(--text-xs)',
+        color: 'var(--color-text)', fontSize: 'var(--text-xs)',
         fontFamily: 'var(--font-ui)',
         textAlign: 'center', lineHeight: 1.25,
         maxWidth: 68, overflow: 'hidden',

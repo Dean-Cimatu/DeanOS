@@ -134,7 +134,7 @@ export default function StartMenu() {
           width: 42, height: 42, borderRadius: 'var(--radius-round)',
           background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-lg)', fontWeight: 700, color: 'white', flexShrink: 0,
+          fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text)', flexShrink: 0,
           fontFamily: 'var(--font-ui)',
           boxShadow: '0 2px 8px color-mix(in srgb, var(--color-blue) 30%, transparent)',
         }}>
@@ -231,7 +231,7 @@ export default function StartMenu() {
       </div>
 
       {/* ── Bottom bar: places + power ── */}
-      <BottomBar onLaunch={launch} openWindow={openWindow} windows={windows} focusWindow={focusWindow} />
+      <BottomBar onLaunch={launch} />
     </div>
   )
 }
@@ -294,12 +294,7 @@ function AppRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   )
 }
 
-function BottomBar({ onLaunch, openWindow, windows, focusWindow }: {
-  onLaunch: (app: AppEntry) => void
-  openWindow: (w: WindowState) => void
-  windows: Record<string, WindowState>
-  focusWindow: (id: string) => void
-}) {
+function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
   const places: AppEntry[] = [
     { id: 'home',     name: 'Home',     iconId: 'files',    appId: 'files',    category: 'system',    description: 'Home folder' },
     { id: 'projects', name: 'Projects', iconId: 'projects', appId: 'browser',  category: 'portfolio', description: 'Portfolio projects', initialPage: '/projects' },

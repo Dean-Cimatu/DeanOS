@@ -123,7 +123,7 @@ export const MobileAppDrawer = () => {
               autoCapitalize="off"
               style={{
                 flex: 1, background: 'transparent', border: 'none', outline: 'none',
-                color: 'white', fontSize: 'var(--text-lg)',
+                color: 'var(--color-text)', fontSize: 'var(--text-lg)',
                 fontFamily: 'var(--font-ui)',
               }}
             />

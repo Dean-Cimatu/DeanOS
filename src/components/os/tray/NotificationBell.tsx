@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useSystemStore } from '../../../store/systemStore'
 
 interface NotificationBellProps {
@@ -8,17 +8,15 @@ interface NotificationBellProps {
 
 export function NotificationBell({ open, onToggle }: NotificationBellProps) {
   const unreadCount = useSystemStore(s => s.unreadCount)
-  const [pulsing, setPulsing] = useState(false)
-  const prevCount = useRef(unreadCount)
-
-  useEffect(() => {
-    if (unreadCount > prevCount.current) {
-      setPulsing(true)
-      const t = setTimeout(() => setPulsing(false), 600)
-      return () => clearTimeout(t)
-    }
-    prevCount.current = unreadCount
-  }, [unreadCount])
+  // Pulse the badge when a new notification arrives. Comparing with the
+  // previous count during render (not in an effect) avoids an extra render;
+  // bumping pulseKey remounts the badge, which replays its CSS animation.
+  const [prevCount, setPrevCount] = useState(unreadCount)
+  const [pulseKey, setPulseKey] = useState(0)
+  if (unreadCount !== prevCount) {
+    setPrevCount(unreadCount)
+    if (unreadCount > prevCount) setPulseKey(k => k + 1)
+  }
 
   return (
     <div
@@ -39,13 +37,13 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
           <path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" stroke="var(--color-muted)" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
         {unreadCount > 0 && (
-          <span style={{
+          <span key={pulseKey} style={{
             position: 'absolute', top: '2px', right: '2px',
             width: '14px', height: '14px', borderRadius: 'var(--radius-round)',
-            backgroundColor: 'var(--color-red)', fontSize: 'var(--text-xs)', color: 'white',
+            backgroundColor: 'var(--color-red)', fontSize: 'var(--text-xs)', color: 'var(--color-text)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontWeight: 700, fontFamily: 'var(--font-ui)',
-            animation: pulsing ? 'bellPulse 0.3s ease-out' : 'none',
+            animation: pulseKey > 0 ? 'bellPulse var(--duration-slow) var(--ease-out)' : 'none',
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>

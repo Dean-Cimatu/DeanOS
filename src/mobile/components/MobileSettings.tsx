@@ -89,7 +89,7 @@ export const MobileSettings = () => {
           width: 56, height: 56, borderRadius: 'var(--radius-window)', flexShrink: 0,
           background: 'linear-gradient(135deg,var(--color-blue),var(--color-blue))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'white',
+          fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'var(--color-text)',
           fontFamily: 'var(--font-mono)',
         }}>D</div>
         <div>
@@ -225,7 +225,7 @@ export const MobileSettings = () => {
               padding: '7px 14px', borderRadius: 'var(--radius-window)',
               border: '1px solid var(--color-red)',
               background: confirmReset ? 'var(--color-red)' : 'color-mix(in srgb, var(--color-red) 10%, transparent)',
-              color: confirmReset ? 'white' : 'var(--color-red)',
+              color: confirmReset ? 'var(--color-text)' : 'var(--color-red)',
               fontSize: 'var(--text-base)', cursor: 'pointer',
               fontFamily: 'var(--font-ui)',
               WebkitTapHighlightColor: 'transparent',

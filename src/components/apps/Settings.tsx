@@ -383,7 +383,7 @@ export default function Settings() {
                 background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0, fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-mono)',
-                fontWeight: 700, color: 'white',
+                fontWeight: 700, color: 'var(--color-text)',
               }}>D</div>
               <div>
                 <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, color: accentColor, marginBottom: '4px' }}>

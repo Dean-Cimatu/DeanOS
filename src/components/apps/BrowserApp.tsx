@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PageRouter } from './browser/PageRouter'
 
@@ -8,7 +8,7 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
   const [history, setHistory] = useState<string[]>([initialPage])
   const [historyIndex, setHistoryIndex] = useState(0)
   const [addressInput, setAddressInput] = useState('deanos://')
-  const direction = useRef<'forward' | 'back'>('forward')
+  const [direction, setDirection] = useState<'forward' | 'back'>('forward')
 
   const currentPage = history[historyIndex]
   const canGoBack = historyIndex > 0
@@ -20,7 +20,7 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
 
   const navigate = (path: string) => {
     const target = VALID_PATHS.has(path) ? path : '/404'
-    direction.current = 'forward'
+    setDirection('forward')
     const newHistory = history.slice(0, historyIndex + 1)
     setHistory([...newHistory, target])
     setHistoryIndex(newHistory.length)
@@ -28,14 +28,14 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
 
   const goBack = () => {
     if (canGoBack) {
-      direction.current = 'back'
+      setDirection('back')
       setHistoryIndex((i) => i - 1)
     }
   }
 
   const goForward = () => {
     if (canGoForward) {
-      direction.current = 'forward'
+      setDirection('forward')
       setHistoryIndex((i) => i + 1)
     }
   }
@@ -109,9 +109,9 @@ export default function BrowserApp({ initialPage = '/' }: { initialPage?: string
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPage}
-            initial={{ opacity: 0, x: direction.current === 'back' ? -16 : 16 }}
+            initial={{ opacity: 0, x: direction === 'back' ? -16 : 16 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction.current === 'back' ? 16 : -16 }}
+            exit={{ opacity: 0, x: direction === 'back' ? 16 : -16 }}
             transition={{ duration: 0.2, ease: 'easeInOut' }}
             style={{ height: '100%', width: '100%', overflowY: 'auto' }}
           >

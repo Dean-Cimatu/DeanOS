@@ -22,7 +22,7 @@ export const MobileBootScreen = () => {
       style={{
         position: 'fixed',
         top: 0, right: 0, bottom: 0, left: 0,
-        background: 'black',
+        background: 'var(--color-shadow)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -41,7 +41,7 @@ export const MobileBootScreen = () => {
             style={{
               width: 80,
               height: 80,
-              background: 'white',
+              background: 'var(--color-text)',
               borderRadius: 'var(--radius-window)',
               display: 'flex',
               alignItems: 'center',
@@ -74,7 +74,7 @@ export const MobileBootScreen = () => {
           <motion.div
             style={{
               height: '100%',
-              background: 'white',
+              background: 'var(--color-text)',
               borderRadius: 'var(--radius-round)',
             }}
             initial={{ width: '0%' }}

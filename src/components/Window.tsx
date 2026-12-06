@@ -167,7 +167,7 @@ export default function Window({ id, windowData }: WindowProps) {
           id.startsWith('gamelibrary')   ? 'var(--color-surface)' :
           id.startsWith('picoracer')     ? 'var(--color-bg)' :
           id.startsWith('roguesurvivor') ? 'var(--color-bg)' :
-          'white',
+          'var(--color-surface)',
         display: 'flex',
       }}>
         {id.startsWith('terminal')    && <Terminal />}

@@ -3,7 +3,7 @@ interface NotFoundPageProps {
   onNavigate?: (path: string) => void
 }
 
-export const NotFoundPage = ({ path, onNavigate }: NotFoundPageProps) => (
+export const NotFoundPage = ({ onNavigate }: NotFoundPageProps) => (
   <div
     style={{
       display: 'flex',

@@ -249,7 +249,7 @@ const configs: Record<string, IconConfig> = {
 export function AppIcon({ iconId, size = 48 }: AppIconProps) {
   const cfg = configs[iconId] ?? {
     bg: 'var(--color-raised)',
-    path: <span style={{ color: 'white', fontSize: size * 0.38, fontFamily: 'var(--font-mono)' }}>?</span>,
+    path: <span style={{ color: 'var(--color-text)', fontSize: size * 0.38, fontFamily: 'var(--font-mono)' }}>?</span>,
   }
   const r = Math.round(size * 0.22)
 

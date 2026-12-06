@@ -37,8 +37,9 @@ export const useWindowStore = create<StoreType>((set) => ({
         nextZIndex: state.nextZIndex + 1,
     })),
     closeWindow: (id) => set((state) => {
-        const { [id]: _, ...rest } = state.windows
-            return { windows: rest }
+        const rest = { ...state.windows }
+        delete rest[id]
+        return { windows: rest }
     }),
     focusWindow: (id) => set((state) => ({
         windows: {

@@ -226,7 +226,7 @@ export default function Login() {
           width: 96, height: 96, borderRadius: 'var(--radius-round)',
           background: 'linear-gradient(145deg, var(--color-blue) 0%, var(--color-blue) 100%)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-3xl)', fontWeight: 700, color: 'white',
+          fontSize: 'var(--text-3xl)', fontWeight: 700, color: 'var(--color-text)',
           fontFamily: 'var(--font-mono)',
           boxShadow: '0 4px 32px color-mix(in srgb, var(--color-shadow) 50%, transparent), 0 0 0 3px color-mix(in srgb, var(--color-text) 10%, transparent)',
           marginBottom: '18px',

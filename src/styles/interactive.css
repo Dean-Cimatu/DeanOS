@@ -42,3 +42,10 @@
 /* A small squeeze while a button is held down */
 .hv-press:active:not(:disabled) { transform: scale(0.92); }
 
+
+/* Notification badge pop when a new notification arrives */
+@keyframes bellPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
