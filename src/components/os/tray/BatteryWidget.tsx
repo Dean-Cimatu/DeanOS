@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
 import { useClickOutside } from '../../../hooks/useClickOutside'
@@ -53,7 +53,6 @@ function BatteryPopover({ level, onClose }: { level: number; onClose: () => void
 
 export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const batteryLevel = useSystemStore(s => s.batteryLevel)
-  const [hovered, setHovered] = useState(false)
   const color = batteryColor(batteryLevel)
   const critical = batteryLevel <= 10
 
@@ -64,12 +63,11 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
       onClick={e => { e.stopPropagation(); onToggle() }}
     >
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="hv-bg"
         style={{
           display: 'flex', alignItems: 'center', gap: '5px',
           padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
         }}
       >
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>

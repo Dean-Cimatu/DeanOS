@@ -66,20 +66,18 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-        <button
-          style={{ background: 'none', border: 'none', color: 'var(--color-muted)', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
+        <button className="hv-fg"
+          style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
         >
           ‹
         </button>
         <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700 }}>
           {monthName} {year}
         </span>
-        <button
-          style={{ background: 'none', border: 'none', color: 'var(--color-muted)', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
+        <button className="hv-fg"
+          style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
         >
           ›
         </button>

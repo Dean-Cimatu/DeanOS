@@ -184,20 +184,16 @@ export default function FileIcon({ file }: Props) {
         onClick={() => setSelected(true)}
         onBlur={() => setSelected(false)}
         onContextMenu={handleContextMenu}
+        className="hv-bg"
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
           gap: '6px', padding: '8px 6px', borderRadius: 'var(--radius-window)',
           cursor: 'default', userSelect: 'none', outline: 'none',
           width: 80,
-          backgroundColor: selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent',
+          '--bg': selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent',
+          '--bg-hover': selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'color-mix(in srgb, var(--color-blue) 7%, transparent)',
           border: selected ? '1px solid color-mix(in srgb, var(--color-blue) 30%, transparent)' : '1px solid transparent',
           transition: 'background-color var(--duration-fast), border-color var(--duration-fast)',
-        }}
-        onMouseEnter={e => {
-          if (!selected) e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--color-blue) 7%, transparent)'
-        }}
-        onMouseLeave={e => {
-          if (!selected) e.currentTarget.style.backgroundColor = 'transparent'
         }}
       >
         <AppIcon iconId={file.iconId} size={48} />

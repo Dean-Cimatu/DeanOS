@@ -70,18 +70,16 @@ function BarBtn({ children, title, danger = false, onClick }: {
   danger?: boolean
   onClick?: () => void
 }) {
-  const [hov, setHov] = useState(false)
   return (
     <button
+      className="hv-bg hv-fg"
       title={title}
       onClick={onClick}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
       style={{
+        '--bg': 'transparent', '--bg-hover': 'color-mix(in srgb, var(--color-text) 12%, transparent)',
+        '--fg': 'color-mix(in srgb, var(--color-text) 50%, transparent)', '--fg-hover': danger ? 'var(--color-red)' : 'var(--color-text)',
         display: 'flex', alignItems: 'center', gap: '6px',
         padding: '6px 12px', borderRadius: 'var(--radius-window)', border: 'none',
-        background: hov ? 'color-mix(in srgb, var(--color-text) 12%, transparent)' : 'transparent',
-        color: hov && danger ? 'var(--color-red)' : hov ? 'var(--color-text)' : 'color-mix(in srgb, var(--color-text) 50%, transparent)',
         fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
         transition: 'background var(--duration-fast), color var(--duration-fast)',
       }}
@@ -299,15 +297,15 @@ export default function Login() {
 
           {/* Submit arrow */}
           <button
+            className="hv-fg"
             onClick={handleLogin}
             style={{
               padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer',
-              color: password.length > 0 ? 'color-mix(in srgb, var(--color-text) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 20%, transparent)',
+              '--fg': password.length > 0 ? 'color-mix(in srgb, var(--color-text) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 20%, transparent)',
+              '--fg-hover': password.length > 0 ? 'var(--color-blue)' : undefined,
               display: 'flex', alignItems: 'center', flexShrink: 0,
               transition: 'color var(--duration-fast)',
             }}
-            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = 'var(--color-blue)' }}
-            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'color-mix(in srgb, var(--color-text) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 20%, transparent)' }}
           >
             <ArrowIcon />
           </button>

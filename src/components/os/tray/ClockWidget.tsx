@@ -1,11 +1,10 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
 import { CalendarPopover } from './CalendarPopover'
 
 export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const currentTime = useSystemStore((state) => state.currentTime)
-  const [hovered, setHovered] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Drive the store clock from here
@@ -29,8 +28,7 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
       onMouseDown={(e) => e.stopPropagation()}
     >
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="hv-bg"
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -39,7 +37,7 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
           borderLeft: '1px solid var(--color-raised)',
           marginLeft: '4px',
           borderRadius: 'var(--radius-control)',
-          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
           cursor: 'pointer',
           transition: 'background-color var(--duration-fast)',
           height: '30px',

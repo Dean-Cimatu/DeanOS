@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
 import { useClickOutside } from '../../../hooks/useClickOutside'
@@ -71,14 +71,14 @@ function VolumePopover({ onClose }: { onClose: () => void }) {
       {/* Mute toggle */}
       <button
         onClick={toggleMute}
+        className="hv-bd"
         style={{
-          width: '100%', padding: '6px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
+          '--bd': 'var(--color-raised)', '--bd-hover': isMuted ? 'var(--color-raised)' : 'var(--color-blue)',
+          width: '100%', padding: '6px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid',
           backgroundColor: isMuted ? 'color-mix(in srgb, var(--color-blue) 13%, transparent)' : 'transparent',
           color: isMuted ? 'var(--color-blue)' : 'var(--color-muted)', fontSize: 'var(--text-xs)', cursor: 'pointer',
           fontFamily: 'var(--font-mono)', transition: 'all var(--duration-fast)',
         }}
-        onMouseEnter={e => { if (!isMuted) e.currentTarget.style.borderColor = 'var(--color-blue)' }}
-        onMouseLeave={e => { if (!isMuted) e.currentTarget.style.borderColor = 'var(--color-raised)' }}
       >
         {isMuted ? 'Unmute' : 'Mute'}
       </button>
@@ -90,7 +90,6 @@ export function VolumeWidget({ open, onToggle }: { open: boolean; onToggle: () =
   const volume = useSystemStore(s => s.volume)
   const isMuted = useSystemStore(s => s.isMuted)
   const setVolume = useSystemStore(s => s.setVolume)
-  const [hovered, setHovered] = useState(false)
 
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault()
@@ -106,12 +105,11 @@ export function VolumeWidget({ open, onToggle }: { open: boolean; onToggle: () =
       onWheel={handleWheel}
     >
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="hv-bg"
         style={{
           display: 'flex', alignItems: 'center', padding: '3px 7px', borderRadius: 'var(--radius-control)',
           cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
         }}
       >
         <VolumeIcon volume={volume} muted={isMuted} />

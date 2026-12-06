@@ -1,0 +1,40 @@
+/*
+ * Hover and keyboard-focus states.
+ *
+ * Inline styles beat stylesheet rules, so a :hover rule cannot override an
+ * inline `background`. Instead, the class owns the property and the inline
+ * style only supplies values through custom properties:
+ *
+ *   className="hv-bg"
+ *   style={{ '--bg': 'transparent', '--bg-hover': 'var(--color-raised)' }}
+ *
+ * :focus-visible gets the same treatment as :hover so keyboard users see the
+ * same feedback as mouse users. Each class handles one property, so an
+ * element only opts into what it changes.
+ */
+
+.hv-bg { background: var(--bg); transition: background var(--duration-fast); }
+.hv-bg:hover, .hv-bg:focus-visible { background: var(--bg-hover, var(--bg)); }
+
+.hv-fg { color: var(--fg); transition: color var(--duration-fast); }
+.hv-fg:hover, .hv-fg:focus-visible { color: var(--fg-hover, var(--fg)); }
+
+.hv-bd { border-color: var(--bd); transition: border-color var(--duration-fast); }
+.hv-bd:hover, .hv-bd:focus-visible { border-color: var(--bd-hover, var(--bd)); }
+
+.hv-op { opacity: var(--op); transition: opacity var(--duration-fast); }
+.hv-op:hover, .hv-op:focus-visible { opacity: var(--op-hover, var(--op)); }
+
+.hv-sh { box-shadow: var(--sh); transition: box-shadow var(--duration-fast); }
+.hv-sh:hover, .hv-sh:focus-visible { box-shadow: var(--sh-hover, var(--sh)); }
+
+.hv-tf { transform: var(--tf, none); transition: transform var(--duration-fast); }
+.hv-tf:hover, .hv-tf:focus-visible { transform: var(--tf-hover, var(--tf, none)); }
+
+.hv-underline:hover, .hv-underline:focus-visible { text-decoration: underline; }
+
+/* Several hv-* on one element: keep every transition, not just the last */
+.hv-bg.hv-fg { transition: background var(--duration-fast), color var(--duration-fast); }
+.hv-bg.hv-bd { transition: background var(--duration-fast), border-color var(--duration-fast); }
+.hv-fg.hv-bd { transition: color var(--duration-fast), border-color var(--duration-fast); }
+.hv-bg.hv-fg.hv-bd { transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast); }

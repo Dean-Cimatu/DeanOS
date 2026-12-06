@@ -39,14 +39,13 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
         padding: '12px 16px', borderBottom: '1px solid var(--color-raised)', flexShrink: 0,
       }}>
         <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700 }}>Notifications</span>
-        <button
+        <button className="hv-fg"
           onClick={clearNotifications}
           style={{
-            background: 'none', border: 'none', color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+            background: 'none', border: 'none', fontSize: 'var(--text-xs)',
             cursor: 'pointer', fontFamily: 'var(--font-mono)', padding: '2px 6px', borderRadius: 'var(--radius-control)',
           }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
         >
           Clear all
         </button>
@@ -59,17 +58,16 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
             No notifications
           </div>
         ) : notifications.map(n => (
-          <div
+          <div className="hv-bg"
             key={n.id}
             style={{
+      '--bg': n.read ? 'transparent' : alpha(accent, 10), '--bg-hover': 'var(--color-raised)',
               padding: '12px 12px 12px 0', borderBottom: '1px solid var(--color-raised)',
               borderLeft: `3px solid ${accent}`,
-              backgroundColor: n.read ? 'transparent' : alpha(accent, 10),
+              
               display: 'flex', gap: '10px', position: 'relative', transition: 'background-color var(--duration-fast)',
               paddingLeft: '12px',
             }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--color-raised)')}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = n.read ? 'transparent' : alpha(accent, 10))}
           >
             <div style={{ flex: 1, paddingRight: '16px' }}>
               <div style={{ color: accent, fontSize: 'var(--text-sm)', fontWeight: 600 }}>{n.title}</div>
@@ -78,15 +76,14 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
                 {n.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </div>
             </div>
-            <button
+            <button className="hv-fg"
               onClick={() => dismissNotification(n.id)}
               style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
                 position: 'absolute', top: '8px', right: '10px',
-                background: 'none', border: 'none', color: 'var(--color-muted)', fontSize: 'var(--text-lg)',
+                background: 'none', border: 'none', fontSize: 'var(--text-lg)',
                 cursor: 'pointer', lineHeight: 1, padding: '2px 4px', borderRadius: 'var(--radius-control)',
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
             >
               ×
             </button>

@@ -51,15 +51,14 @@ export default function Toast({ title, message, onDismiss }: ToastProps) {
       </div>
 
       {/* Dismiss button */}
-      <button
+      <button className="hv-fg"
         onClick={onDismiss}
         style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
           background: 'none', border: 'none', cursor: 'pointer',
-          color: 'var(--color-muted)', fontSize: 'var(--text-md)', lineHeight: 1,
+          fontSize: 'var(--text-md)', lineHeight: 1,
           padding: '0 2px', flexShrink: 0,
         }}
-        onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
-        onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
       >
         ×
       </button>

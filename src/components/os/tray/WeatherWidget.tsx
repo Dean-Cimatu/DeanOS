@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useClickOutside } from '../../../hooks/useClickOutside'
 import { useWeather, describeCode } from '../../../hooks/useWeather'
@@ -99,7 +99,6 @@ function WeatherPopover({ onClose }: { onClose: () => void }) {
 }
 
 export function WeatherWidget({ open, onToggle }: { open: boolean; onToggle: () => void }) {
-  const [hovered, setHovered] = useState(false)
   const { data, loading } = useWeather()
 
   const label = loading
@@ -115,12 +114,11 @@ export function WeatherWidget({ open, onToggle }: { open: boolean; onToggle: () 
       onClick={e => { e.stopPropagation(); onToggle() }}
     >
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="hv-bg"
         style={{
           display: 'flex', alignItems: 'center', padding: '3px 8px', borderRadius: 'var(--radius-control)',
           cursor: 'pointer', height: '30px', gap: '4px',
-          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
           transition: 'background-color var(--duration-fast)',
           fontFamily: 'var(--font-ui)', fontSize: 'var(--text-sm)', color: 'var(--color-text)',
           whiteSpace: 'nowrap',

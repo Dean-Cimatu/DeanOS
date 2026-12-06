@@ -240,15 +240,14 @@ export default function StartMenu() {
 
 function FavRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   return (
-    <button onClick={onLaunch} style={{
+    <button className="hv-bg" onClick={onLaunch} style={{
+      '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
       display: 'flex', alignItems: 'center', gap: '10px',
       padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
-      background: 'transparent', color: 'var(--color-text)',
+      color: 'var(--color-text)',
       fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
       fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
     >
       <AppIcon iconId={app.iconId} size={22} />
       {app.name}
@@ -260,16 +259,14 @@ function CatRow({ cat, active, onClick }: {
   cat: (typeof CATEGORIES)[0]; active: boolean; onClick: () => void
 }) {
   return (
-    <button onClick={onClick} style={{
+    <button className="hv-bg" onClick={onClick} style={{
+      '--bg': active ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
       display: 'flex', alignItems: 'center', gap: '10px',
       padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
-      background: active ? 'var(--color-raised)' : 'transparent',
       color: active ? 'var(--color-blue)' : 'var(--color-muted)',
       fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
       fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
-      onMouseEnter={e => { if (!active) e.currentTarget.style.background = 'var(--color-raised)' }}
-      onMouseLeave={e => { if (!active) e.currentTarget.style.background = 'transparent' }}
     >
       <span style={{ width: 22, textAlign: 'center', fontSize: 'var(--text-base)' }}>{cat.icon}</span>
       {cat.label}
@@ -279,15 +276,14 @@ function CatRow({ cat, active, onClick }: {
 
 function AppRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   return (
-    <button onClick={onLaunch} style={{
+    <button className="hv-bg" onClick={onLaunch} style={{
+      '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
       display: 'flex', alignItems: 'center', gap: '12px',
       padding: '8px 10px', borderRadius: 'var(--radius-window)', border: 'none',
-      background: 'transparent', color: 'var(--color-text)',
+      color: 'var(--color-text)',
       cursor: 'pointer', width: '100%', textAlign: 'left',
       fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
     >
       <AppIcon iconId={app.iconId} size={32} />
       <div>
@@ -311,15 +307,14 @@ function BottomBar({ onLaunch, openWindow, windows, focusWindow }: {
   ]
 
   const iconBtn = (label: string, onClick: () => void, title: string): React.ReactNode => (
-    <button key={label} title={title} onClick={onClick} style={{
+    <button className="hv-bg hv-fg" key={label} title={title} onClick={onClick} style={{
+      '--bg': 'none', '--bg-hover': 'var(--color-raised)', '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px',
-      background: 'none', border: 'none', color: 'var(--color-muted)',
+      border: 'none', 
       cursor: 'pointer', padding: '6px 10px', borderRadius: 'var(--radius-window)',
       fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)',
       transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)'; e.currentTarget.style.color = 'var(--color-text)' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = 'var(--color-muted)' }}
     >
       <span style={{ fontSize: 'var(--text-lg)' }}>{label}</span>
       {title}
@@ -352,15 +347,14 @@ function BottomBar({ onLaunch, openWindow, windows, focusWindow }: {
 
 function PlaceBtn({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
   return (
-    <button onClick={onLaunch} title={app.name} style={{
+    <button className="hv-bg hv-fg" onClick={onLaunch} title={app.name} style={{
+      '--bg': 'none', '--bg-hover': 'var(--color-raised)', '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
       display: 'flex', alignItems: 'center', gap: '7px',
-      background: 'none', border: 'none', color: 'var(--color-muted)',
+      border: 'none', 
       cursor: 'pointer', padding: '5px 10px', borderRadius: 'var(--radius-window)',
       fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
       transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-raised)'; e.currentTarget.style.color = 'var(--color-text)' }}
-      onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = 'var(--color-muted)' }}
     >
       <AppIcon iconId={app.iconId} size={18} />
       {app.name}

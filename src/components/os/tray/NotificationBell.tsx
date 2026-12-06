@@ -10,7 +10,6 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
   const unreadCount = useSystemStore(s => s.unreadCount)
   const [pulsing, setPulsing] = useState(false)
   const prevCount = useRef(unreadCount)
-  const [hovered, setHovered] = useState(false)
 
   useEffect(() => {
     if (unreadCount > prevCount.current) {
@@ -28,12 +27,11 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
       onClick={e => { e.stopPropagation(); onToggle() }}
     >
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="hv-bg"
         style={{
           position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
           padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
         }}
       >
         <svg width="16" height="17" viewBox="0 0 16 17" fill="none">

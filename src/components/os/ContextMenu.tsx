@@ -65,17 +65,13 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
           <div
             key={i}
             onClick={() => { item.onClick?.(); onClose() }}
+            className="hv-bg"
             style={{
+              '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
               padding: '7px 12px', fontSize: 'var(--text-base)',
               color: item.danger ? 'var(--color-red)' : 'var(--color-text)',
               cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px',
               fontFamily: 'var(--font-ui)', transition: 'background-color var(--duration-fast)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.backgroundColor = item.danger ? 'var(--color-raised)' : 'var(--color-raised)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.backgroundColor = 'transparent'
             }}
           >
             {item.icon && (

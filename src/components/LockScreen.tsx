@@ -170,14 +170,14 @@ export default function LockScreen() {
             }}
           />
           <button
+            className="hv-fg"
             onClick={handleUnlock}
             style={{
               padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer',
-              color: password.length > 0 ? 'color-mix(in srgb, var(--color-text) 80%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)',
+              '--fg': password.length > 0 ? 'color-mix(in srgb, var(--color-text) 80%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)',
+              '--fg-hover': password.length > 0 ? 'var(--color-blue)' : undefined,
               display: 'flex', alignItems: 'center', flexShrink: 0, transition: 'color var(--duration-fast)',
             }}
-            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = 'var(--color-blue)' }}
-            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'color-mix(in srgb, var(--color-text) 80%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)' }}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -200,16 +200,15 @@ export default function LockScreen() {
         </div>
 
         {/* Switch user link */}
-        <button
+        <button className="hv-fg"
           onClick={() => logout()}
           style={{
+      '--fg': 'color-mix(in srgb, var(--color-text) 30%, transparent)', '--fg-hover': 'color-mix(in srgb, var(--color-text) 65%, transparent)',
             marginTop: '16px', background: 'none', border: 'none',
-            color: 'color-mix(in srgb, var(--color-text) 30%, transparent)', fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-sm)',
             cursor: 'pointer', fontFamily: 'var(--font-ui)',
             transition: 'color var(--duration-fast)',
           }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'color-mix(in srgb, var(--color-text) 65%, transparent)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'color-mix(in srgb, var(--color-text) 30%, transparent)')}
         >
           Switch user
         </button>
@@ -241,18 +240,16 @@ export default function LockScreen() {
 function BottomBtn({ children, label, danger = false, onClick }: {
   children: React.ReactNode; label: string; danger?: boolean; onClick: () => void
 }) {
-  const [hov, setHov] = useState(false)
   return (
     <button
+      className="hv-bg hv-fg"
       title={label}
       onClick={onClick}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
       style={{
+        '--bg': 'transparent', '--bg-hover': 'color-mix(in srgb, var(--color-text) 12%, transparent)',
+        '--fg': 'color-mix(in srgb, var(--color-text) 40%, transparent)', '--fg-hover': danger ? 'var(--color-red)' : 'var(--color-text)',
         display: 'flex', alignItems: 'center', gap: '6px',
         padding: '6px 12px', borderRadius: 'var(--radius-window)', border: 'none',
-        background: hov ? 'color-mix(in srgb, var(--color-text) 12%, transparent)' : 'transparent',
-        color: hov && danger ? 'var(--color-red)' : hov ? 'var(--color-text)' : 'color-mix(in srgb, var(--color-text) 40%, transparent)',
         fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
         transition: 'background var(--duration-fast), color var(--duration-fast)',
       }}

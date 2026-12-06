@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useClickOutside } from '../../../hooks/useClickOutside'
 
@@ -53,10 +53,9 @@ function WiFiPopover({ onClose }: { onClose: () => void }) {
       <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', marginBottom: '14px' }}>192.168.1.1</div>
 
       {/* Forget */}
-      <button
-        style={{ background: 'none', border: 'none', color: 'var(--color-muted)', fontSize: 'var(--text-xs)', cursor: 'pointer', fontFamily: 'var(--font-mono)', padding: 0 }}
-        onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-red)')}
-        onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-muted)')}
+      <button className="hv-fg"
+        style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-red)', background: 'none', border: 'none', fontSize: 'var(--text-xs)', cursor: 'pointer', fontFamily: 'var(--font-mono)', padding: 0 }}
       >
         Forget Network
       </button>
@@ -65,7 +64,6 @@ function WiFiPopover({ onClose }: { onClose: () => void }) {
 }
 
 export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => void }) {
-  const [hovered, setHovered] = useState(false)
   return (
     <div
       style={{ position: 'relative' }}
@@ -73,12 +71,11 @@ export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => 
       onClick={e => { e.stopPropagation(); onToggle() }}
     >
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        className="hv-bg"
         style={{
           display: 'flex', alignItems: 'center', padding: '3px 7px', borderRadius: 'var(--radius-control)',
           cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? 'var(--color-raised)' : 'transparent', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
         }}
       >
         <WiFiIcon />
