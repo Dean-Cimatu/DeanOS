@@ -41,9 +41,17 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   tokens. The logged-in user name follows the profile (hooks/useProfile.ts).
 - **Merged as PR #6:** colour on Dean's profile, per-user login page,
   faster minimise.
-- **On `redesign/apps-pass` (local, not pushed):** Music, Code Runner and
-  Calculator restyled; lock screen per profile (GNOME calm / hyprlock);
-  pixel font fully retired. Waiting for Dean's feedback.
+- **Merged as PR #7:** Music, Code Runner and Calculator restyled; lock
+  screen per profile (GNOME calm / hyprlock); pixel font fully retired.
+- **Merged as PR #8** (`redesign/login-flush`): login previews each
+  user's look on hover with a top-down pour (View Transitions), and the
+  hovered user is highlighted.
+- **Experiment, not merged:** `experiment/icons` (mockup hooks are in a
+  git stash). Dean found the look "AI-esque" from icons, layout and
+  shapes, not the colours. Mockups compared Nerd Font glyphs, Papirus
+  and a minimal desktop with a conky block; waiting for his pick. Both
+  icon sets are new assets, so ask first and check licences (Papirus is
+  GPL-3.0).
 - **Next:** Phase 5 wrap-up (the brief's stale bits, Photos "Set as
   wallpaper" once photos exist), then Phase 6: fewer first-login
   notifications, remove outdated ones (CV is live, car hire), facts and
