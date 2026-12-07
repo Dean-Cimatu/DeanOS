@@ -6,7 +6,7 @@ import type { ResizeDirection } from './ResizeHandle'
 import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
 import { Icon } from './os/Icon'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, type TargetAndTransition } from 'framer-motion'
 
 interface WindowProps {
   id: string
@@ -46,14 +46,55 @@ export default function Window({ id, windowData }: WindowProps) {
   const app = appForWindow(id)
   const reduceMotion = useReducedMotion()
 
-  /** Offset from the window's centre to its taskbar button's centre. */
-  const towardsTaskbar = () => {
+  /**
+   * The "sucked into the taskbar" path. CSS can't bend a window like a real
+   * genie effect, so three things run together: a clip-path funnel whose
+   * narrow end points at the taskbar button, a squash that shrinks width
+   * faster than height, and a drop into the button. Restoring plays it
+   * backwards, so the window pours back out.
+   */
+  const genie = (minimising: boolean): TargetAndTransition => {
+    const { x, y, width: w, height: h } = windowData
     const btn = document.querySelector(`[data-window-id="${CSS.escape(id)}"]`)?.getBoundingClientRect()
-    if (!btn) return { x: 0, y: window.innerHeight - windowData.y }
-    return {
-      x: btn.left + btn.width / 2 - (windowData.x + windowData.width / 2),
-      y: btn.top + btn.height / 2 - (windowData.y + windowData.height / 2),
+    const target = btn ?? { left: x + w / 2, width: 0, top: window.innerHeight - 40 }
+    const bx = target.left + target.width / 2
+    // Where along the bottom edge the funnel narrows to (as a percentage)
+    const tip = Math.min(92, Math.max(8, ((bx - x) / w) * 100))
+    const dx = bx - (x + w / 2)
+    const dy = target.top - (y + h)
+
+    const path = {
+      clipPath: [
+        'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+        `polygon(0% 0%, 100% 0%, ${tip + 14}% 100%, ${tip - 14}% 100%)`,
+        `polygon(${tip - 8}% 45%, ${tip + 8}% 45%, ${tip + 2}% 100%, ${tip - 2}% 100%)`,
+      ],
+      x: [0, dx * 0.2, dx],
+      y: [0, dy * 0.3, dy],
+      scaleX: [1, 0.85, 0.05],
+      scaleY: [1, 0.9, 0.06],
+      opacity: [1, 1, 0],
     }
+    const flip = <T,>(a: T[]) => (minimising ? a : [...a].reverse())
+    return {
+      visibility: 'visible',
+      clipPath: flip(path.clipPath), x: flip(path.x), y: flip(path.y),
+      scaleX: flip(path.scaleX), scaleY: flip(path.scaleY), opacity: flip(path.opacity),
+      // Hidden once tucked away; unclipped once back, so shadows show again
+      transitionEnd: minimising ? { visibility: 'hidden' } : { clipPath: 'none', visibility: 'visible' },
+    }
+  }
+
+  // Work the animation out once, when minimised actually changes. Doing it
+  // on every render would replay it while the window is being dragged.
+  const settled = (min: boolean): TargetAndTransition => (min
+    ? { opacity: 0, visibility: 'hidden' }
+    : { opacity: 1, x: 0, y: 0, scaleX: 1, scaleY: 1, clipPath: 'none', visibility: 'visible' })
+  const [anim, setAnim] = useState(() => settled(windowData.minimised))
+  const [prevMinimised, setPrevMinimised] = useState(windowData.minimised)
+  if (windowData.minimised !== prevMinimised) {
+    setPrevMinimised(windowData.minimised)
+    setAnim(genie(windowData.minimised))
   }
   const iconId = app?.iconId ?? id.split('-')[0]
 
@@ -160,16 +201,20 @@ export default function Window({ id, windowData }: WindowProps) {
     )}
     <motion.div
       onMouseDown={() => focusWindow(id)}
-      // Minimising shrinks the window into its taskbar button, then hides it
+      // Minimising pours the window into its taskbar button, then hides it
       // (visibility: hidden also takes it out of the Tab order)
       initial={false}
-      animate={windowData.minimised
-        ? { ...towardsTaskbar(), opacity: 0, scale: 0.2, transitionEnd: { visibility: 'hidden' } }
-        : { x: 0, y: 0, opacity: 1, scale: 1, visibility: 'visible' }}
-      transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+      animate={anim}
+      transition={{
+        duration: reduceMotion ? 0 : 0.42,
+        times: [0, 0.45, 1],
+        ease: windowData.minimised ? 'easeIn' : 'easeOut',
+      }}
       aria-hidden={windowData.minimised || undefined}
       style={{
         pointerEvents: windowData.minimised ? 'none' : undefined,
+        // Shrink toward the bottom edge, where the funnel narrows to the button
+        transformOrigin: '50% 100%',
         position: 'absolute',
         left: windowData.x, top: windowData.y,
         width: windowData.width, height: windowData.height,
