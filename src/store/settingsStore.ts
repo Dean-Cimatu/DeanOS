@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { persist, createJSONStorage } from 'zustand/middleware'
+import { safeStorage } from '../lib/storage'
 import type { WallpaperId } from '../lib/wallpaper'
 
 const DEFAULTS = {
@@ -21,7 +23,7 @@ interface SettingsState {
   reset: () => void
 }
 
-export const useSettingsStore = create<SettingsState>((set) => ({
+export const useSettingsStore = create<SettingsState>()(persist((set) => ({
   ...DEFAULTS,
 
   setTheme: (theme) => set({ theme }),
@@ -29,4 +31,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   setWallpaper: (wallpaper) => set({ wallpaper }),
   setFontSize: (fontSize) => set({ fontSize }),
   reset: () => set({ ...DEFAULTS }),
+}), {
+  name: 'deanos-settings',
+  storage: createJSONStorage(() => safeStorage),
 }))

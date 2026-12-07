@@ -34,13 +34,14 @@ export function openApp(appId: string, opts: OpenOptions = {}): boolean {
     return true
   }
 
-  // Cascade new windows so they don't stack exactly on top of each other,
-  // and shrink them to fit small screens
+  // Reopen where the app was last left; otherwise cascade new windows so
+  // they don't stack exactly on top of each other. Either way, fit the screen.
   const n = Object.keys(ws.windows).length
-  const width = Math.min(app.size.width, window.innerWidth - 40)
-  const height = Math.min(app.size.height, window.innerHeight - 80)
-  const x = Math.max(0, Math.min(80 + (n % 6) * 32, window.innerWidth - width - 20))
-  const y = Math.max(0, Math.min(48 + (n % 6) * 32, window.innerHeight - height - 60))
+  const last = ws.remembered[app.id]
+  const width = Math.min(last?.width ?? app.size.width, window.innerWidth - 40)
+  const height = Math.min(last?.height ?? app.size.height, window.innerHeight - 80)
+  const x = Math.max(0, Math.min(last?.x ?? 80 + (n % 6) * 32, window.innerWidth - width - 20))
+  const y = Math.max(0, Math.min(last?.y ?? 48 + (n % 6) * 32, window.innerHeight - height - 60))
 
   ws.openWindow({
     id,

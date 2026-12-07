@@ -1,6 +1,6 @@
 import { useWindowStore } from "../store/windowStore"
 import type { WindowState } from "../store/windowStore"
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import Terminal from './Terminal'
 import BrowserApp from './apps/BrowserApp'
 import Settings from './apps/Settings'
@@ -19,6 +19,7 @@ import type { ResizeDirection } from './ResizeHandle'
 import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
 import { PixelIcon } from './os/PixelIcon'
+import HelpApp from './apps/HelpApp'
 
 interface WindowProps {
   id: string
@@ -30,8 +31,10 @@ const MIN_H = 240
 
 const DIRECTIONS: ResizeDirection[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
+type SnapTarget = 'left' | 'right' | 'max' | null
+
 export default function Window({ id, windowData }: WindowProps) {
-  const { closeWindow, focusWindow, moveWindow, minimiseWindow, maximiseWindow, updateWindowSize } = useWindowStore()
+  const { closeWindow, focusWindow, moveWindow, minimiseWindow, maximiseWindow, updateWindowSize, snapWindow, restoreWindow, rememberWindow } = useWindowStore()
 
   // The focused window is the one on top. It gets the blue edge.
   const isActive = useWindowStore(s =>
@@ -41,18 +44,46 @@ export default function Window({ id, windowData }: WindowProps) {
 
   const isDragging = useRef(false)
   const dragStart = useRef({ mouseX: 0, mouseY: 0, winX: 0, winY: 0 })
+  // Where the window will land if dropped now: a screen half, or maximised
+  const [snapPreview, setSnapPreview] = useState<SnapTarget>(null)
+  const snapTarget = useRef<SnapTarget>(null)
 
   const handleTitleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) return
     isDragging.current = true
-    dragStart.current = { mouseX: e.clientX, mouseY: e.clientY, winX: windowData.x, winY: windowData.y }
+    let winX = windowData.x
+    const winY = windowData.y
+    // Dragging a maximised or snapped window first returns it to its normal
+    // size, keeping the same spot of the title bar under the cursor
+    if (windowData.maximised || windowData.snapped) {
+      const ratio = (e.clientX - windowData.x) / windowData.width
+      winX = Math.round(e.clientX - ratio * windowData.preMaxWidth)
+      restoreWindow(id)
+      moveWindow(id, winX, winY)
+    }
+    dragStart.current = { mouseX: e.clientX, mouseY: e.clientY, winX, winY }
   }
 
   useEffect(() => {
     const onMove = (e: globalThis.MouseEvent) => {
       if (!isDragging.current) return
-      moveWindow(id, dragStart.current.winX + (e.clientX - dragStart.current.mouseX), dragStart.current.winY + (e.clientY - dragStart.current.mouseY))
+      moveWindow(id, dragStart.current.winX + (e.clientX - dragStart.current.mouseX), Math.max(0, dragStart.current.winY + (e.clientY - dragStart.current.mouseY)))
+      const target: SnapTarget = e.clientY <= 2 ? 'max'
+        : e.clientX <= 4 ? 'left'
+        : e.clientX >= window.innerWidth - 5 ? 'right'
+        : null
+      if (target !== snapTarget.current) { snapTarget.current = target; setSnapPreview(target) }
     }
-    const onUp = () => { isDragging.current = false }
+    const onUp = () => {
+      if (!isDragging.current) return
+      isDragging.current = false
+      const target = snapTarget.current
+      snapTarget.current = null
+      setSnapPreview(null)
+      if (target === 'max') maximiseWindow(id)
+      else if (target) snapWindow(id, target)
+      else rememberWindow(id)
+    }
     document.addEventListener('mousemove', onMove)
     document.addEventListener('mouseup', onUp)
     return () => { document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp) }
@@ -93,6 +124,7 @@ export default function Window({ id, windowData }: WindowProps) {
     const onMouseUp = () => {
       document.removeEventListener('mousemove', onMouseMove)
       document.removeEventListener('mouseup', onMouseUp)
+      rememberWindow(id)
     }
 
     document.addEventListener('mousemove', onMouseMove)
@@ -100,6 +132,17 @@ export default function Window({ id, windowData }: WindowProps) {
   }
 
   return (
+    <>
+    {snapPreview && (
+      <div aria-hidden style={{
+        position: 'fixed', top: 0, bottom: 40, zIndex: windowData.zIndex,
+        left: snapPreview === 'right' ? '50%' : 0,
+        right: snapPreview === 'left' ? '50%' : 0,
+        background: 'color-mix(in srgb, var(--color-blue) 12%, transparent)',
+        outline: '2px solid var(--color-blue)', outlineOffset: '-6px',
+        borderRadius: 'var(--radius-window)', pointerEvents: 'none',
+      }} />
+    )}
     <div
       onMouseDown={() => focusWindow(id)}
       style={{
@@ -107,7 +150,7 @@ export default function Window({ id, windowData }: WindowProps) {
         left: windowData.x, top: windowData.y,
         width: windowData.width, height: windowData.height,
         zIndex: windowData.zIndex,
-        borderRadius: windowData.maximised ? '0' : 'var(--radius-window)',
+        borderRadius: windowData.maximised || windowData.snapped ? '0' : 'var(--radius-window)',
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
         boxShadow: isActive
@@ -116,7 +159,7 @@ export default function Window({ id, windowData }: WindowProps) {
       }}
     >
       {/* Resize handles — hidden when maximised */}
-      {!windowData.maximised && DIRECTIONS.map(dir => (
+      {!windowData.maximised && !windowData.snapped && DIRECTIONS.map(dir => (
         <ResizeHandle key={dir} direction={dir} onResizeStart={handleResizeStart} />
       ))}
 
@@ -182,8 +225,10 @@ export default function Window({ id, windowData }: WindowProps) {
         {id.startsWith('gamelibrary')   && <GameLibrary />}
         {id.startsWith('picoracer')     && <PicoRacer />}
         {id.startsWith('roguesurvivor') && <RogueSurvivor />}
+        {id.startsWith('help')          && <HelpApp />}
       </div>
     </div>
+    </>
   )
 }
 

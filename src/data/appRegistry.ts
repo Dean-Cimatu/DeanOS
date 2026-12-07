@@ -38,6 +38,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   { id: 'calculator',    name: 'Calculator',     iconId: 'calculator',    category: 'accessories', description: 'Standard calculator',         size: { width: 280, height: 420 }, singleton: true, aliases: ['calc'] },
   { id: 'weather',       name: 'Weather',        iconId: 'weather',       category: 'accessories', description: 'Live weather for London',     size: { width: 360, height: 560 }, singleton: true },
   { id: 'coderunner',    name: 'Code runner',    iconId: 'code',          category: 'accessories', description: 'Run hello_world.js',          size: { width: 720, height: 500 }, singleton: true, aliases: ['code'] },
+  { id: 'help',          name: 'Keyboard shortcuts', iconId: 'info',      category: 'system',      description: 'Every shortcut in DeanOS',    size: { width: 560, height: 520 }, singleton: true, aliases: ['shortcuts', 'keys'] },
   { id: 'fileviewer',    name: 'File viewer',    iconId: 'document',      category: 'accessories', description: 'Read text files',             size: { width: 600, height: 500 }, hidden: true },
   { id: 'linkedin',      name: 'LinkedIn',       iconId: 'linkedin',      category: 'social',      description: 'linkedin.com/in/dean-cimatu', size: { width: 0, height: 0 }, externalUrl: 'https://www.linkedin.com/in/dean-cimatu' },
   { id: 'github',        name: 'GitHub',         iconId: 'github',        category: 'social',      description: 'github.com/Dean-Cimatu',      size: { width: 0, height: 0 }, externalUrl: 'https://github.com/Dean-Cimatu' },

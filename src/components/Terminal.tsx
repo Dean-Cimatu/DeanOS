@@ -576,6 +576,7 @@ export default function Terminal() {
       <input
         ref={inputRef}
         aria-label="Terminal command"
+        data-shortcuts="allow"
         value={input}
         autoFocus
         onChange={e => setInput(e.target.value)}

@@ -19,6 +19,8 @@ import { ContextMenu } from './os/ContextMenu'
 import Screensaver from './os/Screensaver'
 import { useWallpaper } from '../lib/wallpaper'
 import { TaskbarWindows } from './os/TaskbarWindows'
+import { matchShortcut, isTyping } from '../lib/shortcuts'
+import { openApp } from '../lib/launch'
 
 export default function Desktop() {
   const windows = useWindowStore(s => s.windows)
@@ -51,6 +53,51 @@ export default function Desktop() {
     document.addEventListener('mousedown', handler, true)
     return () => document.removeEventListener('mousedown', handler, true)
   }, [menuOpen])
+
+  // Desktop keyboard shortcuts (the list lives in lib/shortcuts.ts)
+  useEffect(() => {
+    let superAlone = false
+    const onKeyDown = (e: KeyboardEvent) => {
+      // Super/Cmd pressed and released on its own toggles the start menu
+      superAlone = e.key === 'Meta' || e.key === 'OS'
+      if (isTyping(e.target)) return
+      const action = matchShortcut(e)
+      if (!action) return
+      e.preventDefault()
+      const ws = useWindowStore.getState()
+      const open = Object.values(ws.windows).filter(w => !w.minimised).sort((a, b) => b.zIndex - a.zIndex)
+      const top = open[0]
+      if (action === 'startMenu') { setMenuOpen(o => !o); setActiveTray(null) }
+      else if (action === 'help') openApp('help')
+      else if (action === 'nextWindow') {
+        // Bring the window at the back to the front, so repeated presses
+        // cycle through every window (minimised ones included)
+        const back = Object.values(ws.windows).sort((a, b) => a.zIndex - b.zIndex)[0]
+        if (back) ws.focusWindow(back.id)
+      }
+      else if (!top) return
+      else if (action === 'snapLeft') ws.snapWindow(top.id, 'left')
+      else if (action === 'snapRight') ws.snapWindow(top.id, 'right')
+      else if (action === 'maximise') ws.maximiseWindow(top.id)
+      else if (action === 'restore') {
+        if (top.maximised || top.snapped) ws.restoreWindow(top.id)
+        else ws.minimiseWindow(top.id)
+      }
+    }
+    const onKeyUp = (e: KeyboardEvent) => {
+      if ((e.key === 'Meta' || e.key === 'OS') && superAlone) { setMenuOpen(o => !o); setActiveTray(null) }
+      superAlone = false
+    }
+    const reset = () => { superAlone = false }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('blur', reset)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('blur', reset)
+    }
+  }, [])
 
   // Escape closes whichever tray popover is open
   useEffect(() => {
