@@ -6,10 +6,10 @@ phases and the codebase gotchas.
 ## Where we are (resume here)
 Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
 
-- **Live site** (deancimatu.com, from `main`): phases 0 to 4 with the old
-  calm look. Merged via PR #1.
-- **Working branch:** `redesign/profiles` (local only, NOT pushed). It
-  holds, on top of `main`:
+- **Live site** (deancimatu.com, from `main`): phases 0 to 4 (PR #1) plus
+  Phase 5 slice 1 (PR #2): user select, per-profile colours, no mobile.
+- **Branch for this work:** `redesign/profiles`, merged into `main`. Start
+  the next slice on a new branch from `main`. It contains:
   - an abandoned colourful-themes experiment (Synthwave/Arcade). Dean
     found it tacky and AI-generated; it has since been removed again
   - the rewritten brief (distro with two profiles)
