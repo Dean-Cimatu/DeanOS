@@ -32,6 +32,18 @@
   --syntax-plain: var(--color-text);
   --syntax-punct: var(--color-muted);
 
+  /* Boot screen only. Boot is the one scripted moment, so it gets a
+     louder neon-terminal palette (Dean's call after comparing it with the
+     old boot). Nothing outside Boot.tsx and MobileBootScreen.tsx uses these. */
+  --boot-bg: #000000;
+  --boot-logo: #00D4FF;
+  --boot-text: #C8D8E8;
+  --boot-dim: #7A8FA8;
+  --boot-rule: #1A2535;
+  --boot-ok: #00FF88;
+  --boot-warn: #FFD700;
+  --boot-fail: #FF4444;
+
   /* Type */
   --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --font-display: 'Pixelify Sans', var(--font-ui);

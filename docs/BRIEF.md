@@ -73,9 +73,14 @@ Colour
 The four status colours are the console's face buttons. Each has one job;
 use them for meaning, never as decoration.
 
+Exception: the boot screen has its own louder palette (boot-* tokens:
+black, cyan ASCII logo, neon green OK). Boot is the one scripted moment,
+and Dean preferred the original neon-terminal boot.
+
 Type
 - Atkinson Hyperlegible Next: all UI text.
-- Pixelify Sans: the DeanOS logo, the taskbar clock and the boot splash only.
+- Pixelify Sans: the DeanOS logo and the taskbar clock only. The desktop boot
+  keeps its cyan ASCII-art logo; the mobile boot uses the Pixelify logo in cyan.
 - JetBrains Mono: the terminal and code views only.
 - Sentence case everywhere. Headings sized from one scale.
 

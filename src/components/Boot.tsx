@@ -3,6 +3,16 @@ import { motion } from 'framer-motion'
 import { useSystemStore } from '../store/systemStore'
 import { playPostBeep } from '../lib/sounds'
 
+// ── ASCII art header ──────────────────────────────────────────────────────────
+
+const ASCII_ART = `\
+██████╗ ███████╗ █████╗ ███╗   ██╗ ██████╗ ███████╗
+██╔══██╗██╔════╝██╔══██╗████╗  ██║██╔═══██╗██╔════╝
+██║  ██║█████╗  ███████║██╔██╗ ██║██║   ██║███████╗
+██║  ██║██╔══╝  ██╔══██║██║╚██╗██║██║   ██║╚════██║
+██████╔╝███████╗██║  ██║██║ ╚████║╚██████╔╝███████║
+╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝`
+
 // ── POST scroll lines ─────────────────────────────────────────────────────────
 
 interface PostEntry {
@@ -71,7 +81,7 @@ const POST_LINES: PostEntry[] = [
 // ── Status token colouring ────────────────────────────────────────────────────
 
 const STATUS_COLORS: Record<string, string> = {
-  OK: 'var(--color-green)', PASS: 'var(--color-green)', FAIL: 'var(--color-red)', WARN: 'var(--color-yellow)',
+  OK: 'var(--boot-ok)', PASS: 'var(--boot-ok)', FAIL: 'var(--boot-fail)', WARN: 'var(--boot-warn)',
 }
 
 function renderPostLine(text: string) {
@@ -85,7 +95,7 @@ function renderPostLine(text: string) {
         {parts.map((part, i) => {
           const m = part.match(/^\[(OK|PASS|FAIL|WARN)\]$/)
           if (m) return <span key={i} style={{ color: STATUS_COLORS[m[1]] }}>{part}</span>
-          return <span key={i} style={{ color: isDimmed ? 'var(--color-muted)' : 'var(--color-text)' }}>{part}</span>
+          return <span key={i} style={{ color: isDimmed ? 'var(--boot-dim)' : 'var(--boot-text)' }}>{part}</span>
         })}
       </>
     )
@@ -95,19 +105,19 @@ function renderPostLine(text: string) {
   if (suffix) {
     return (
       <>
-        <span style={{ color: 'var(--color-text)' }}>{suffix[1]}{suffix[2]}</span>
+        <span style={{ color: 'var(--boot-text)' }}>{suffix[1]}{suffix[2]}</span>
         <span style={{ color: STATUS_COLORS[suffix[3]] }}>{suffix[3]}</span>
       </>
     )
   }
 
-  return <span style={{ color: 'var(--color-text)' }}>{text}</span>
+  return <span style={{ color: 'var(--boot-text)' }}>{text}</span>
 }
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const LINE_H = 20 // px per line
-const HEADER_H = 140 // approx height of the wordmark, subtitle and divider
+const HEADER_H = 140 // approx height of ASCII art + subtitle + divider
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms))
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -166,7 +176,7 @@ export default function Boot() {
       transition={{ duration: 0.7, ease: 'easeInOut' }}
       style={{
         position: 'fixed', inset: 0,
-        backgroundColor: 'var(--color-shadow)',
+        backgroundColor: 'var(--boot-bg)',
         zIndex: 9999,
         fontFamily: 'var(--font-mono)',
         display: 'flex',
@@ -174,20 +184,22 @@ export default function Boot() {
         padding: '24px 5%',
       }}
     >
-      {/* ── Splash: the DeanOS wordmark ── */}
+      {/* ── ASCII art header ── */}
       <div style={{ flexShrink: 0 }}>
-        <div style={{
-          fontFamily: 'var(--font-display)', fontSize: 'var(--text-5xl)',
-          color: 'var(--color-text)', lineHeight: 1,
+        <pre aria-label="DeanOS" style={{
+          color: 'var(--boot-logo)',
+          fontSize: 'var(--text-xs)',
+          lineHeight: '15px',
+          margin: 0,
         }}>
-          DeanOS
-        </div>
-        <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)', marginTop: '10px' }}>
+          {ASCII_ART}
+        </pre>
+        <div style={{ color: 'var(--boot-dim)', fontSize: 'var(--text-xs)', marginTop: '8px' }}>
           Version 2.1.0, kernel 6.1.0-deanos, x86_64
         </div>
         <div style={{
-          borderBottom: '1px solid var(--color-surface)',
-          marginTop: '16px',
+          borderBottom: '1px solid var(--boot-rule)',
+          marginTop: '12px',
           marginBottom: '14px',
         }} />
       </div>
