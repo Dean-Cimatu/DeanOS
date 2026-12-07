@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore, type Profile } from '../store/systemStore'
 import { unlockAudio, playErrorPing, playStartupChime } from '../lib/sounds'
@@ -66,8 +67,10 @@ function Avatar({ initials, size, riced = false }: { initials: string; size: num
 // ── Component ──────────────────────────────────────────────────────────────────
 
 /**
- * The login screen, GNOME-style: pick a user. Guest goes straight in;
- * Dean asks for the password, with the hint always on show.
+ * The login screen: pick a user. Hovering a user previews their whole
+ * look, poured down the screen; clicking commits to it. Guest goes
+ * straight in; Dean asks for the password (the hint appears after a
+ * wrong attempt).
  */
 export default function UserSelect() {
   const { login, shutdown, restart } = useSystemStore()
@@ -85,19 +88,43 @@ export default function UserSelect() {
   const now = useClock()
   const formControls = useAnimation()
   const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
-  const riced = picked === 'dean'
+  // The look on show: whoever was hovered last. It stays when the pointer
+  // leaves, so the screen never flickers back, and clicking keeps it.
+  const [theme, setTheme] = useState<Profile>('guest')
+  const riced = theme === 'dean'
+  // Ignore the focus that autoFocus fires on mount; only a visitor's own
+  // hover or Tab should change the look
+  const ready = useRef(false)
+  useEffect(() => { ready.current = true }, [])
 
-  // The greeter wears the look of whoever is picked: Guest's light GNOME
-  // style for the list, Dean's Gruvbox rice once he's chosen. Afterwards
-  // the logged-in profile (or none) takes over again.
   useEffect(() => {
-    document.documentElement.dataset.theme = riced ? 'dean' : 'guest'
-    return () => {
-      const p = useSystemStore.getState().profile
-      if (p) document.documentElement.dataset.theme = p
-      else delete document.documentElement.dataset.theme
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+  // Afterwards the logged-in profile (or none) takes over again
+  useEffect(() => () => {
+    const p = useSystemStore.getState().profile
+    if (p) document.documentElement.dataset.theme = p
+    else delete document.documentElement.dataset.theme
+  }, [])
+
+  /**
+   * Switch the look with a top-down pour. The View Transitions API
+   * snapshots the old screen, we swap the theme synchronously (flushSync,
+   * so React's part of the change lands in the same frame), and CSS in
+   * interactive.css wipes the new screen in from the top. Browsers
+   * without the API, or visitors who prefer reduced motion, get an
+   * instant switch.
+   */
+  const preview = (next: Profile) => {
+    if (next === theme || loggingIn) return
+    const swap = () => {
+      flushSync(() => setTheme(next))
+      document.documentElement.dataset.theme = next
     }
-  }, [riced])
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (still || !document.startViewTransition) swap()
+    else document.startViewTransition(swap)
+  }
 
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
   const dateStr = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })
@@ -115,6 +142,7 @@ export default function UserSelect() {
 
   const pick = (profile: Profile) => {
     if (loggingIn) return
+    preview(profile)
     if (profile === 'guest') enter('guest')
     else setPicked('dean')
   }
@@ -211,6 +239,8 @@ export default function UserSelect() {
                     ref={u.id === 'dean' ? deanRef : undefined}
                     type="button"
                     autoFocus={i === 0}
+                    onMouseEnter={() => preview(u.id)}
+                    onFocus={() => { if (ready.current) preview(u.id) }}
                     onClick={() => pick(u.id)}
                     className="btn-reset hv-bg"
                     style={{
@@ -220,7 +250,7 @@ export default function UserSelect() {
                       border: '1px solid var(--color-raised)',
                     }}
                   >
-                    <Avatar initials={u.initials} size={44} />
+                    <Avatar initials={u.initials} size={44} riced={riced} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'block', fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{u.name}</span>
                     </span>
