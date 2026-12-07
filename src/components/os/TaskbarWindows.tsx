@@ -1,5 +1,5 @@
 import { useWindowStore } from '../../store/windowStore'
-import { APP_REGISTRY } from '../../data/appRegistry'
+import { appForWindow } from '../../data/appRegistry'
 import { AppIcon } from './AppIcon'
 
 /**
@@ -18,7 +18,7 @@ export function TaskbarWindows() {
     <nav aria-label="Open windows" style={{ display: 'flex', gap: '4px', minWidth: 0, flex: 1, overflow: 'hidden', padding: '0 8px' }}>
       {list.map(w => {
         const active = !w.minimised && w.zIndex === topZ
-        const iconId = APP_REGISTRY.find(a => w.id === a.id || w.id.startsWith(a.id + '-'))?.iconId ?? w.id.split('-')[0]
+        const iconId = appForWindow(w.id)?.iconId ?? w.id.split('-')[0]
         return (
           <button
             key={w.id}

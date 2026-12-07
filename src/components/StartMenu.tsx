@@ -1,10 +1,11 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
-import { useWindowStore } from '../store/windowStore'
 import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
-import type { WindowState } from '../store/windowStore'
 import { PixelIcon } from './os/PixelIcon'
 import { HOME_URL, GITHUB_URL } from '../config'
+import { APP_REGISTRY, type AppCategory } from '../data/appRegistry'
+import { desktopFiles, type DesktopFile } from '../data/desktopFiles'
+import { openApp, openDesktopFile } from '../lib/launch'
 
 // ── App catalogue ─────────────────────────────────────────────────────────
 
@@ -12,28 +13,25 @@ interface AppEntry {
   id: string
   name: string
   iconId: string
+  /** Registry id of the app that opens this entry */
   appId: string
-  category: 'internet' | 'system' | 'portfolio' | 'media' | 'social' | 'accessories'
+  category: AppCategory
   description: string
   initialPage?: string
-  singleton?: boolean
-  externalUrl?: string
 }
 
+// Every listed app from the registry, plus two portfolio shortcuts that
+// open the Browser at a page
 const ALL_APPS: AppEntry[] = [
-  { id: 'browser',   name: 'Browser',        iconId: 'browser',   appId: 'browser',    category: 'internet',  description: 'Browse the web and portfolio' },
-  { id: 'terminal',  name: 'Terminal',        iconId: 'terminal',  appId: 'terminal',   category: 'system',    description: 'Command line interface' },
-  { id: 'files',     name: 'Files',           iconId: 'files',     appId: 'files',      category: 'system',    description: 'Browse the filesystem' },
-  { id: 'settings',  name: 'System Settings', iconId: 'settings',  appId: 'settings',   category: 'system',    description: 'Customise your desktop', singleton: true },
-  { id: 'about',     name: 'About me',        iconId: 'about',     appId: 'browser',    category: 'portfolio', description: 'Dean\'s personal site', initialPage: HOME_URL },
-  { id: 'projects',  name: 'Projects',        iconId: 'projects',  appId: 'browser',    category: 'portfolio', description: 'Dean\'s code on GitHub', initialPage: GITHUB_URL },
-  { id: 'music',     name: 'Music',           iconId: 'music',     appId: 'music',      category: 'media',     description: 'Spotify music player', singleton: true },
-  { id: 'weather',   name: 'Weather',         iconId: 'weather',   appId: 'weather',    category: 'accessories', description: 'Live weather for London', singleton: true },
-  { id: 'calculator',name: 'Calculator',      iconId: 'calculator',appId: 'calculator', category: 'accessories', description: 'Standard calculator', singleton: true },
-  { id: 'linkedin',  name: 'LinkedIn',        iconId: 'linkedin',  appId: 'linkedin',   category: 'social',    description: 'linkedin.com/in/dean-cimatu', externalUrl: 'https://linkedin.com/in/dean-cimatu' },
-  { id: 'github',    name: 'GitHub',          iconId: 'github',    appId: 'github',     category: 'social',    description: 'github.com/Dean-Cimatu',      externalUrl: 'https://github.com/Dean-Cimatu' },
-  { id: 'mail',      name: 'Mail',            iconId: 'mail',      appId: 'mail',       category: 'social',    description: 'hello@deancimatu.com',        externalUrl: 'mailto:hello@deancimatu.com' },
+  ...APP_REGISTRY.filter(a => !a.hidden).map(a => ({
+    id: a.id, name: a.name, iconId: a.iconId, appId: a.id, category: a.category, description: a.description,
+  })),
+  { id: 'about',    name: 'About me', iconId: 'about',    appId: 'browser', category: 'portfolio', description: 'Dean\'s personal site', initialPage: HOME_URL },
+  { id: 'projects', name: 'Projects', iconId: 'projects', appId: 'browser', category: 'portfolio', description: 'Dean\'s code on GitHub', initialPage: GITHUB_URL },
 ]
+
+// Desktop files show up in search too
+const FILE_ENTRIES = desktopFiles.filter(f => f.type === 'file')
 
 const FAVOURITES = ['browser', 'terminal', 'files', 'music']
 
@@ -44,67 +42,55 @@ const CATEGORIES: { id: 'all' | AppEntry['category']; label: string; icon: strin
   { id: 'portfolio',   label: 'Portfolio',        icon: 'projects' },
   { id: 'social',      label: 'Social',           icon: 'link' },
   { id: 'media',       label: 'Media',            icon: 'music' },
+  { id: 'games',       label: 'Games',            icon: 'games' },
   { id: 'accessories', label: 'Accessories',      icon: 'calculator' },
 ]
 
-// ── Open window helper ────────────────────────────────────────────────────
-
-function launchApp(app: AppEntry, openWindow: (w: WindowState) => void, windows: Record<string, WindowState>, focusWindow: (id: string) => void) {
-  // External links open in a new tab
-  if (app.externalUrl) {
-    window.open(app.externalUrl, '_blank', 'noopener,noreferrer')
-    return
-  }
-
-  if (app.singleton && windows[app.appId]) {
-    focusWindow(app.appId)
-    return
-  }
-
-  const ts = Date.now()
-  const configs: Record<string, { w: number; h: number; x: number; y: number; title: string }> = {
-    browser:    { w: 900, h: 600, x: 80,  y: 60,  title: app.name },
-    terminal:   { w: 800, h: 500, x: 100, y: 80,  title: 'Terminal' },
-    files:      { w: 860, h: 540, x: 120, y: 70,  title: 'Files' },
-    settings:   { w: 760, h: 520, x: 160, y: 80,  title: 'System Settings' },
-    music:      { w: 400, h: 600, x: 200, y: 60,  title: 'Music' },
-    weather:    { w: 360, h: 560, x: 240, y: 60,  title: 'Weather' },
-    calculator: { w: 280, h: 420, x: 300, y: 100, title: 'Calculator' },
-  }
-  const cfg = configs[app.appId] ?? configs.browser
-  openWindow({
-    id: app.singleton ? app.appId : `${app.appId}-${ts}`,
-    title: cfg.title,
-    x: cfg.x, y: cfg.y,
-    width: cfg.w, height: cfg.h,
-    zIndex: 1, minimised: false, maximised: false,
-    preMaxX: cfg.x, preMaxY: cfg.y, preMaxWidth: cfg.w, preMaxHeight: cfg.h,
-    initialPage: app.initialPage,
-  })
-}
 
 // ── Component ─────────────────────────────────────────────────────────────
 
-export default function StartMenu({ onClose }: { onClose: () => void }) {
-  const { openWindow, windows, focusWindow } = useWindowStore()
+// onClose(true) also returns focus to the start button (used when cancelling)
+export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean) => void }) {
   const [query, setQuery]     = useState('')
   const [category, setCategory] = useState<'all' | AppEntry['category']>('all')
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => { searchRef.current?.focus() }, [])
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return ALL_APPS.filter(a => {
-      const matchesCat = category === 'all' || a.category === category
-      const matchesQuery = !q || a.name.toLowerCase().includes(q) || a.description.toLowerCase().includes(q)
-      return matchesCat && matchesQuery
-    })
-  }, [query, category])
+  const q = query.trim().toLowerCase()
+  const filtered = useMemo(() => ALL_APPS.filter(a => {
+    const matchesCat = q || category === 'all' || a.category === category
+    const matchesQuery = !q || a.name.toLowerCase().includes(q) || a.description.toLowerCase().includes(q)
+    return matchesCat && matchesQuery
+  }), [q, category])
+  const fileResults = useMemo(() => (q ? FILE_ENTRIES.filter(f => f.name.toLowerCase().includes(q)) : []), [q])
 
   const favApps = useMemo(() => ALL_APPS.filter(a => FAVOURITES.includes(a.id)), [])
 
-  const launch = (app: AppEntry) => { launchApp(app, openWindow, windows, focusWindow); onClose() }
+  const launch = (app: AppEntry) => { openApp(app.appId, { initialPage: app.initialPage }); onClose() }
+  const launchFile = (file: DesktopFile) => { openDesktopFile(file); onClose() }
+  const resultsRef = useRef<HTMLDivElement>(null)
+
+  // Enter opens the top result; the down arrow moves into the results
+  const onSearchKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      if (filtered[0]) launch(filtered[0])
+      else if (fileResults[0]) launchFile(fileResults[0])
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      resultsRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
+    }
+  }
+  // Up and down arrows move between results
+  const onResultsKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const items = [...(resultsRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+    const i = items.indexOf(document.activeElement as HTMLButtonElement)
+    if (e.key === 'ArrowUp' && i <= 0) searchRef.current?.focus()
+    else items[Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))]?.focus()
+  }
 
   const menuH = 472
 
@@ -114,7 +100,7 @@ export default function StartMenu({ onClose }: { onClose: () => void }) {
       aria-label="Start menu"
       onMouseDown={e => e.stopPropagation()}
       onClick={e => e.stopPropagation()}
-      onKeyDown={e => { if (e.key === 'Escape') onClose() }}
+      onKeyDown={e => { if (e.key === 'Escape') onClose(true) }}
       style={{
         position: 'absolute', bottom: 6, left: 6,
         width: 540, height: menuH,
@@ -150,9 +136,10 @@ export default function StartMenu({ onClose }: { onClose: () => void }) {
             <input
               ref={searchRef}
               value={query}
-              onChange={e => { setQuery(e.target.value); setCategory('all') }}
-              placeholder="Search apps"
-              aria-label="Search apps"
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={onSearchKey}
+              placeholder="Search apps and files"
+              aria-label="Search apps and files"
               style={{
                 background: 'none', border: 'none', outline: 'none',
                 color: 'var(--color-text)', fontSize: 'var(--text-base)', flex: 1, minWidth: 0,
@@ -203,21 +190,32 @@ export default function StartMenu({ onClose }: { onClose: () => void }) {
           )}
           {query && (
             <div style={{ padding: '8px 10px', color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>
-              Searching all apps…
+              Searching all apps and desktop files. Press Enter to open the top result.
             </div>
           )}
         </div>
 
         {/* Right column: App list */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '10px 6px' }}>
-          {filtered.length === 0 ? (
-            <div style={{ padding: '24px 16px', color: 'var(--color-muted)', fontSize: 'var(--text-base)', textAlign: 'center' }}>
-              No apps found for "{query}"
+        <div ref={resultsRef} onKeyDown={onResultsKey} style={{ flex: 1, overflowY: 'auto', padding: '10px 6px' }}>
+          {filtered.length === 0 && fileResults.length === 0 ? (
+            <div role="status" style={{ padding: '24px 16px', color: 'var(--color-muted)', fontSize: 'var(--text-base)', textAlign: 'center' }}>
+              Nothing matches "{query}". Try an app name like Terminal.
             </div>
           ) : (
-            filtered.map(app => (
-              <AppRow key={app.id} app={app} onLaunch={() => launch(app)} />
-            ))
+            <>
+              {q && filtered.length > 0 && <ResultHeading>Apps</ResultHeading>}
+              {filtered.map(app => (
+                <AppRow key={app.id} app={app} onLaunch={() => launch(app)} />
+              ))}
+              {fileResults.length > 0 && <ResultHeading>Files</ResultHeading>}
+              {fileResults.map(f => (
+                <AppRow
+                  key={f.id}
+                  app={{ id: f.id, name: f.name, iconId: f.iconId, appId: f.appId, category: 'accessories', description: 'Desktop file' }}
+                  onLaunch={() => launchFile(f)}
+                />
+              ))}
+            </>
           )}
         </div>
       </div>
@@ -290,7 +288,7 @@ function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
   const places: AppEntry[] = [
     { id: 'home',     name: 'Home',     iconId: 'files',    appId: 'files',    category: 'system',    description: 'Home folder' },
     { id: 'projects', name: 'Projects', iconId: 'projects', appId: 'browser',  category: 'portfolio', description: 'Dean\'s code on GitHub', initialPage: GITHUB_URL },
-    { id: 'settings', name: 'Settings', iconId: 'settings', appId: 'settings', category: 'system',    description: 'System settings', singleton: true },
+    { id: 'settings', name: 'Settings', iconId: 'settings', appId: 'settings', category: 'system',    description: 'System settings' },
   ]
 
   const iconBtn = (label: string, onClick: () => void, title: string): React.ReactNode => (
@@ -346,5 +344,13 @@ function PlaceBtn({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
       <AppIcon iconId={app.iconId} size={18} />
       {app.name}
     </button>
+  )
+}
+
+function ResultHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', fontWeight: 600, padding: '6px 10px 4px' }}>
+      {children}
+    </div>
   )
 }

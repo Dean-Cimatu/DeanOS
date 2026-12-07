@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AppIcon } from '../os/AppIcon'
-import { useWindowStore } from '../../store/windowStore'
 import { PixelIcon } from '../os/PixelIcon'
+import { openApp } from '../../lib/launch'
 
 type VDir = '/home' | '/home/projects' | '/home/about'
 
@@ -40,7 +40,6 @@ function dirAlias(d: VDir) {
 }
 
 export default function FileManager() {
-  const { openWindow, windows, focusWindow } = useWindowStore()
   const [dir, setDir]       = useState<VDir>('/home')
   const [history, setHistory] = useState<VDir[]>(['/home'])
   const [histIdx, setHistIdx] = useState(0)
@@ -82,17 +81,7 @@ export default function FileManager() {
       if (FS[target]) navigate(target)
       return
     }
-    // Open file in FileViewer
-    const winId = `fileviewer-${f.name}`
-    if (windows[winId]) { focusWindow(winId); return }
-    openWindow({
-      id: winId,
-      title: f.name,
-      x: 220, y: 100, width: 600, height: 500,
-      zIndex: 1, minimised: false, maximised: false,
-      preMaxX: 220, preMaxY: 100, preMaxWidth: 600, preMaxHeight: 500,
-      initialPage: f.name,
-    })
+    openApp('fileviewer', { key: f.name, title: f.name, initialPage: f.name })
   }
 
   const btn = (active: boolean): React.CSSProperties => ({

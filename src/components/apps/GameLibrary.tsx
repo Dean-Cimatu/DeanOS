@@ -1,6 +1,6 @@
-import { useWindowStore } from '../../store/windowStore'
 import { alpha } from '../../styles/color'
 import { AppIcon } from '../os/AppIcon'
+import { openApp } from '../../lib/launch'
 
 interface GameCard {
   id: string
@@ -40,23 +40,7 @@ const GAMES: GameCard[] = [
 ]
 
 export default function GameLibrary() {
-  const { openWindow, focusWindow, windows } = useWindowStore()
-
-  function launch(game: GameCard) {
-    if (windows[game.windowId]) {
-      focusWindow(game.windowId)
-      return
-    }
-    openWindow({
-      id: game.windowId,
-      title: game.windowTitle,
-      x: 120, y: 80,
-      width: game.width, height: game.height,
-      zIndex: 1, minimised: false, maximised: false,
-      preMaxX: 120, preMaxY: 80,
-      preMaxWidth: game.width, preMaxHeight: game.height,
-    })
-  }
+  const launch = (game: GameCard) => openApp(game.windowId)
 
   return (
     <div style={{

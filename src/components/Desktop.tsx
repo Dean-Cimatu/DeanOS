@@ -113,7 +113,7 @@ export default function Desktop() {
         {/* Start Menu */}
         {menuOpen && (
           <div ref={menuRef} onClick={e => e.stopPropagation()}>
-            <StartMenu onClose={() => { setMenuOpen(false); startBtnRef.current?.focus() }} />
+            <StartMenu onClose={returnFocus => { setMenuOpen(false); if (returnFocus) startBtnRef.current?.focus() }} />
           </div>
         )}
 

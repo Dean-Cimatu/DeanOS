@@ -16,7 +16,7 @@ import RogueSurvivor from './apps/RogueSurvivor'
 import { MobileWeather as WeatherApp } from '../mobile/components/MobileWeather'
 import ResizeHandle from './ResizeHandle'
 import type { ResizeDirection } from './ResizeHandle'
-import { APP_REGISTRY } from '../data/appRegistry'
+import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
 import { PixelIcon } from './os/PixelIcon'
 
@@ -36,7 +36,7 @@ export default function Window({ id, windowData }: WindowProps) {
   // The focused window is the one on top. It gets the blue edge.
   const isActive = useWindowStore(s =>
     windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => !w.minimised).map(w => w.zIndex)))
-  const app = APP_REGISTRY.find(a => id === a.id || id.startsWith(a.id + '-'))
+  const app = appForWindow(id)
   const iconId = app?.iconId ?? id.split('-')[0]
 
   const isDragging = useRef(false)

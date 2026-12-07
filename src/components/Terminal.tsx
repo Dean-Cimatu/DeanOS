@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { useWindowStore } from '../store/windowStore'
 import { resolveToken } from '../styles/color'
+import { APP_REGISTRY, findApp } from '../data/appRegistry'
+import { openApp } from '../lib/launch'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -209,7 +210,7 @@ function getCmdDesc(cmd: string): string {
     cd:       'change directory',
     echo:     'echo arguments to output',
     cat:      'read a file',
-    open:     'open an application  (browser, terminal)',
+    open:     'open any app, e.g. open music  (open on its own lists them)',
     neofetch: 'system information',
     projects: 'list portfolio projects',
     skills:   'list technical skills',
@@ -338,7 +339,7 @@ function processCmd(
       return { output: COFFEE_LINES }
 
     case 'open':
-      return { output: [], action: `open:${args[0] ?? ''}` }
+      return { output: [], action: `open:${args.join(' ')}` }
 
     case 'clear':
       return { output: [], action: 'clear' }
@@ -495,24 +496,19 @@ export default function Terminal() {
     if (result.action?.startsWith('open:')) {
       const app = result.action.slice(5)
       appendLines([promptLine(dir, raw)])
-      if (app === 'browser') {
-        useWindowStore.getState().openWindow({
-          id: `browser-${Date.now()}`, title: 'Browser',
-          x: 80, y: 60, width: 960, height: 620,
-          zIndex: 1, minimised: false, maximised: false,
-          preMaxX: 80, preMaxY: 60, preMaxWidth: 960, preMaxHeight: 620,
-        })
-      } else if (app === 'terminal') {
-        useWindowStore.getState().openWindow({
-          id: `terminal-${Date.now()}`, title: 'Terminal',
-          x: 120, y: 100, width: 700, height: 480,
-          zIndex: 1, minimised: false, maximised: false,
-          preMaxX: 120, preMaxY: 100, preMaxWidth: 700, preMaxHeight: 480,
-        })
-      } else if (!app) {
-        appendLines([err('open: specify an app  (browser, terminal)')])
+      // Any app in the registry, by id, name or alias
+      const listApps: Line[] = APP_REGISTRY.filter(a => !a.hidden)
+        .map(a => [s(`  ${a.id.padEnd(14)}`, CYAN), s(a.name + (a.externalUrl ? '  (opens a new tab)' : ''), DIM)])
+      if (!app) {
+        appendLines([plain('Usage: open <app>. Apps you can open:'), ...listApps, EMPTY])
+        return
+      }
+      const found = findApp(app)
+      if (found && !found.hidden) {
+        openApp(found.id)
+        appendLines([dim(`Opening ${found.name}…`)])
       } else {
-        appendLines([err(`open: unknown application '${app}'`), [s('Available: browser, terminal', DIM)]])
+        appendLines([err(`open: no app called '${app}'. Apps you can open:`), ...listApps, EMPTY])
       }
       return
     }
