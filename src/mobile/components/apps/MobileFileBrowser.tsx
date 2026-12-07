@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import type { Components } from 'react-markdown'
 import { FILE_CONTENTS } from '../../../data/fileContents'
+import { AppIcon } from '../../../components/os/AppIcon'
+import { PixelIcon } from '../../../components/os/PixelIcon'
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -11,20 +13,20 @@ interface FolderEntry { name: string; icon: string; files: FileEntry[] }
 
 const fileFolders: FolderEntry[] = [
   {
-    name: 'DeanOS', icon: '🖥️',
-    files: [{ name: 'DeanOS.md', key: 'DeanOS.md', icon: '📄' }],
+    name: 'DeanOS', icon: 'folder',
+    files: [{ name: 'DeanOS.md', key: 'DeanOS.md', icon: 'document' }],
   },
   {
-    name: 'StudyBuddy', icon: '📚',
-    files: [{ name: 'StudyBuddy.md', key: 'StudyBuddy.md', icon: '📄' }],
+    name: 'StudyBuddy', icon: 'folder',
+    files: [{ name: 'StudyBuddy.md', key: 'StudyBuddy.md', icon: 'document' }],
   },
   {
-    name: 'DesignPatternCLI', icon: '⚙️',
-    files: [{ name: 'DesignPatternCLI.md', key: 'DesignPatternCLI.md', icon: '📄' }],
+    name: 'DesignPatternCLI', icon: 'folder',
+    files: [{ name: 'DesignPatternCLI.md', key: 'DesignPatternCLI.md', icon: 'document' }],
   },
   {
-    name: 'Resume', icon: '📋',
-    files: [{ name: 'resume.txt', key: 'resume.txt', icon: '📝' }],
+    name: 'Resume', icon: 'folder',
+    files: [{ name: 'resume.txt', key: 'resume.txt', icon: 'document' }],
   },
 ]
 
@@ -37,7 +39,12 @@ type View =
 
 // ── Font sizes ────────────────────────────────────────────────────────────────
 
-const FONT_SIZES = { sm: 13, base: 15, lg: 17 } as const
+// Reader text sizes. Each step picks sizes from the shared type scale.
+const FONT_SIZES = {
+  sm:   { h1: 'var(--text-xl)',  h2: 'var(--text-lg)', h3: 'var(--text-md)', body: 'var(--text-base)', code: 'var(--text-sm)' },
+  base: { h1: 'var(--text-2xl)', h2: 'var(--text-xl)', h3: 'var(--text-lg)', body: 'var(--text-md)',  code: 'var(--text-base)' },
+  lg:   { h1: 'var(--text-3xl)', h2: 'var(--text-2xl)', h3: 'var(--text-xl)', body: 'var(--text-lg)', code: 'var(--text-md)' },
+} as const
 type FontSize = keyof typeof FONT_SIZES
 
 // ── Markdown component map ────────────────────────────────────────────────────
@@ -46,33 +53,33 @@ function makeComponents(fontSize: FontSize): Components {
   const base = FONT_SIZES[fontSize]
   return {
     h1: ({ children }) => (
-      <h1 style={{ color: '#00D4FF', fontSize: base + 9, fontWeight: 700, margin: '8px 0 16px', lineHeight: 1.25 }}>
+      <h1 style={{ color: 'var(--color-blue)', fontSize: base.h1, fontWeight: 700, margin: '8px 0 16px', lineHeight: 1.25 }}>
         {children}
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 style={{ color: '#E8F4F8', fontSize: base + 5, fontWeight: 700, margin: '24px 0 10px', lineHeight: 1.3 }}>
+      <h2 style={{ color: 'var(--color-text)', fontSize: base.h2, fontWeight: 700, margin: '24px 0 10px', lineHeight: 1.3 }}>
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 style={{ color: '#E8F4F8', fontSize: base + 2, fontWeight: 600, margin: '16px 0 6px' }}>
+      <h3 style={{ color: 'var(--color-text)', fontSize: base.h3, fontWeight: 600, margin: '16px 0 6px' }}>
         {children}
       </h3>
     ),
     p: ({ children }) => (
-      <p style={{ color: '#8899AA', fontSize: base, lineHeight: 1.7, margin: '0 0 12px' }}>
+      <p style={{ color: 'var(--color-muted)', fontSize: base.body, lineHeight: 1.7, margin: '0 0 12px' }}>
         {children}
       </p>
     ),
     ul: ({ children }) => (
-      <ul style={{ color: '#8899AA', paddingLeft: 20, margin: '0 0 12px' }}>{children}</ul>
+      <ul style={{ color: 'var(--color-muted)', paddingLeft: 20, margin: '0 0 12px' }}>{children}</ul>
     ),
     ol: ({ children }) => (
-      <ol style={{ color: '#8899AA', paddingLeft: 20, margin: '0 0 12px' }}>{children}</ol>
+      <ol style={{ color: 'var(--color-muted)', paddingLeft: 20, margin: '0 0 12px' }}>{children}</ol>
     ),
     li: ({ children }) => (
-      <li style={{ color: '#8899AA', fontSize: base, lineHeight: 1.6, marginBottom: 4 }}>
+      <li style={{ color: 'var(--color-muted)', fontSize: base.body, lineHeight: 1.6, marginBottom: 4 }}>
         {children}
       </li>
     ),
@@ -82,9 +89,9 @@ function makeComponents(fontSize: FontSize): Components {
         return (
           <code style={{
             display: 'block',
-            background: '#1E2D45', color: '#00FF88',
-            fontSize: base - 1, fontFamily: '"JetBrains Mono", monospace',
-            padding: '12px 14px', borderRadius: 10,
+            background: 'var(--color-raised)', color: 'var(--color-green)',
+            fontSize: base.code, fontFamily: 'var(--font-mono)',
+            padding: '12px 14px', borderRadius: 'var(--radius-window)',
             overflowX: 'auto', lineHeight: 1.6,
           }}>
             {children}
@@ -93,9 +100,9 @@ function makeComponents(fontSize: FontSize): Components {
       }
       return (
         <code style={{
-          background: '#1E2D45', color: '#00FF88',
-          fontSize: base - 2, fontFamily: '"JetBrains Mono", monospace',
-          padding: '2px 6px', borderRadius: 5,
+          background: 'var(--color-raised)', color: 'var(--color-green)',
+          fontSize: base.code, fontFamily: 'var(--font-mono)',
+          padding: '2px 6px', borderRadius: 'var(--radius-control)',
         }}>
           {children}
         </code>
@@ -103,26 +110,26 @@ function makeComponents(fontSize: FontSize): Components {
     },
     pre: ({ children }) => (
       <pre style={{
-        background: '#1E2D45', borderRadius: 10,
+        background: 'var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '12px 14px', overflowX: 'auto',
         margin: '0 0 16px',
-        border: '1px solid #2A3F5F',
+        border: '1px solid var(--color-raised)',
       }}>
         {children}
       </pre>
     ),
     strong: ({ children }) => (
-      <strong style={{ color: '#E8F4F8', fontWeight: 600 }}>{children}</strong>
+      <strong style={{ color: 'var(--color-text)', fontWeight: 600 }}>{children}</strong>
     ),
     em: ({ children }) => (
-      <em style={{ color: '#A0B4C8', fontStyle: 'italic' }}>{children}</em>
+      <em style={{ color: 'var(--color-text)', fontStyle: 'italic' }}>{children}</em>
     ),
     hr: () => (
-      <hr style={{ border: 'none', borderTop: '1px solid #2A3F5F', margin: '20px 0' }} />
+      <hr style={{ border: 'none', borderTop: '1px solid var(--color-raised)', margin: '20px 0' }} />
     ),
     a: ({ children, href }) => (
       <a href={href} target="_blank" rel="noopener noreferrer"
-        style={{ color: '#00D4FF', textDecoration: 'underline' }}>
+        style={{ color: 'var(--color-blue)', textDecoration: 'underline' }}>
         {children}
       </a>
     ),
@@ -134,26 +141,29 @@ function makeComponents(fontSize: FontSize): Components {
 const Row = ({
   icon, title, sub, onTap, index,
 }: { icon: string; title: string; sub?: string; onTap: () => void; index: number }) => (
-  <motion.div
+  <motion.button
+    type="button"
+    className="btn-reset"
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: index * 0.06, type: 'spring', stiffness: 360, damping: 28 }}
-    onPointerUp={onTap}
+    onClick={onTap}
     style={{
+      width: '100%', textAlign: 'left',
       display: 'flex', alignItems: 'center', gap: 14,
       padding: '14px 16px',
-      background: '#1E2D45',
-      borderRadius: 16, border: '1px solid #2A3F5F',
+      background: 'var(--color-raised)',
+      borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
       cursor: 'pointer',
       marginBottom: 10,
       WebkitTapHighlightColor: 'transparent',
     }}
   >
-    <span style={{ fontSize: 22, flexShrink: 0 }}>{icon}</span>
+    <AppIcon iconId={icon} size={32} />
     <div style={{ flex: 1, minWidth: 0 }}>
       <p style={{
-        color: '#E8F4F8', fontSize: 14, fontWeight: 600,
-        fontFamily: 'Inter, -apple-system, sans-serif',
+        color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600,
+        fontFamily: 'var(--font-ui)',
         margin: 0,
         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
       }}>
@@ -161,16 +171,16 @@ const Row = ({
       </p>
       {sub && (
         <p style={{
-          color: '#8899AA', fontSize: 12,
-          fontFamily: 'Inter, -apple-system, sans-serif',
+          color: 'var(--color-muted)', fontSize: 'var(--text-sm)',
+          fontFamily: 'var(--font-ui)',
           margin: '2px 0 0',
         }}>
           {sub}
         </p>
       )}
     </div>
-    <span style={{ color: '#556677', fontSize: 20, flexShrink: 0 }}>›</span>
-  </motion.div>
+    <span style={{ color: 'var(--color-muted)', flexShrink: 0, display: 'flex' }}><PixelIcon name="forward" /></span>
+  </motion.button>
 )
 
 // ── Main component ────────────────────────────────────────────────────────────
@@ -186,14 +196,14 @@ export const MobileFileBrowser = () => {
   const xDir = view.type === 'folders' ? -16 : 16
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#0A0F1E' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
 
       {/* Breadcrumb header */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: 6,
         padding: '10px 16px',
-        borderBottom: '1px solid #2A3F5F',
-        background: '#121929',
+        borderBottom: '1px solid var(--color-raised)',
+        background: 'var(--color-surface)',
         flexShrink: 0,
         minHeight: 44,
       }}>
@@ -202,8 +212,8 @@ export const MobileFileBrowser = () => {
           disabled={view.type === 'folders'}
           style={{
             background: 'none', border: 'none', cursor: view.type === 'folders' ? 'default' : 'pointer',
-            color: '#00D4FF', fontSize: 13,
-            fontFamily: '"JetBrains Mono", monospace',
+            color: 'var(--color-blue)', fontSize: 'var(--text-base)',
+            fontFamily: 'var(--font-ui)',
             opacity: view.type === 'folders' ? 0.4 : 1,
             padding: 0,
           }}
@@ -213,15 +223,15 @@ export const MobileFileBrowser = () => {
 
         {view.type !== 'folders' && (
           <>
-            <span style={{ color: '#556677', fontSize: 13 }}>/</span>
+            <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)' }}>/</span>
             <button
               onPointerUp={() => view.type === 'reader' && goFiles(view.folder)}
               disabled={view.type === 'files'}
               style={{
                 background: 'none', border: 'none',
                 cursor: view.type === 'files' ? 'default' : 'pointer',
-                color: '#00D4FF', fontSize: 13,
-                fontFamily: '"JetBrains Mono", monospace',
+                color: 'var(--color-blue)', fontSize: 'var(--text-base)',
+                fontFamily: 'var(--font-ui)',
                 opacity: view.type === 'files' ? 0.4 : 1,
                 padding: 0,
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -235,10 +245,10 @@ export const MobileFileBrowser = () => {
 
         {view.type === 'reader' && (
           <>
-            <span style={{ color: '#556677', fontSize: 13 }}>/</span>
+            <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-base)' }}>/</span>
             <span style={{
-              color: '#8899AA', fontSize: 12,
-              fontFamily: '"JetBrains Mono", monospace',
+              color: 'var(--color-muted)', fontSize: 'var(--text-sm)',
+              fontFamily: 'var(--font-ui)',
               flex: 1, minWidth: 0,
               overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             }}>
@@ -252,13 +262,13 @@ export const MobileFileBrowser = () => {
                   key={s}
                   onPointerUp={() => setFontSize(s)}
                   style={{
-                    background: fontSize === s ? '#00D4FF' : 'rgba(255,255,255,0.06)',
+                    background: fontSize === s ? 'var(--color-blue)' : 'color-mix(in srgb, var(--color-text) 6%, transparent)',
                     border: '1px solid',
-                    borderColor: fontSize === s ? '#00D4FF' : '#2A3F5F',
-                    borderRadius: 6,
-                    color: fontSize === s ? '#000' : '#8899AA',
-                    fontSize: 9 + i * 1.5,
-                    fontFamily: '"JetBrains Mono", monospace',
+                    borderColor: fontSize === s ? 'var(--color-blue)' : 'var(--color-raised)',
+                    borderRadius: 'var(--radius-window)',
+                    color: fontSize === s ? 'var(--color-shadow)' : 'var(--color-muted)',
+                    fontSize: (['var(--text-xs)', 'var(--text-sm)', 'var(--text-base)'] as const)[i],
+                    fontFamily: 'var(--font-ui)',
                     fontWeight: 600,
                     padding: '2px 6px',
                     cursor: 'pointer',
@@ -334,9 +344,9 @@ export const MobileFileBrowser = () => {
               </ReactMarkdown>
             ) : (
               <pre style={{
-                color: '#E8F4F8',
-                fontSize: FONT_SIZES[fontSize],
-                fontFamily: '"JetBrains Mono", monospace',
+                color: 'var(--color-text)',
+                fontSize: FONT_SIZES[fontSize].body,
+                fontFamily: 'var(--font-mono)',
                 lineHeight: 1.7,
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-word',

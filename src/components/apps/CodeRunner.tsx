@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { PixelIcon } from '../os/PixelIcon'
 
 const INITIAL_CODE = `// hello_world.js — DeanOS v2.1.0
 // A simple greeting from the OS kernel.
@@ -36,7 +37,7 @@ function highlight(code: string): React.ReactNode {
     while (i < line.length) {
       // Single-line comment
       if (line[i] === '/' && line[i + 1] === '/') {
-        parts.push({ text: line.slice(i), color: '#4A6080' })
+        parts.push({ text: line.slice(i), color: 'var(--syntax-comment)' })
         i = line.length
         continue
       }
@@ -48,7 +49,7 @@ function highlight(code: string): React.ReactNode {
           if (line[j] === '\\') j++
           j++
         }
-        parts.push({ text: line.slice(i, j + 1), color: '#4dba8c' })
+        parts.push({ text: line.slice(i, j + 1), color: 'var(--syntax-string)' })
         i = j + 1
         continue
       }
@@ -56,7 +57,7 @@ function highlight(code: string): React.ReactNode {
       if (/\d/.test(line[i])) {
         let j = i
         while (j < line.length && /[\d.]/.test(line[j])) j++
-        parts.push({ text: line.slice(i, j), color: '#c8894a' })
+        parts.push({ text: line.slice(i, j), color: 'var(--syntax-number)' })
         i = j
         continue
       }
@@ -66,15 +67,15 @@ function highlight(code: string): React.ReactNode {
         while (j < line.length && /[\w$]/.test(line[j])) j++
         const word = line.slice(i, j)
         const color =
-          KEYWORDS.includes(word) ? '#8a78e8' :
-          BUILTINS.includes(word) ? '#00D4FF' :
-          '#C8D8E8'
+          KEYWORDS.includes(word) ? 'var(--syntax-keyword)' :
+          BUILTINS.includes(word) ? 'var(--syntax-builtin)' :
+          'var(--syntax-plain)'
         parts.push({ text: word, color })
         i = j
         continue
       }
       // Punctuation / whitespace
-      parts.push({ text: line[i], color: '#7d95af' })
+      parts.push({ text: line[i], color: 'var(--syntax-punct)' })
       i++
     }
 
@@ -129,40 +130,39 @@ export default function CodeRunner() {
     <div style={{
       display: 'flex', flexDirection: 'column',
       width: '100%', height: '100%',
-      backgroundColor: '#0A0F1E', fontFamily: '"JetBrains Mono", monospace',
+      backgroundColor: 'var(--color-bg)', fontFamily: 'var(--font-mono)',
     }}>
       {/* Toolbar */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: '8px',
-        padding: '8px 14px', borderBottom: '1px solid #1E2D45',
-        backgroundColor: '#0D1828', flexShrink: 0,
+        padding: '8px 14px', borderBottom: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--color-surface)', flexShrink: 0,
       }}>
-        <span style={{ color: '#4A6080', fontSize: '12px', flex: 1 }}>hello_world.js</span>
-        <button
+        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', flex: 1 }}>hello_world.js</span>
+        <button className="hv-fg hv-bd"
           onClick={clearOutput}
           style={{
-            padding: '5px 12px', borderRadius: '6px', border: '1px solid #2A3F5F',
-            background: 'transparent', color: '#8899AA', fontSize: '11px',
-            cursor: 'pointer', fontFamily: '"JetBrains Mono", monospace',
-            transition: 'color 0.1s, border-color 0.1s',
+            '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-muted)',
+            padding: '5px 12px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid', 
+            background: 'transparent', fontSize: 'var(--text-xs)',
+            cursor: 'pointer', fontFamily: 'var(--font-mono)',
+            transition: 'color var(--duration-fast), border-color var(--duration-fast)',
           }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#E8F4F8'; e.currentTarget.style.borderColor = '#4A6080' }}
-          onMouseLeave={e => { e.currentTarget.style.color = '#8899AA'; e.currentTarget.style.borderColor = '#2A3F5F' }}
         >
           Clear
         </button>
-        <button
+        <button className="hv-bg"
           onClick={runCode}
           style={{
-            padding: '5px 14px', borderRadius: '6px', border: '1px solid #00D4FF',
-            background: 'rgba(0,212,255,0.1)', color: '#00D4FF', fontSize: '11px',
-            cursor: 'pointer', fontFamily: '"JetBrains Mono", monospace',
-            fontWeight: 600, transition: 'background 0.1s',
+            '--bg': 'color-mix(in srgb, var(--color-blue) 10%, transparent)', '--bg-hover': 'color-mix(in srgb, var(--color-blue) 20%, transparent)',
+            padding: '5px 14px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-blue)',
+            color: 'var(--color-blue)', fontSize: 'var(--text-xs)',
+            cursor: 'pointer', fontFamily: 'var(--font-mono)',
+            fontWeight: 600, transition: 'background var(--duration-fast)',
+            display: 'flex', alignItems: 'center', gap: '4px',
           }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(0,212,255,0.2)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'rgba(0,212,255,0.1)')}
         >
-          ▶ Run
+          <PixelIcon name="play" /> Run
         </button>
       </div>
 
@@ -171,18 +171,18 @@ export default function CodeRunner() {
         {/* Editor */}
         <div style={{
           flex: 1, position: 'relative', overflow: 'hidden',
-          borderRight: '1px solid #1E2D45',
+          borderRight: '1px solid var(--color-raised)',
         }}>
           {/* Line numbers */}
           <div style={{
             position: 'absolute', top: 0, left: 0, bottom: 0, width: '36px',
-            backgroundColor: '#0D1828', borderRight: '1px solid #1A2535',
+            backgroundColor: 'var(--color-surface)', borderRight: '1px solid var(--color-surface)',
             display: 'flex', flexDirection: 'column', alignItems: 'flex-end',
             padding: '14px 6px 14px 0', userSelect: 'none', overflowY: 'hidden',
             zIndex: 1,
           }}>
             {Array.from({ length: lineCount }, (_, i) => (
-              <div key={i} style={{ fontSize: '12px', lineHeight: '20px', color: '#2A3F5F', minHeight: '20px' }}>
+              <div key={i} style={{ fontSize: 'var(--text-sm)', lineHeight: '20px', color: 'var(--color-muted)', minHeight: '20px' }}>
                 {i + 1}
               </div>
             ))}
@@ -192,7 +192,7 @@ export default function CodeRunner() {
           <div style={{
             position: 'absolute', top: 0, left: '36px', right: 0, bottom: 0,
             padding: '14px 14px 14px 10px',
-            fontSize: '12px', lineHeight: '20px',
+            fontSize: 'var(--text-sm)', lineHeight: '20px',
             whiteSpace: 'pre-wrap', wordBreak: 'break-all',
             pointerEvents: 'none', userSelect: 'none', zIndex: 1,
             overflowY: 'auto',
@@ -209,11 +209,11 @@ export default function CodeRunner() {
             style={{
               position: 'absolute', top: 0, left: '36px', right: 0, bottom: 0,
               padding: '14px 14px 14px 10px',
-              fontSize: '12px', lineHeight: '20px',
-              fontFamily: '"JetBrains Mono", monospace',
+              fontSize: 'var(--text-sm)', lineHeight: '20px',
+              fontFamily: 'var(--font-mono)',
               background: 'transparent',
               border: 'none', outline: 'none', resize: 'none',
-              color: 'transparent', caretColor: '#00D4FF',
+              color: 'transparent', caretColor: 'var(--color-blue)',
               zIndex: 2, overflowY: 'auto',
             }}
           />
@@ -223,13 +223,11 @@ export default function CodeRunner() {
         <div style={{
           width: '240px', flexShrink: 0,
           display: 'flex', flexDirection: 'column',
-          backgroundColor: '#080D18',
+          backgroundColor: 'var(--color-bg)',
         }}>
           <div style={{
-            padding: '8px 12px', borderBottom: '1px solid #1E2D45',
-            fontSize: '10px', color: '#4A6080',
-            textTransform: 'uppercase', letterSpacing: '0.1em',
-            fontWeight: 600,
+            padding: '8px 12px', borderBottom: '1px solid var(--color-raised)',
+            fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontWeight: 600,
           }}>
             Output
           </div>
@@ -238,17 +236,17 @@ export default function CodeRunner() {
             style={{ flex: 1, overflowY: 'auto', padding: '10px 12px' }}
           >
             {!hasRun && (
-              <div style={{ color: '#2A3F5F', fontSize: '11px' }}>Press ▶ Run to execute</div>
+              <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)' }}>Press Run to see the output</div>
             )}
             {output.map((line, i) => (
               <div key={i} style={{
-                fontSize: '11px', lineHeight: '18px',
-                color: line.type === 'error' ? '#FF4444' : line.type === 'info' ? '#FFD700' : '#00FF88',
+                fontSize: 'var(--text-xs)', lineHeight: '18px',
+                color: line.type === 'error' ? 'var(--color-red)' : line.type === 'info' ? 'var(--color-muted)' : 'var(--color-text)',
                 marginBottom: '2px', wordBreak: 'break-all',
               }}>
                 {line.type !== 'log' && (
-                  <span style={{ marginRight: '4px', opacity: 0.7 }}>
-                    {line.type === 'error' ? '✖' : 'ℹ'}
+                  <span style={{ marginRight: '4px', display: 'inline-block', verticalAlign: 'middle' }}>
+                    <PixelIcon name={line.type === 'error' ? 'close' : 'info'} label={line.type === 'error' ? 'Error' : 'Info'} />
                   </span>
                 )}
                 {line.text}

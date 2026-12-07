@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { useWindowStore } from '../store/windowStore'
+import { resolveToken } from '../styles/color'
+import { APP_REGISTRY, findApp } from '../data/appRegistry'
+import { openApp } from '../lib/launch'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -15,12 +17,12 @@ const err = (text: string): Line => [s(text, RED)]
 const dim = (text: string): Line => [s(text, DIM)]
 const EMPTY: Line = [s('')]
 
-const CYAN   = '#00D4FF'
-const GREEN  = '#00FF88'
-const WHITE  = '#E8F4F8'
-const DIM    = '#8899AA'
-const RED    = '#FF4444'
-const YELLOW = '#FFD700'
+const CYAN   = 'var(--color-blue)'
+const GREEN  = 'var(--color-green)'
+const WHITE  = 'var(--color-text)'
+const DIM    = 'var(--color-muted)'
+const RED    = 'var(--color-red)'
+const YELLOW = 'var(--color-yellow)'
 
 // ── Virtual filesystem ─────────────────────────────────────────────────────
 
@@ -42,8 +44,8 @@ const WELCOME: Line[] = [
   EMPTY,
 ]
 
-const GRASS = '#4ADE80'
-const DIRT  = '#92400E'
+const GRASS = 'var(--color-green)'
+const DIRT  = 'var(--color-muted)'
 
 const NEOFETCH_LINES: Line[] = [
   // Grass — solid top row
@@ -208,7 +210,7 @@ function getCmdDesc(cmd: string): string {
     cd:       'change directory',
     echo:     'echo arguments to output',
     cat:      'read a file',
-    open:     'open an application  (browser, terminal)',
+    open:     'open any app, e.g. open music  (open on its own lists them)',
     neofetch: 'system information',
     projects: 'list portfolio projects',
     skills:   'list technical skills',
@@ -337,7 +339,7 @@ function processCmd(
       return { output: COFFEE_LINES }
 
     case 'open':
-      return { output: [], action: `open:${args[0] ?? ''}` }
+      return { output: [], action: `open:${args.join(' ')}` }
 
     case 'clear':
       return { output: [], action: 'clear' }
@@ -373,15 +375,23 @@ function MatrixCanvas({ onDone }: { onDone: () => void }) {
       onDone()
     }, 5000)
 
+    // Canvas cannot read var(), so look the tokens up once before drawing
+    const shadow = resolveToken('--color-shadow')
+    const head = resolveToken('--color-text')
+    const trail = resolveToken('--color-green')
+    const font = `13px ${resolveToken('--font-mono')}`
+
     const draw = () => {
-      ctx.fillStyle = 'rgba(0,0,0,0.06)'
+      ctx.globalAlpha = 0.06
+      ctx.fillStyle = shadow
       ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.font = '13px "JetBrains Mono", monospace'
+      ctx.globalAlpha = 1
+      ctx.font = font
 
       for (let i = 0; i < drops.length; i++) {
         const char = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)]
         const y = drops[i] * 14
-        ctx.fillStyle = drops[i] < 1 ? '#FFFFFF' : '#00FF88'
+        ctx.fillStyle = drops[i] < 1 ? head : trail
         ctx.fillText(char, i * 14, y)
         if (y > canvas.height && Math.random() > 0.975) drops[i] = 0
         drops[i] += 1
@@ -486,24 +496,19 @@ export default function Terminal() {
     if (result.action?.startsWith('open:')) {
       const app = result.action.slice(5)
       appendLines([promptLine(dir, raw)])
-      if (app === 'browser') {
-        useWindowStore.getState().openWindow({
-          id: `browser-${Date.now()}`, title: 'Browser',
-          x: 80, y: 60, width: 960, height: 620,
-          zIndex: 1, minimised: false, maximised: false,
-          preMaxX: 80, preMaxY: 60, preMaxWidth: 960, preMaxHeight: 620,
-        })
-      } else if (app === 'terminal') {
-        useWindowStore.getState().openWindow({
-          id: `terminal-${Date.now()}`, title: 'Terminal',
-          x: 120, y: 100, width: 700, height: 480,
-          zIndex: 1, minimised: false, maximised: false,
-          preMaxX: 120, preMaxY: 100, preMaxWidth: 700, preMaxHeight: 480,
-        })
-      } else if (!app) {
-        appendLines([err('open: specify an app  (browser, terminal)')])
+      // Any app in the registry, by id, name or alias
+      const listApps: Line[] = APP_REGISTRY.filter(a => !a.hidden)
+        .map(a => [s(`  ${a.id.padEnd(14)}`, CYAN), s(a.name + (a.externalUrl ? '  (opens a new tab)' : ''), DIM)])
+      if (!app) {
+        appendLines([plain('Usage: open <app>. Apps you can open:'), ...listApps, EMPTY])
+        return
+      }
+      const found = findApp(app)
+      if (found && !found.hidden) {
+        openApp(found.id)
+        appendLines([dim(`Opening ${found.name}…`)])
       } else {
-        appendLines([err(`open: unknown application '${app}'`), [s('Available: browser, terminal', DIM)]])
+        appendLines([err(`open: no app called '${app}'. Apps you can open:`), ...listApps, EMPTY])
       }
       return
     }
@@ -540,8 +545,8 @@ export default function Terminal() {
     <div
       style={{
         position: 'relative', width: '100%', height: '100%',
-        backgroundColor: '#0A0F1E', fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '13px', display: 'flex', flexDirection: 'column', overflow: 'hidden',
+        backgroundColor: 'var(--color-bg)', fontFamily: 'var(--font-mono)',
+        fontSize: 'var(--text-base)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}
       onClick={() => inputRef.current?.focus()}
     >
@@ -570,6 +575,8 @@ export default function Terminal() {
       {/* Hidden capture input */}
       <input
         ref={inputRef}
+        aria-label="Terminal command"
+        data-shortcuts="allow"
         value={input}
         autoFocus
         onChange={e => setInput(e.target.value)}

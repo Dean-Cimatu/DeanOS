@@ -1,0 +1,84 @@
+/*
+ * Hover and keyboard-focus states.
+ *
+ * Inline styles beat stylesheet rules, so a :hover rule cannot override an
+ * inline `background`. Instead, the class owns the property and the inline
+ * style only supplies values through custom properties:
+ *
+ *   className="hv-bg"
+ *   style={{ '--bg': 'transparent', '--bg-hover': 'var(--color-raised)' }}
+ *
+ * :focus-visible gets the same treatment as :hover so keyboard users see the
+ * same feedback as mouse users. Each class handles one property, so an
+ * element only opts into what it changes.
+ */
+
+/* Every control shows a blue ring when reached by keyboard. !important is
+   deliberate: some inline styles set outline: none, and a missing focus ring
+   makes the page unusable without a mouse. */
+:focus-visible {
+  outline: 2px solid var(--color-blue) !important;
+  outline-offset: 2px;
+}
+
+/* A text input styled as part of a larger field (icon, input, button) gets
+   the ring around the whole field instead of around the bare input. */
+.field:focus-within {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.field input:focus-visible {
+  outline: none !important;
+}
+
+/* Strips browser button styling so a <button> can look like anything.
+   Use a real button for anything clickable: it gets Tab, Enter and Space
+   for free, where a clickable div gets none of them. */
+.btn-reset {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* One transition rule for all of them, so combining classes keeps every one */
+[class*="hv-"] {
+  transition-property: background, color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--duration-fast);
+}
+
+.hv-bg { background: var(--bg); }
+.hv-bg:hover, .hv-bg:focus-visible { background: var(--bg-hover, var(--bg)); }
+
+.hv-fg { color: var(--fg); }
+.hv-fg:hover, .hv-fg:focus-visible { color: var(--fg-hover, var(--fg)); }
+
+.hv-bd { border-color: var(--bd); }
+.hv-bd:hover, .hv-bd:focus-visible { border-color: var(--bd-hover, var(--bd)); }
+
+.hv-op { opacity: var(--op); }
+.hv-op:hover, .hv-op:focus-visible { opacity: var(--op-hover, var(--op)); }
+
+.hv-sh { box-shadow: var(--sh); }
+.hv-sh:hover, .hv-sh:focus-visible { box-shadow: var(--sh-hover, var(--sh)); }
+
+.hv-tf { transform: var(--tf, none); }
+.hv-tf:hover, .hv-tf:focus-visible { transform: var(--tf-hover, var(--tf, none)); }
+
+.hv-underline:hover, .hv-underline:focus-visible { text-decoration: underline; }
+
+/* A small squeeze while a button is held down */
+.hv-press:active:not(:disabled) { transform: scale(0.92); }
+
+
+/* Notification badge pop when a new notification arrives */
+@keyframes bellPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}

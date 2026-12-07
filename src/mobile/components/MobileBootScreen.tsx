@@ -22,7 +22,7 @@ export const MobileBootScreen = () => {
       style={{
         position: 'fixed',
         top: 0, right: 0, bottom: 0, left: 0,
-        background: 'black',
+        background: 'var(--boot-bg)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -39,24 +39,13 @@ export const MobileBootScreen = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{
-              width: 80,
-              height: 80,
-              background: 'white',
-              borderRadius: 22,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-4xl)',
+              color: 'var(--boot-logo)',
+              lineHeight: 1,
             }}
           >
-            <span style={{
-              color: '#0A0F1E',
-              fontSize: '2.25rem',
-              fontWeight: 700,
-              fontFamily: 'Inter, sans-serif',
-            }}>
-              D
-            </span>
+            DeanOS
           </motion.div>
         )}
       </AnimatePresence>
@@ -67,15 +56,15 @@ export const MobileBootScreen = () => {
           bottom: 48,
           width: 120,
           height: 4,
-          background: '#333333',
-          borderRadius: 9999,
+          background: 'var(--color-surface)',
+          borderRadius: 'var(--radius-round)',
           overflow: 'hidden',
         }}>
           <motion.div
             style={{
               height: '100%',
-              background: 'white',
-              borderRadius: 9999,
+              background: 'var(--boot-logo)',
+              borderRadius: 'var(--radius-round)',
             }}
             initial={{ width: '0%' }}
             animate={{ width: '100%' }}

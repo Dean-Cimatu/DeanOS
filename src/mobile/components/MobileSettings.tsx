@@ -1,21 +1,17 @@
 import { useState } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
+import { PixelIcon } from '../../components/os/PixelIcon'
+import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
 
+// Accent choices come from the palette, so each value is a token reference
 const ACCENTS = [
-  { hex: '#00D4FF', name: 'Cyan'   },
-  { hex: '#9B59B6', name: 'Purple' },
-  { hex: '#00FF88', name: 'Green'  },
-  { hex: '#FF8C00', name: 'Orange' },
-  { hex: '#FF4444', name: 'Red'    },
-  { hex: '#FF69B4', name: 'Pink'   },
+  { hex: 'var(--color-blue)', name: 'Blue' },
+  { hex: 'var(--color-green)', name: 'Green' },
+  { hex: 'var(--color-yellow)', name: 'Yellow' },
+  { hex: 'var(--color-red)', name: 'Red' },
 ]
 
-const WALLPAPERS = [
-  { id: 'aurora'  as const, label: 'Aurora',  preview: 'linear-gradient(135deg,#0f0c29,#302b63 50%,#24243e)' },
-  { id: 'grid'    as const, label: 'Grid',    preview: 'repeating-linear-gradient(0deg,transparent,transparent 9px,#1a1a2e 9px,#1a1a2e 10px),repeating-linear-gradient(90deg,transparent,transparent 9px,#1a1a2e 9px,#1a1a2e 10px),#0a0a14' },
-  { id: 'minimal' as const, label: 'Minimal', preview: '#0A0F1E' },
-]
 
 const FONT_SIZES = [
   { id: 'small'  as const, label: 'S' },
@@ -25,17 +21,15 @@ const FONT_SIZES = [
 
 // Shared styles
 const groupHeader: React.CSSProperties = {
-  fontSize: 11, fontWeight: 700,
-  color: '#8899AA',
-  textTransform: 'uppercase', letterSpacing: '0.1em',
-  fontFamily: 'Inter, -apple-system, sans-serif',
+  fontSize: 'var(--text-xs)', fontWeight: 700,
+  color: 'var(--color-muted)', fontFamily: 'var(--font-ui)',
   padding: '20px 20px 6px',
 }
 
 const group: React.CSSProperties = {
-  background: '#121929',
-  borderRadius: 14,
-  border: '1px solid #1E2D45',
+  background: 'var(--color-surface)',
+  borderRadius: 'var(--radius-window)',
+  border: '1px solid var(--color-raised)',
   margin: '0 16px',
   overflow: 'hidden',
 }
@@ -43,20 +37,20 @@ const group: React.CSSProperties = {
 const row: React.CSSProperties = {
   display: 'flex', alignItems: 'center',
   padding: '14px 16px', gap: 12,
-  borderBottom: '1px solid #1E2D45',
+  borderBottom: '1px solid var(--color-raised)',
 }
 
 const lastRow: React.CSSProperties = { ...row, borderBottom: 'none' }
 
 const rowLabel: React.CSSProperties = {
-  fontSize: 15, color: '#E8F4F8',
-  fontFamily: 'Inter, -apple-system, sans-serif',
+  fontSize: 'var(--text-lg)', color: 'var(--color-text)',
+  fontFamily: 'var(--font-ui)',
   flex: 1,
 }
 
 const rowSub: React.CSSProperties = {
-  fontSize: 12, color: '#8899AA',
-  fontFamily: 'Inter, -apple-system, sans-serif',
+  fontSize: 'var(--text-sm)', color: 'var(--color-muted)',
+  fontFamily: 'var(--font-ui)',
   marginTop: 2,
 }
 
@@ -71,9 +65,9 @@ export const MobileSettings = () => {
   return (
     <div style={{
       width: '100%', height: '100%',
-      background: '#0A0F1E',
+      background: 'var(--color-bg)',
       overflowY: 'auto',
-      fontFamily: 'Inter, -apple-system, sans-serif',
+      fontFamily: 'var(--font-ui)',
       paddingBottom: 32,
     }}>
 
@@ -82,19 +76,12 @@ export const MobileSettings = () => {
         display: 'flex', alignItems: 'center', gap: 16,
         padding: '24px 20px',
         margin: '16px 16px 0',
-        background: '#121929',
-        borderRadius: 14, border: '1px solid #1E2D45',
+        background: 'var(--color-surface)',
+        borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
       }}>
-        <div style={{
-          width: 56, height: 56, borderRadius: 14, flexShrink: 0,
-          background: 'linear-gradient(135deg,#0EA5E9,#7C3AED)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 24, fontWeight: 700, color: 'white',
-          fontFamily: '"JetBrains Mono", monospace',
-        }}>D</div>
         <div>
-          <div style={{ fontSize: 18, fontWeight: 700, color: accentColor }}>DeanOS</div>
-          <div style={{ fontSize: 12, color: '#8899AA', marginTop: 2 }}>v2.1.0 · Mobile</div>
+          <div style={{ fontSize: 'var(--text-2xl)', fontFamily: 'var(--font-display)', color: 'var(--color-blue)' }}>DeanOS</div>
+          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: 2 }}>v2.1.0 · Mobile</div>
         </div>
       </div>
 
@@ -104,7 +91,7 @@ export const MobileSettings = () => {
 
         {/* Accent colour */}
         <div style={{ ...row, flexDirection: 'column', alignItems: 'flex-start' }}>
-          <span style={rowLabel}>Accent Colour</span>
+          <span style={rowLabel}>Accent colour</span>
           <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
             {ACCENTS.map(({ hex, name }) => (
               <button
@@ -112,13 +99,13 @@ export const MobileSettings = () => {
                 title={name}
                 onClick={() => { setAccentColor(hex); notify('info', 'Accent updated', `Now using ${name}.`) }}
                 style={{
-                  width: 34, height: 34, borderRadius: '50%',
+                  width: 34, height: 34, borderRadius: 'var(--radius-round)',
                   background: hex, border: 'none', cursor: 'pointer',
                   boxShadow: accentColor === hex
-                    ? `0 0 0 2px #121929, 0 0 0 4px ${hex}`
-                    : '0 0 0 2px rgba(255,255,255,0.08)',
+                    ? `0 0 0 2px var(--color-muted), 0 0 0 4px ${hex}`
+                    : '0 0 0 2px color-mix(in srgb, var(--color-text) 8%, transparent)',
                   WebkitTapHighlightColor: 'transparent',
-                  transition: 'box-shadow 0.15s',
+                  transition: 'box-shadow var(--duration-fast)',
                 }}
               />
             ))}
@@ -127,8 +114,8 @@ export const MobileSettings = () => {
 
         {/* Font size */}
         <div style={row}>
-          <span style={rowLabel}>Text Size</span>
-          <div style={{ display: 'flex', borderRadius: 8, overflow: 'hidden', border: '1px solid #2A3F5F' }}>
+          <span style={rowLabel}>Text size</span>
+          <div style={{ display: 'flex', borderRadius: 'var(--radius-window)', overflow: 'hidden', border: '1px solid var(--color-raised)' }}>
             {FONT_SIZES.map(({ id, label }, i) => {
               const active = fontSize === id
               return (
@@ -138,14 +125,14 @@ export const MobileSettings = () => {
                   style={{
                     width: 40, height: 32,
                     background: active ? accentColor : 'transparent',
-                    color: active ? '#0A0F1E' : '#8899AA',
+                    color: active ? 'var(--color-muted)' : 'var(--color-muted)',
                     border: 'none',
-                    borderLeft: i > 0 ? '1px solid #2A3F5F' : 'none',
-                    fontSize: 13, fontWeight: active ? 700 : 400,
+                    borderLeft: i > 0 ? '1px solid var(--color-raised)' : 'none',
+                    fontSize: 'var(--text-base)', fontWeight: active ? 700 : 400,
                     cursor: 'pointer',
-                    fontFamily: 'Inter, -apple-system, sans-serif',
+                    fontFamily: 'var(--font-ui)',
                     WebkitTapHighlightColor: 'transparent',
-                    transition: 'background 0.15s, color 0.15s',
+                    transition: 'background var(--duration-fast), color var(--duration-fast)',
                   }}
                 >
                   {label}
@@ -159,26 +146,25 @@ export const MobileSettings = () => {
         <div style={{ ...lastRow, flexDirection: 'column', alignItems: 'flex-start' }}>
           <span style={rowLabel}>Wallpaper</span>
           <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
-            {WALLPAPERS.map(w => (
+            {WALLPAPER_OPTIONS.map(w => (
               <button
                 key={w.id}
+                aria-pressed={wallpaper === w.id}
                 onClick={() => { setWallpaper(w.id); notify('success', 'Wallpaper changed', `Now using ${w.label}.`) }}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer', padding: 0,
                   WebkitTapHighlightColor: 'transparent',
                 }}
               >
-                <div style={{
-                  width: 72, height: 48, borderRadius: 8,
-                  background: w.preview,
-                  border: wallpaper === w.id ? `2px solid ${accentColor}` : '2px solid #2A3F5F',
-                  transition: 'border-color 0.15s',
-                  boxShadow: wallpaper === w.id ? `0 0 8px ${accentColor}66` : 'none',
+                <img src={renderWallpaper(w.id, 144, 96, 2)} alt="" width={72} height={48} style={{
+                  display: 'block', borderRadius: 'var(--radius-control)', imageRendering: 'pixelated',
+                  border: wallpaper === w.id ? '2px solid var(--color-blue)' : '2px solid var(--color-raised)',
+                  transition: 'border-color var(--duration-fast)',
                 }} />
                 <div style={{
-                  fontSize: 11, color: wallpaper === w.id ? accentColor : '#8899AA',
+                  fontSize: 'var(--text-xs)', color: wallpaper === w.id ? 'var(--color-text)' : 'var(--color-muted)',
                   textAlign: 'center', marginTop: 4,
-                  fontFamily: 'Inter, -apple-system, sans-serif',
+                  fontFamily: 'var(--font-ui)',
                 }}>
                   {w.label}
                 </div>
@@ -198,15 +184,15 @@ export const MobileSettings = () => {
             <div style={rowSub}>DeanOS v2.1.0</div>
           </div>
           <span style={{
-            fontSize: 12, color: '#00D4FF',
-            fontFamily: '"JetBrains Mono", monospace',
+            fontSize: 'var(--text-sm)', color: 'var(--color-blue)',
+            fontFamily: 'var(--font-ui)',
           }}>Up to date</span>
         </div>
 
         <div style={lastRow}>
           <div style={{ flex: 1 }}>
-            <div style={{ ...rowLabel, color: confirmReset ? '#FF4444' : '#E8F4F8' }}>
-              Reset All Settings
+            <div style={{ ...rowLabel, color: confirmReset ? 'var(--color-red)' : 'var(--color-text)' }}>
+              Reset all settings
             </div>
             <div style={rowSub}>Restore defaults</div>
           </div>
@@ -222,14 +208,14 @@ export const MobileSettings = () => {
               }
             }}
             style={{
-              padding: '7px 14px', borderRadius: 8,
-              border: '1px solid #FF4444',
-              background: confirmReset ? '#FF4444' : 'rgba(255,68,68,0.1)',
-              color: confirmReset ? 'white' : '#FF4444',
-              fontSize: 13, cursor: 'pointer',
-              fontFamily: 'Inter, -apple-system, sans-serif',
+              padding: '7px 14px', borderRadius: 'var(--radius-window)',
+              border: '1px solid var(--color-red)',
+              background: confirmReset ? 'var(--color-red)' : 'color-mix(in srgb, var(--color-red) 10%, transparent)',
+              color: confirmReset ? 'var(--color-text)' : 'var(--color-red)',
+              fontSize: 'var(--text-base)', cursor: 'pointer',
+              fontFamily: 'var(--font-ui)',
               WebkitTapHighlightColor: 'transparent',
-              transition: 'background 0.15s, color 0.15s',
+              transition: 'background var(--duration-fast), color var(--duration-fast)',
             }}
           >
             {confirmReset ? 'Confirm' : 'Reset'}
@@ -247,8 +233,8 @@ export const MobileSettings = () => {
           ['Stack',  'React 18 · TypeScript · Vite'],
         ] as const).map(([k, v], i, arr) => (
           <div key={k} style={i < arr.length - 1 ? row : lastRow}>
-            <span style={{ ...rowLabel, flex: 'none', width: 80, color: '#8899AA', fontSize: 14 }}>{k}</span>
-            <span style={{ fontSize: 14, color: '#E8F4F8', fontFamily: '"JetBrains Mono", monospace', flex: 1 }}>{v}</span>
+            <span style={{ ...rowLabel, flex: 'none', width: 80, color: 'var(--color-muted)', fontSize: 'var(--text-md)' }}>{k}</span>
+            <span style={{ fontSize: 'var(--text-md)', color: 'var(--color-text)', fontFamily: 'var(--font-ui)', flex: 1 }}>{v}</span>
           </div>
         ))}
       </div>
@@ -268,15 +254,15 @@ export const MobileSettings = () => {
             rel="noopener noreferrer"
             style={{
               display: 'flex', alignItems: 'center', padding: '14px 16px', gap: 12,
-              borderBottom: i < arr.length - 1 ? '1px solid #1E2D45' : 'none',
+              borderBottom: i < arr.length - 1 ? '1px solid var(--color-raised)' : 'none',
               textDecoration: 'none',
             }}
           >
             <div style={{ flex: 1 }}>
               <div style={rowLabel}>{label}</div>
-              <div style={{ ...rowSub, fontFamily: '"JetBrains Mono", monospace' }}>{sub}</div>
+              <div style={{ ...rowSub, fontFamily: 'var(--font-ui)' }}>{sub}</div>
             </div>
-            <span style={{ color: '#2A3F5F', fontSize: 18 }}>›</span>
+            <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="forward" /></span>
           </a>
         ))}
       </div>

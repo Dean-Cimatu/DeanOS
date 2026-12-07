@@ -4,13 +4,13 @@ export const MobileTerminalWrapper = () => (
   <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
     <div style={{
       padding: '6px 12px',
-      background: '#0A0F1E',
-      borderBottom: '1px solid #2A3F5F',
+      background: 'var(--color-bg)',
+      borderBottom: '1px solid var(--color-raised)',
       flexShrink: 0,
     }}>
       <span style={{
-        color: '#8899AA', fontSize: 12,
-        fontFamily: '"JetBrains Mono", monospace',
+        color: 'var(--color-muted)', fontSize: 'var(--text-sm)',
+        fontFamily: 'var(--font-mono)',
       }}>
         Tap the input field to open keyboard
       </span>

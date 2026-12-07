@@ -41,23 +41,23 @@ export const MobileExternalApp = ({
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       gap: 24,
-      background: '#0A0F1E',
+      background: 'var(--color-bg)',
       padding: 32,
     }}>
       <AppIcon iconId={iconId} size={72} />
 
       <div style={{ textAlign: 'center' }}>
         <p style={{
-          color: '#E8F4F8', fontSize: 20, fontWeight: 700,
-          fontFamily: 'Inter, -apple-system, sans-serif',
+          color: 'var(--color-text)', fontSize: 'var(--text-xl)', fontWeight: 700,
+          fontFamily: 'var(--font-ui)',
           margin: '0 0 6px',
         }}>
           {label}
         </p>
         {hint && (
           <p style={{
-            color: '#8899AA', fontSize: 13,
-            fontFamily: 'Inter, -apple-system, sans-serif',
+            color: 'var(--color-muted)', fontSize: 'var(--text-base)',
+            fontFamily: 'var(--font-ui)',
             margin: 0,
           }}>
             {hint}
@@ -68,16 +68,16 @@ export const MobileExternalApp = ({
       <button
         onPointerUp={open}
         style={{
-          background: 'linear-gradient(135deg, #00D4FF22, #00D4FF11)',
-          border: '1px solid #00D4FF55',
-          borderRadius: 14,
-          color: '#00D4FF',
-          fontSize: 15, fontWeight: 600,
-          fontFamily: 'Inter, -apple-system, sans-serif',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--color-blue) 13%, transparent), color-mix(in srgb, var(--color-blue) 7%, transparent))',
+          border: '1px solid color-mix(in srgb, var(--color-blue) 33%, transparent)',
+          borderRadius: 'var(--radius-window)',
+          color: 'var(--color-blue)',
+          fontSize: 'var(--text-lg)', fontWeight: 600,
+          fontFamily: 'var(--font-ui)',
           padding: '14px 32px',
           cursor: 'pointer',
           WebkitTapHighlightColor: 'transparent',
-          transition: 'opacity 0.15s',
+          transition: 'opacity var(--duration-fast)',
         }}
       >
         {opened ? `↗ Reopen ${label}` : `↗ ${buttonLabel}`}
@@ -85,8 +85,8 @@ export const MobileExternalApp = ({
 
       {opened && (
         <p style={{
-          color: '#8899AA', fontSize: 12,
-          fontFamily: 'Inter, -apple-system, sans-serif',
+          color: 'var(--color-muted)', fontSize: 'var(--text-sm)',
+          fontFamily: 'var(--font-ui)',
           margin: 0,
           textAlign: 'center',
         }}>

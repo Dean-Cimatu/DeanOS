@@ -1,23 +1,25 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useClickOutside } from '../../../hooks/useClickOutside'
+import { PixelIcon } from '../PixelIcon'
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
 interface CalendarPopoverProps {
   date: Date
-  onClose: () => void
 }
 
-export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
+export function CalendarPopover({ date }: CalendarPopoverProps) {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
 
-  const year = date.getFullYear()
-  const month = date.getMonth()
-  const today = date.getDate()
+  // Which month is on show, as an offset from the current one
+  const [offset, setOffset] = useState(0)
+  const view = new Date(date.getFullYear(), date.getMonth() + offset, 1)
+  const year = view.getFullYear()
+  const month = view.getMonth()
+  // Only highlight today when the current month is on show
+  const today = offset === 0 ? date.getDate() : -1
 
-  const monthName = date.toLocaleString('default', { month: 'long' })
+  const monthName = view.toLocaleString('default', { month: 'long' })
 
   // First weekday of the month (0 = Sun)
   const firstDow = new Date(year, month, 1).getDay()
@@ -48,47 +50,49 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
         bottom: '44px',
         right: 0,
         width: '256px',
-        backgroundColor: '#1E2D45',
-        border: '1px solid #2A3F5F',
-        borderRadius: '12px',
+        backgroundColor: 'var(--color-surface)',
+        border: '1px solid var(--color-raised)',
+        borderRadius: 'var(--radius-window)',
         padding: '16px',
-        boxShadow: '0 25px 50px rgba(0,0,0,0.6)',
+        boxShadow: 'var(--shadow-menu)',
         zIndex: 9999,
-        fontFamily: '"JetBrains Mono", monospace',
+        fontFamily: 'var(--font-ui)',
       }}
     >
       {/* Digital clock */}
-      <div style={{ textAlign: 'center', marginBottom: '14px', paddingBottom: '12px', borderBottom: '1px solid #2A3F5F' }}>
-        <span style={{ color: '#00D4FF', fontSize: '22px', fontWeight: 700, letterSpacing: '0.05em' }}>
+      <div style={{ textAlign: 'center', marginBottom: '14px', paddingBottom: '12px', borderBottom: '1px solid var(--color-raised)' }}>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
           {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
         </span>
       </div>
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-        <button
-          style={{ background: 'none', border: 'none', color: '#8899AA', cursor: 'pointer', fontSize: '14px', padding: '2px 6px', borderRadius: '4px' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#E8F4F8')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#8899AA')}
+        <button className="hv-fg"
+          style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
+          aria-label="Previous month"
+          onClick={() => setOffset(o => o - 1)}
         >
-          ‹
+          <PixelIcon name="back" />
         </button>
-        <span style={{ color: '#E8F4F8', fontSize: '13px', fontWeight: 700 }}>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700 }}>
           {monthName} {year}
         </span>
-        <button
-          style={{ background: 'none', border: 'none', color: '#8899AA', cursor: 'pointer', fontSize: '14px', padding: '2px 6px', borderRadius: '4px' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#E8F4F8')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#8899AA')}
+        <button className="hv-fg"
+          style={{
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-md)', padding: '2px 6px', borderRadius: 'var(--radius-control)' }}
+          aria-label="Next month"
+          onClick={() => setOffset(o => o + 1)}
         >
-          ›
+          <PixelIcon name="forward" />
         </button>
       </div>
 
       {/* Day labels */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', marginBottom: '4px' }}>
         {DAY_LABELS.map(d => (
-          <div key={d} style={{ textAlign: 'center', fontSize: '10px', color: '#8899AA', padding: '2px 0' }}>
+          <div key={d} style={{ textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--color-muted)', padding: '2px 0' }}>
             {d}
           </div>
         ))}
@@ -117,10 +121,10 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      borderRadius: '50%',
-                      fontSize: '11px',
-                      backgroundColor: isToday ? '#00D4FF' : 'transparent',
-                      color: isToday ? '#0A0F1E' : '#C8D8E8',
+                      borderRadius: 'var(--radius-round)',
+                      fontSize: 'var(--text-xs)',
+                      backgroundColor: isToday ? 'var(--color-blue)' : 'transparent',
+                      color: isToday ? 'var(--color-muted)' : 'var(--color-text)',
                       fontWeight: isToday ? 700 : 400,
                     }}
                   >

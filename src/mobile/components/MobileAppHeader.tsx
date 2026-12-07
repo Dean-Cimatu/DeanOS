@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { AppIcon } from '../../components/os/AppIcon'
 import { mobileApps } from '../data/mobileAppRegistry'
 import { useMobileStore } from '../store/mobileStore'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 export const MobileAppHeader = ({ appId }: { appId: string }) => {
   const app = mobileApps.find(a => a.id === appId)
@@ -13,12 +14,12 @@ export const MobileAppHeader = ({ appId }: { appId: string }) => {
     <div
       style={{
         flexShrink: 0,
-        background: '#121929',
-        borderBottom: '1px solid #2A3F5F',
+        background: 'var(--color-surface)',
+        borderBottom: '1px solid var(--color-raised)',
         cursor: 'grab',
         touchAction: 'none',
         /* Safe-area padding pushes the visible row below the status bar
-           while keeping #121929 continuous behind it */
+           while keeping var(--color-surface) continuous behind it */
         paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
       onPointerDown={e => { dragStart.current = e.clientY }}
@@ -41,8 +42,8 @@ export const MobileAppHeader = ({ appId }: { appId: string }) => {
       {/* App name */}
       <span style={{
         flex: 1,
-        color: '#E8F4F8', fontSize: '0.9375rem', fontWeight: 600,
-        fontFamily: 'Inter, -apple-system, sans-serif',
+        color: 'var(--color-text)', fontSize: 'var(--text-lg)', fontWeight: 600,
+        fontFamily: 'var(--font-ui)',
         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
       }}>
         {app?.name ?? appId}
@@ -53,16 +54,16 @@ export const MobileAppHeader = ({ appId }: { appId: string }) => {
         onPointerDown={e => e.stopPropagation()}
         onPointerUp={e => { e.stopPropagation(); closeApp() }}
         style={{
-          background: 'rgba(255,255,255,0.08)',
+          background: 'color-mix(in srgb, var(--color-text) 8%, transparent)',
           border: 'none', cursor: 'pointer',
-          color: '#8899AA', fontSize: '1.1rem',
-          width: 32, height: 32, borderRadius: 8,
+          color: 'var(--color-muted)', fontSize: 'var(--text-lg)',
+          width: 32, height: 32, borderRadius: 'var(--radius-window)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0,
           WebkitTapHighlightColor: 'transparent',
         }}
       >
-        ✕
+        <PixelIcon name="close" label="Close" />
       </button>
       </div>
     </div>

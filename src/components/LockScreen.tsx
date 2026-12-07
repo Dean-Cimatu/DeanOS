@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore } from '../store/systemStore'
 import { playErrorPing, playStartupChime } from '../lib/sounds'
+import { useWallpaper } from '../lib/wallpaper'
+import { useSettingsStore } from '../store/settingsStore'
+import { AppIcon } from './os/AppIcon'
+import { PixelIcon } from './os/PixelIcon'
 
 const PASSWORD = 'password'
 
@@ -15,12 +19,11 @@ function useClock() {
 }
 
 export default function LockScreen() {
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const { unlock, logout, shutdown, restart } = useSystemStore()
 
   const [password, setPassword] = useState('')
   const [error, setError] = useState(false)
-  const [attempts, setAttempts] = useState(0)
-  const [focused, setFocused] = useState(false)
 
   const now = useClock()
   const formControls = useAnimation()
@@ -39,7 +42,6 @@ export default function LockScreen() {
       unlock()
     } else {
       playErrorPing()
-      setAttempts(a => a + 1)
       setError(true)
       await formControls.start({ x: [-10, 10, -6, 6, -2, 2, 0], transition: { duration: 0.4 } })
       formControls.set({ x: 0 })
@@ -51,67 +53,34 @@ export default function LockScreen() {
     <div
       style={{
         position: 'fixed', inset: 0,
-        background: `
-          radial-gradient(ellipse 140% 90% at 50% 110%, rgba(0,40,70,0.9) 0%, transparent 55%),
-          radial-gradient(ellipse 80% 60% at 15% 40%, rgba(0,80,60,0.35) 0%, transparent 50%),
-          radial-gradient(ellipse 60% 70% at 85% 25%, rgba(30,0,80,0.4) 0%, transparent 55%),
-          linear-gradient(170deg, #050D1A 0%, #081420 40%, #0A1628 100%)
-        `,
+        ...wallpaperStyle,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center',
-        fontFamily: 'Ubuntu, sans-serif',
+        fontFamily: 'var(--font-ui)',
         overflow: 'hidden',
         userSelect: 'none',
-        // Blur effect to show "something is behind" like a real lock screen
-        backdropFilter: 'blur(0px)',
       }}
     >
-      {/* Vignette */}
+      {/* Top bar: logo and lock state */}
       <div style={{
-        position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0,0,0,0.6) 100%)',
-      }} />
+        position: 'absolute', top: 0, left: 0, right: 0, height: '48px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px',
+      }}>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-blue)' }}>DeanOS</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>
+          <PixelIcon name="lock" /> Locked
+        </span>
+      </div>
 
-      {/* Lock indicator top-right */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        style={{
-          position: 'absolute', top: '16px', right: '20px',
-          display: 'flex', alignItems: 'center', gap: '6px',
-          color: 'rgba(255,255,255,0.25)', fontSize: '12px',
-          fontFamily: '"JetBrains Mono", monospace',
-        }}
-      >
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-        Locked
-      </motion.div>
-
-      {/* Clock — large, top section */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.05 }}
-        style={{ textAlign: 'center', marginTop: 'auto', paddingTop: '80px', zIndex: 1 }}
-      >
-        <div style={{
-          fontSize: '88px', fontWeight: 200, color: 'rgba(255,255,255,0.88)',
-          lineHeight: 1, letterSpacing: '-0.03em',
-          textShadow: '0 2px 40px rgba(0,0,0,0.4)',
-        }}>
+      {/* Clock */}
+      <div style={{ textAlign: 'center', marginTop: 'auto', paddingTop: '80px', zIndex: 1 }}>
+        <div style={{ fontSize: 'var(--text-6xl)', fontWeight: 300, color: 'var(--color-text)', lineHeight: 1 }}>
           {timeStr}
         </div>
-        <div style={{
-          fontSize: '18px', color: 'rgba(255,255,255,0.4)',
-          marginTop: '10px', fontWeight: 300,
-        }}>
+        <div style={{ fontSize: 'var(--text-xl)', color: 'var(--color-muted)', marginTop: '10px' }}>
           {dateStr}
         </div>
-      </motion.div>
+      </div>
 
       {/* Unlock form */}
       <motion.div
@@ -120,96 +89,71 @@ export default function LockScreen() {
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
           marginTop: '48px', marginBottom: 'auto',
-          zIndex: 1, width: '300px',
+          zIndex: 1, width: '320px', maxWidth: 'calc(100vw - 32px)',
         }}
       >
-        {/* Avatar */}
-        <div style={{
-          width: 72, height: 72, borderRadius: '50%',
-          background: 'linear-gradient(135deg, #0EA5E9, #7C3AED)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '22px', fontWeight: 700, color: 'white',
-          fontFamily: '"JetBrains Mono", monospace',
-          boxShadow: '0 4px 24px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,255,255,0.1)',
-          marginBottom: '12px',
-        }}>DC</div>
-
-        <div style={{ color: 'rgba(255,255,255,0.85)', fontSize: '17px', marginBottom: '20px' }}>
-          Dean Cimatu
+        <div style={{ marginBottom: '12px' }}>
+          <AppIcon iconId="about" size={64} />
         </div>
+        <h1 style={{ margin: '0 0 20px', color: 'var(--color-text)', fontSize: 'var(--text-lg)', fontWeight: 600 }}>
+          Dean Cimatu
+        </h1>
 
-        {/* Password row */}
-        <div style={{
+        <div className="field" style={{
           width: '100%',
           display: 'flex', alignItems: 'center',
-          backgroundColor: 'rgba(255,255,255,0.09)',
-          border: `1px solid ${error ? 'rgba(255,80,80,0.7)' : focused ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.15)'}`,
-          borderRadius: '8px',
-          backdropFilter: 'blur(8px)',
-          transition: 'border-color 0.15s',
+          backgroundColor: 'var(--color-surface)',
+          border: `1px solid ${error ? 'var(--color-red)' : 'var(--color-raised)'}`,
+          borderRadius: 'var(--radius-control)',
           marginBottom: '8px',
         }}>
-          <span style={{ padding: '0 12px', color: 'rgba(255,255,255,0.3)', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
+          <span style={{ padding: '0 10px 0 12px', color: 'var(--color-muted)', display: 'flex' }}>
+            <PixelIcon name="lock" />
           </span>
           <input
             type="password"
             placeholder="Password"
+            aria-label="Password"
+            aria-describedby="lock-hint"
+            aria-invalid={error}
             autoFocus
             value={password}
             onChange={e => setPassword(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleUnlock() }}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
             style={{
-              flex: 1, background: 'transparent', border: 'none', outline: 'none',
-              padding: '12px 0', color: 'rgba(255,255,255,0.9)',
-              fontSize: '14px', fontFamily: 'Ubuntu, sans-serif', caretColor: '#00D4FF',
+              flex: 1, minWidth: 0, background: 'transparent', border: 'none',
+              padding: '12px 0', color: 'var(--color-text)',
+              fontSize: 'var(--text-md)', fontFamily: 'var(--font-ui)', caretColor: 'var(--color-blue)',
             }}
           />
           <button
+            type="button"
+            aria-label="Unlock"
             onClick={handleUnlock}
+            className="btn-reset hv-bg hv-fg"
             style={{
-              padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer',
-              color: password.length > 0 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.18)',
-              display: 'flex', alignItems: 'center', flexShrink: 0, transition: 'color 0.15s',
+              '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+              '--fg': password.length > 0 ? 'var(--color-text)' : 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+              alignSelf: 'stretch', padding: '0 12px', display: 'flex', alignItems: 'center',
+              borderRadius: '0 var(--radius-control) var(--radius-control) 0',
             }}
-            onMouseEnter={e => { if (password.length > 0) e.currentTarget.style.color = '#00D4FF' }}
-            onMouseLeave={e => { e.currentTarget.style.color = password.length > 0 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.18)' }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
+            <PixelIcon name="arrowRight" />
           </button>
         </div>
 
-        {/* Error / hint */}
-        <div style={{ minHeight: '20px', textAlign: 'center', width: '100%' }}>
-          {error && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <span style={{ color: 'rgba(255,100,100,0.9)', fontSize: '12px' }}>Incorrect password</span>
-              {attempts >= 1 && (
-                <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '12px' }}>
-                  {' — '}hint: <span style={{ color: '#00D4FF', fontFamily: '"JetBrains Mono", monospace' }}>password</span>
-                </span>
-              )}
-            </motion.div>
-          )}
+        <div id="lock-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
+          Hint: the password is <span style={{ color: 'var(--color-text)' }}>password</span>
+        </div>
+        <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)', color: 'var(--color-red)' }}>
+          {error && 'Incorrect password.'}
         </div>
 
-        {/* Switch user link */}
         <button
+          type="button"
           onClick={() => logout()}
-          style={{
-            marginTop: '16px', background: 'none', border: 'none',
-            color: 'rgba(255,255,255,0.3)', fontSize: '12px',
-            cursor: 'pointer', fontFamily: 'Ubuntu, sans-serif',
-            transition: 'color 0.15s',
-          }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.65)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.3)')}
+          className="btn-reset hv-fg hv-underline"
+          style={{ '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', marginTop: '12px', fontSize: 'var(--text-sm)' }}
         >
           Switch user
         </button>
@@ -218,43 +162,34 @@ export default function LockScreen() {
       {/* Bottom bar */}
       <div style={{
         position: 'absolute', bottom: 0, left: 0, right: 0,
-        height: '48px', zIndex: 10,
+        height: '44px', zIndex: 10,
         display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
-        padding: '0 12px',
-        borderTop: '1px solid rgba(255,255,255,0.05)',
-        backgroundColor: 'rgba(0,0,0,0.3)',
-        backdropFilter: 'blur(12px)',
-        gap: '4px',
+        padding: '0 12px', gap: '2px',
+        borderTop: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--color-surface)',
       }}>
-        {[
-          { label: 'Suspend', icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>, danger: false, action: () => {} },
-          { label: 'Restart',  icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>, danger: false, action: restart },
-          { label: 'Shut Down', icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>, danger: true, action: shutdown },
-        ].map(({ label, icon, danger, action }) => (
-          <BottomBtn key={label} label={label} danger={danger} onClick={action}>{icon}</BottomBtn>
-        ))}
+        <BottomBtn label="Restart" onClick={restart}><PixelIcon name="refresh" /></BottomBtn>
+        <BottomBtn label="Shut down" danger onClick={shutdown}><PixelIcon name="power" /></BottomBtn>
       </div>
     </div>
   )
 }
 
 function BottomBtn({ children, label, danger = false, onClick }: {
-  children: React.ReactNode; label: string; danger?: boolean; onClick: () => void
+  children: ReactNode; label: string; danger?: boolean; onClick: () => void
 }) {
-  const [hov, setHov] = useState(false)
   return (
     <button
+      type="button"
+      className="btn-reset hv-bg hv-fg"
       title={label}
       onClick={onClick}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
       style={{
+        '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+        '--fg': 'var(--color-muted)', '--fg-hover': danger ? 'var(--color-red)' : 'var(--color-text)',
         display: 'flex', alignItems: 'center', gap: '6px',
-        padding: '6px 12px', borderRadius: '6px', border: 'none',
-        background: hov ? 'rgba(255,255,255,0.12)' : 'transparent',
-        color: hov && danger ? '#FF6B6B' : hov ? '#E8F4F8' : 'rgba(255,255,255,0.4)',
-        fontSize: '12px', cursor: 'pointer', fontFamily: 'Ubuntu, sans-serif',
-        transition: 'background 0.12s, color 0.12s',
+        padding: '6px 12px', borderRadius: 'var(--radius-control)',
+        fontSize: 'var(--text-sm)',
       }}
     >
       {children}{label}

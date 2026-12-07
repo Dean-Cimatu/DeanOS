@@ -1,0 +1,89 @@
+/*
+ * DeanOS design tokens. The single source of truth for colour, type, radius,
+ * shadow and motion. Components reference these with var(--token) and never
+ * hard-code a value. See docs/BRIEF.md for what each token is for.
+ */
+
+:root {
+  /* Surfaces: depth comes from stepping bg -> surface -> raised */
+  --color-bg: #22212B;
+  --color-surface: #2D2C38;
+  --color-raised: #3A3946;
+
+  /* Text */
+  --color-text: #EDEBF2;
+  --color-muted: #A3A0B3;
+
+  /* Status: the console's face buttons. One job each, never decoration */
+  --color-red: #E5484D;     /* errors, destructive actions, close */
+  --color-yellow: #F5C542;  /* warnings */
+  --color-green: #00FF88;   /* success (the boot's neon green) */
+  --color-blue: #00D4FF;    /* focus ring, selection, active window, logo (the boot's cyan) */
+
+  /* Darkest value, only used as the base for shadows and scrims */
+  --color-shadow: #0E0D12;
+
+  /* Code highlighting, for the terminal and code views only */
+  --syntax-comment: var(--color-muted);
+  --syntax-string: var(--color-green);
+  --syntax-number: var(--color-yellow);
+  --syntax-keyword: #B392F0;
+  --syntax-builtin: var(--color-blue);
+  --syntax-plain: var(--color-text);
+  --syntax-punct: var(--color-muted);
+
+  /* Boot screen only. Boot is the one scripted moment, so it gets a
+     louder neon-terminal palette (Dean's call after comparing it with the
+     old boot). Nothing outside Boot.tsx and MobileBootScreen.tsx uses these. */
+  --boot-bg: #000000;
+  --boot-logo: var(--color-blue);
+  --boot-text: #C8D8E8;
+  --boot-dim: #7A8FA8;
+  --boot-rule: #1A2535;
+  --boot-ok: var(--color-green);
+  --boot-warn: #FFD700;
+  --boot-fail: #FF4444;
+
+  /* Type */
+  --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-display: 'Pixelify Sans', var(--font-ui);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* One type scale. Nothing smaller than 11px */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 48px;
+  --text-5xl: 64px;
+  --text-6xl: 88px;
+
+  /* Shape: windows and menus, controls, and pills/circles */
+  --radius-window: 8px;
+  --radius-control: 4px;
+  --radius-round: 9999px;
+
+  /* Shadows, all tinted from --color-shadow */
+  --shadow-control: 0 1px 3px color-mix(in srgb, var(--color-shadow) 40%, transparent);
+  --shadow-menu: 0 8px 32px color-mix(in srgb, var(--color-shadow) 50%, transparent);
+  --shadow-window: 0 20px 50px color-mix(in srgb, var(--color-shadow) 60%, transparent);
+  --scrim: color-mix(in srgb, var(--color-shadow) 60%, transparent);
+
+  /* Motion. Only in answer to a user action; the boot sequence is the exception */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

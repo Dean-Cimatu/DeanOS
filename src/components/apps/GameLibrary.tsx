@@ -1,4 +1,6 @@
-import { useWindowStore } from '../../store/windowStore'
+import { alpha } from '../../styles/color'
+import { AppIcon } from '../os/AppIcon'
+import { openApp } from '../../lib/launch'
 
 interface GameCard {
   id: string
@@ -6,8 +8,6 @@ interface GameCard {
   description: string
   tags: string[]
   engine: string
-  iconEmoji: string
-  color: string
   windowId: string
   windowTitle: string
   width: number
@@ -21,8 +21,6 @@ const GAMES: GameCard[] = [
     description: 'A pseudo-3D outrun-style racing game. Build in Pico-8.',
     tags: ['Pico-8', 'Lua', 'Pseudo-3D'],
     engine: 'Pico-8',
-    iconEmoji: '🏎️',
-    color: '#c8894a',
     windowId: 'picoracer',
     windowTitle: 'Pico Racer',
     width: 640,
@@ -34,8 +32,6 @@ const GAMES: GameCard[] = [
     description: 'A top-down auto-attacking roguelike survivor. Built in Godot.',
     tags: ['Godot 4', 'GDScript', 'Roguelike'],
     engine: 'Godot 4',
-    iconEmoji: '⚔️',
-    color: '#8a78e8',
     windowId: 'roguesurvivor',
     windowTitle: 'Rogue Survivor',
     width: 800,
@@ -44,40 +40,24 @@ const GAMES: GameCard[] = [
 ]
 
 export default function GameLibrary() {
-  const { openWindow, focusWindow, windows } = useWindowStore()
-
-  function launch(game: GameCard) {
-    if (windows[game.windowId]) {
-      focusWindow(game.windowId)
-      return
-    }
-    openWindow({
-      id: game.windowId,
-      title: game.windowTitle,
-      x: 120, y: 80,
-      width: game.width, height: game.height,
-      zIndex: 1, minimised: false, maximised: false,
-      preMaxX: 120, preMaxY: 80,
-      preMaxWidth: game.width, preMaxHeight: game.height,
-    })
-  }
+  const launch = (game: GameCard) => openApp(game.windowId)
 
   return (
     <div style={{
       width: '100%', height: '100%',
-      backgroundColor: '#0D1828',
-      fontFamily: 'Ubuntu, sans-serif',
+      backgroundColor: 'var(--color-surface)',
+      fontFamily: 'var(--font-ui)',
       display: 'flex', flexDirection: 'column',
     }}>
       {/* Header */}
       <div style={{
         padding: '16px 24px 12px',
-        borderBottom: '1px solid #1E2D45',
-        backgroundColor: '#0A0F1E',
+        borderBottom: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--color-bg)',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: '16px', fontWeight: 700, color: '#E8F4F8' }}>Games</div>
-        <div style={{ fontSize: '12px', color: '#4A6080', marginTop: '2px' }}>
+        <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text)' }}>Games</div>
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: '2px' }}>
           {GAMES.length} games — in development
         </div>
       </div>
@@ -92,57 +72,47 @@ export default function GameLibrary() {
         alignContent: 'start',
       }}>
         {GAMES.map(game => (
-          <div
+          <button type="button"
             key={game.id}
             onClick={() => launch(game)}
+            className="btn-reset hv-bd hv-tf hv-sh"
             style={{
-              backgroundColor: '#111E30',
-              border: '1px solid #1E2D45',
-              borderRadius: '12px',
+              '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
+              '--tf': 'none', '--tf-hover': 'translateY(-2px)',
+              '--sh': 'none', '--sh-hover': `0 8px 28px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 0 0 1px ${alpha('var(--color-blue)', 27)}`,
+              backgroundColor: 'var(--color-surface)',
+              borderWidth: '1px', borderStyle: 'solid',
+              borderRadius: 'var(--radius-window)',
               overflow: 'hidden',
               cursor: 'pointer',
-              transition: 'border-color 0.15s, transform 0.15s, box-shadow 0.15s',
-            }}
-            onMouseEnter={e => {
-              const el = e.currentTarget as HTMLElement
-              el.style.borderColor = game.color
-              el.style.transform = 'translateY(-2px)'
-              el.style.boxShadow = `0 8px 28px rgba(0,0,0,0.4), 0 0 0 1px ${game.color}44`
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget as HTMLElement
-              el.style.borderColor = '#1E2D45'
-              el.style.transform = 'none'
-              el.style.boxShadow = 'none'
             }}
           >
             {/* Banner */}
             <div style={{
               height: '110px',
-              backgroundColor: '#0A0F1E',
+              backgroundColor: 'var(--color-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '52px', position: 'relative',
-              borderBottom: `2px solid ${game.color}33`,
+              fontSize: 'var(--text-4xl)', position: 'relative',
+              borderBottom: '1px solid var(--color-raised)',
             }}>
-              {game.iconEmoji}
-              {/* IN DEV badge */}
+              <AppIcon iconId={game.windowId} size={64} />
+              {/* In development badge */}
               <div style={{
                 position: 'absolute', top: '10px', right: '10px',
-                backgroundColor: '#FFD700', color: '#0A0F1E',
-                fontSize: '9px', fontWeight: 700,
-                padding: '2px 8px', borderRadius: '999px',
-                letterSpacing: '0.07em', fontFamily: '"JetBrains Mono", monospace',
+                backgroundColor: 'var(--color-yellow)', color: 'var(--color-bg)',
+                fontSize: 'var(--text-xs)', fontWeight: 700,
+                padding: '2px 8px', borderRadius: 'var(--radius-control)',
               }}>
-                IN DEV
+                In development
               </div>
             </div>
 
             {/* Info */}
             <div style={{ padding: '12px 14px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: '#dce8f5', marginBottom: '4px' }}>
+              <div style={{ fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--color-text)', marginBottom: '4px' }}>
                 {game.title}
               </div>
-              <div style={{ fontSize: '12px', color: '#5A6F88', lineHeight: 1.5, marginBottom: '10px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', lineHeight: 1.5, marginBottom: '10px' }}>
                 {game.description}
               </div>
 
@@ -150,11 +120,11 @@ export default function GameLibrary() {
               <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
                 {game.tags.map(tag => (
                   <span key={tag} style={{
-                    backgroundColor: '#0D1828',
-                    border: '1px solid #1E3045',
-                    color: '#8298b0', fontSize: '10px',
-                    padding: '2px 7px', borderRadius: '4px',
-                    fontFamily: '"JetBrains Mono", monospace',
+                    backgroundColor: 'var(--color-surface)',
+                    border: '1px solid var(--color-raised)',
+                    color: 'var(--color-muted)', fontSize: 'var(--text-xs)',
+                    padding: '2px 7px', borderRadius: 'var(--radius-control)',
+                    fontFamily: 'var(--font-ui)',
                   }}>
                     {tag}
                   </span>
@@ -164,21 +134,21 @@ export default function GameLibrary() {
 
             {/* Launch row */}
             <div style={{
-              borderTop: '1px solid #1A2D3A',
+              borderTop: '1px solid var(--color-raised)',
               padding: '8px 14px',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             }}>
-              <span style={{ fontSize: '11px', color: '#3A5070' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>
                 Built with {game.engine}
               </span>
               <span style={{
-                fontSize: '11px', color: game.color,
-                fontFamily: '"JetBrains Mono", monospace',
+                fontSize: 'var(--text-xs)', color: 'var(--color-muted)',
+                fontFamily: 'var(--font-ui)',
               }}>
-                Open ›
+                Play
               </span>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>

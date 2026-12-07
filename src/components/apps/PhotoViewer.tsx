@@ -15,7 +15,7 @@ const PHOTOS: Photo[] = [
     title: 'Formula Student Track Day',
     subtitle: 'MDX Racing — out on track testing the car',
     date: 'Jul 2025',
-    gradient: 'linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #f39c12 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-muted) 100%)',
     tags: ['Motorsport', 'MDX Racing', 'Testing'],
   },
   {
@@ -23,7 +23,7 @@ const PHOTOS: Photo[] = [
     title: 'Formula Student Workshop',
     subtitle: 'Computer vision sprint — YOLO cone detection integration',
     date: 'May 2025',
-    gradient: 'linear-gradient(135deg, #1a0533 0%, #4a1270 40%, #c0392b 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 40%, var(--color-muted) 100%)',
     tags: ['Engineering', 'Motorsport', 'AI'],
   },
   {
@@ -31,7 +31,7 @@ const PHOTOS: Photo[] = [
     title: 'MDX Hackathon',
     subtitle: '24-hour build at Middlesex — StudyBuddy built here',
     date: 'Mar 2026',
-    gradient: 'linear-gradient(135deg, #0d1117 0%, #1f6feb 50%, #58a6ff 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 50%, var(--color-raised) 100%)',
     tags: ['Hackathon', 'React', 'Claude API'],
   },
   {
@@ -39,7 +39,7 @@ const PHOTOS: Photo[] = [
     title: 'Car Hire System Launch',
     subtitle: 'Shipped the full-stack car hire platform — C#, ASP.NET, Azure',
     date: 'Apr 2026',
-    gradient: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-raised) 100%)',
     tags: ['Full-stack', 'Solo', 'Live'],
   }
 ]
@@ -51,16 +51,16 @@ export default function PhotoViewer() {
     <div style={{
       display: 'flex', flexDirection: 'column',
       width: '100%', height: '100%',
-      backgroundColor: '#0A0F1E', fontFamily: 'Ubuntu, sans-serif',
+      backgroundColor: 'var(--color-bg)', fontFamily: 'var(--font-ui)',
     }}>
       {/* Header */}
       <div style={{
-        padding: '14px 20px', borderBottom: '1px solid #1E2D45',
-        backgroundColor: '#0D1828', flexShrink: 0,
+        padding: '14px 20px', borderBottom: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--color-surface)', flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
-        <span style={{ color: '#E8F4F8', fontSize: '14px', fontWeight: 600 }}>Photos</span>
-        <span style={{ color: '#4A6080', fontSize: '12px' }}>{PHOTOS.length} photos</span>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600 }}>Photos</span>
+        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>{PHOTOS.length} photos</span>
       </div>
 
       {selected ? (
@@ -74,31 +74,31 @@ export default function PhotoViewer() {
             width: '100%', maxWidth: '520px',
             aspectRatio: '16/9',
             background: selected.gradient,
-            borderRadius: '12px',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
+            borderRadius: 'var(--radius-window)',
+            boxShadow: 'var(--shadow-window)',
             display: 'flex', alignItems: 'flex-end',
             padding: '20px',
           }}>
             <div style={{
-              background: 'rgba(0,0,0,0.5)',
+              background: 'color-mix(in srgb, var(--color-shadow) 50%, transparent)',
               backdropFilter: 'blur(8px)',
-              borderRadius: '8px',
+              borderRadius: 'var(--radius-window)',
               padding: '10px 14px',
             }}>
-              <div style={{ color: '#E8F4F8', fontSize: '16px', fontWeight: 700 }}>{selected.title}</div>
-              <div style={{ color: '#A0B4C8', fontSize: '12px', marginTop: '2px' }}>{selected.date}</div>
+              <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-lg)', fontWeight: 700 }}>{selected.title}</div>
+              <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', marginTop: '2px' }}>{selected.date}</div>
             </div>
           </div>
 
           <div style={{ maxWidth: '520px', width: '100%' }}>
-            <p style={{ color: '#C8D8E8', fontSize: '14px', margin: '0 0 12px', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', margin: '0 0 12px', lineHeight: 1.6 }}>
               {selected.subtitle}
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {selected.tags.map(tag => (
                 <span key={tag} style={{
-                  fontSize: '11px', padding: '3px 10px', borderRadius: '20px',
-                  backgroundColor: '#111E30', border: '1px solid #1E3045', color: '#8298b0',
+                  fontSize: 'var(--text-xs)', padding: '3px 10px', borderRadius: 'var(--radius-window)',
+                  backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', color: 'var(--color-muted)',
                 }}>
                   {tag}
                 </span>
@@ -106,15 +106,14 @@ export default function PhotoViewer() {
             </div>
           </div>
 
-          <button
+          <button className="hv-bd"
             onClick={() => setSelected(null)}
             style={{
-              padding: '8px 20px', borderRadius: '8px', border: '1px solid #2A3F5F',
-              background: '#111E30', color: '#C0CEDC', fontSize: '13px',
-              cursor: 'pointer', fontFamily: 'Ubuntu, sans-serif',
+              '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
+              padding: '8px 20px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid', 
+              background: 'var(--color-surface)', color: 'var(--color-text)', fontSize: 'var(--text-base)',
+              cursor: 'pointer', fontFamily: 'var(--font-ui)',
             }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = '#00D4FF')}
-            onMouseLeave={e => (e.currentTarget.style.borderColor = '#2A3F5F')}
           >
             ← Back to gallery
           </button>
@@ -130,25 +129,15 @@ export default function PhotoViewer() {
           alignContent: 'start',
         }}>
           {PHOTOS.map(photo => (
-            <div
+            <button type="button"
               key={photo.id}
               onClick={() => setSelected(photo)}
+              className="btn-reset hv-tf hv-sh"
               style={{
-                borderRadius: '10px', overflow: 'hidden', cursor: 'pointer',
-                border: '1px solid #1E2D45',
-                transition: 'transform 0.15s, box-shadow 0.15s, border-color 0.15s',
-              }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'translateY(-2px)'
-                el.style.boxShadow = '0 12px 32px rgba(0,0,0,0.5)'
-                el.style.borderColor = '#2A3F5F'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.transform = 'none'
-                el.style.boxShadow = 'none'
-                el.style.borderColor = '#1E2D45'
+                '--tf': 'none', '--tf-hover': 'translateY(-2px)',
+                '--sh': 'none', '--sh-hover': 'var(--shadow-menu)',
+                borderRadius: 'var(--radius-window)', overflow: 'hidden', cursor: 'pointer',
+                border: '1px solid var(--color-raised)',
               }}
             >
               {/* Thumbnail */}
@@ -159,14 +148,14 @@ export default function PhotoViewer() {
               }}>
                 <div style={{
                   position: 'absolute', bottom: '8px', left: '10px',
-                  fontSize: '10px', color: 'rgba(255,255,255,0.6)',
-                  background: 'rgba(0,0,0,0.45)', borderRadius: '4px',
+                  fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 60%, transparent)',
+                  background: 'color-mix(in srgb, var(--color-shadow) 45%, transparent)', borderRadius: 'var(--radius-control)',
                   padding: '2px 6px',
                 }}>
                   {photo.date}
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       )}

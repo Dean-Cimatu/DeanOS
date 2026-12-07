@@ -1,0 +1,117 @@
+import { useMemo, useState, type CSSProperties } from 'react'
+import { resolveToken } from '../styles/color'
+
+/**
+ * Dithered pixel-art wallpapers, painted from the palette tokens.
+ *
+ * Each wallpaper is a function giving a brightness from 0 to 1 for every
+ * pixel. Ordered (Bayer) dithering turns that smooth value into a pattern of
+ * the neighbouring palette tones, which is how old consoles faked gradients
+ * with only a few colours. The image is painted small and scaled up with
+ * `image-rendering: pixelated`, so each wallpaper pixel is a crisp block.
+ */
+
+export type WallpaperId = 'dusk' | 'glow' | 'plain'
+
+export const WALLPAPER_OPTIONS: { id: WallpaperId; label: string }[] = [
+  { id: 'dusk', label: 'Dusk' },
+  { id: 'glow', label: 'Glow' },
+  { id: 'plain', label: 'Plain' },
+]
+
+// Thresholds for a 4x4 ordered dither
+const BAYER = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+]
+
+/** Screen pixels per wallpaper pixel. */
+const PIXEL = 3
+
+type Paint = { ramp: string[]; tone: (x: number, y: number) => number; dots?: string }
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v))
+
+const PAINTS: Record<WallpaperId, Paint> = {
+  // Dark sky fading to a lighter horizon at the bottom
+  dusk: {
+    ramp: ['--color-shadow', '--color-bg', '--color-surface', '--color-raised'],
+    tone: (_x, y) => Math.pow(y, 1.8) * 0.98,
+  },
+  // A soft pool of light rising from the bottom centre
+  glow: {
+    ramp: ['--color-bg', '--color-surface', '--color-raised'],
+    tone: (x, y) => {
+      const dx = (x - 0.5) * 1.4
+      const dy = y - 1.1
+      return clamp(1 - Math.sqrt(dx * dx + dy * dy) / 0.95) ** 1.3
+    },
+  },
+  // Flat background with a sparse grid of pixel dots
+  plain: {
+    ramp: ['--color-bg'],
+    tone: () => 0,
+    dots: '--color-surface',
+  },
+}
+
+function rgb(token: string): [number, number, number] {
+  const hex = resolveToken(token).replace('#', '')
+  return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number]
+}
+
+const cache = new Map<string, string>()
+
+/** Paint a wallpaper for a viewport of `width` x `height` and return it as a data URL. */
+export function renderWallpaper(id: WallpaperId, width: number, height: number, pixel = PIXEL): string {
+  const w = Math.max(1, Math.ceil(width / pixel))
+  const h = Math.max(1, Math.ceil(height / pixel))
+  const key = `${id}:${w}x${h}`
+  const hit = cache.get(key)
+  if (hit) return hit
+
+  const paint = PAINTS[id] ?? PAINTS.dusk
+  const ramp = paint.ramp.map(rgb)
+  const dot = paint.dots ? rgb(paint.dots) : null
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return ''
+  const img = ctx.createImageData(w, h)
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const scaled = paint.tone(x / w, y / h) * (ramp.length - 1)
+      const lower = Math.floor(scaled)
+      const threshold = (BAYER[y & 3][x & 3] + 0.5) / 16
+      let c = ramp[Math.min(ramp.length - 1, scaled - lower > threshold ? lower + 1 : lower)]
+      if (dot && x % 8 === 4 && y % 8 === 4) c = dot
+      const i = (y * w + x) * 4
+      img.data[i] = c[0]
+      img.data[i + 1] = c[1]
+      img.data[i + 2] = c[2]
+      img.data[i + 3] = 255
+    }
+  }
+  ctx.putImageData(img, 0, 0)
+  const url = canvas.toDataURL()
+  cache.set(key, url)
+  return url
+}
+
+/** Background styles for a full-screen wallpaper. */
+export function useWallpaper(id: WallpaperId): CSSProperties {
+  // Painted once for the viewport size at mount; `cover` handles later resizes
+  const [size] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
+  const url = useMemo(() => renderWallpaper(id, size.w, size.h), [id, size])
+  return {
+    backgroundColor: 'var(--color-bg)',
+    backgroundImage: `url(${url})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center bottom',
+    imageRendering: 'pixelated',
+  }
+}

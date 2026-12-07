@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useSystemStore } from '../../store/systemStore'
 
-const COLOURS = ['#00D4FF', '#00FF88', '#FFD700', '#FF4444', '#9B59B6', '#FF69B4', '#FF8C00']
+const COLOURS = ['var(--color-blue)', 'var(--color-green)', 'var(--color-yellow)', 'var(--color-red)', 'var(--color-blue)', 'var(--color-red)', 'var(--color-yellow)']
 const LOGO_W = 164
 const LOGO_H = 64
 
@@ -17,6 +17,12 @@ export default function Screensaver() {
   const vel = useRef({ x: 1.8, y: 1.4 })
   const colourIndex = useRef(0)
   const rafRef = useRef(0)
+
+  // Any key wakes the screen, not just a click
+  useEffect(() => {
+    window.addEventListener('keydown', dismissScreensaver)
+    return () => window.removeEventListener('keydown', dismissScreensaver)
+  }, [dismissScreensaver])
 
   useEffect(() => {
     const animate = () => {
@@ -64,7 +70,7 @@ export default function Screensaver() {
       onClick={dismissScreensaver}
       style={{
         position: 'fixed', inset: 0, zIndex: 9500,
-        backgroundColor: '#000',
+        backgroundColor: 'var(--color-shadow)',
         cursor: 'pointer',
       }}
     >
@@ -76,16 +82,16 @@ export default function Screensaver() {
           top: renderPos.y,
           color: colour,
           border: `2px solid ${colour}`,
-          borderRadius: '6px',
+          borderRadius: 'var(--radius-window)',
           padding: '8px 16px',
           userSelect: 'none',
           pointerEvents: 'none',
         }}
       >
         <div style={{
-          fontSize: '22px',
+          fontSize: 'var(--text-2xl)',
           fontWeight: 700,
-          fontFamily: '"JetBrains Mono", monospace',
+          fontFamily: 'var(--font-display)',
           lineHeight: 1.2,
           whiteSpace: 'nowrap',
           color: colour,
@@ -96,7 +102,7 @@ export default function Screensaver() {
           width: 40,
           height: 6,
           backgroundColor: colour,
-          borderRadius: '3px',
+          borderRadius: 'var(--radius-control)',
           marginTop: '6px',
         }} />
       </div>
@@ -108,11 +114,11 @@ export default function Screensaver() {
         left: 0,
         right: 0,
         textAlign: 'center',
-        color: '#333333',
-        fontSize: '12px',
-        fontFamily: '"JetBrains Mono", monospace',
+        color: 'var(--color-muted)',
+        fontSize: 'var(--text-sm)',
+        fontFamily: 'var(--font-display)',
         opacity: hintVisible ? 1 : 0,
-        transition: 'opacity 0.8s ease',
+        transition: 'opacity var(--duration-slow) ease',
         pointerEvents: 'none',
       }}>
         Click anywhere to unlock

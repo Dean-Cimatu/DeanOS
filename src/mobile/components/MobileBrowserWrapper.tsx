@@ -1,14 +1,8 @@
 import BrowserApp from '../../components/apps/BrowserApp'
 
-const scrollStyle = {
-  height: '100%',
-  overflowY: 'auto',
-  overscrollBehavior: 'contain',
-  WebkitOverflowScrolling: 'touch',
-} as React.CSSProperties
-
-export const MobileBrowserWrapper = ({ initialPage = '/' }: { initialPage?: string }) => (
-  <div style={scrollStyle}>
-    <BrowserApp initialPage={initialPage} />
+// The page scrolls inside its own frame, so the wrapper only fills the space
+export const MobileBrowserWrapper = () => (
+  <div style={{ height: '100%' }}>
+    <BrowserApp />
   </div>
 )

@@ -4,7 +4,7 @@ export interface DesktopFile {
   type: 'file' | 'folder' | 'app'
   iconId: string
   appId: string
-  /** For browser windows: the page path. For fileviewer: the filename. */
+  /** For browser windows: the URL to open. For fileviewer: the filename. */
   initialPage?: string
 }
 

@@ -17,25 +17,15 @@ import { NotificationCentre } from './os/NotificationCentre'
 import ToastContainer from './os/ToastContainer'
 import { ContextMenu } from './os/ContextMenu'
 import Screensaver from './os/Screensaver'
-
-const WALLPAPERS: Record<string, string> = {
-  aurora: [
-    'radial-gradient(ellipse 80% 50% at 16% 24%, rgba(58,80,185,0.22) 0%, transparent 55%)',
-    'radial-gradient(ellipse 60% 44% at 83% 72%, rgba(105,42,175,0.18) 0%, transparent 50%)',
-    'radial-gradient(ellipse 50% 35% at 50% 105%, rgba(18,38,115,0.25) 0%, transparent 40%)',
-    'linear-gradient(165deg, #07090e 0%, #0b1120 48%, #08091a 100%)',
-  ].join(', '),
-  grid: [
-    'repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(38,58,100,0.22) 39px, rgba(38,58,100,0.22) 40px)',
-    'repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(38,58,100,0.22) 39px, rgba(38,58,100,0.22) 40px)',
-    'linear-gradient(155deg, #06080e 0%, #09101c 100%)',
-  ].join(', '),
-  minimal: 'linear-gradient(160deg, #0a0c14 0%, #0d1320 55%, #0a0e18 100%)',
-}
+import { useWallpaper } from '../lib/wallpaper'
+import { TaskbarWindows } from './os/TaskbarWindows'
+import { matchShortcut, isTyping } from '../lib/shortcuts'
+import { openApp } from '../lib/launch'
 
 export default function Desktop() {
   const windows = useWindowStore(s => s.windows)
   const wallpaper = useSettingsStore(s => s.wallpaper)
+  const wallpaperStyle = useWallpaper(wallpaper)
   const loggedIn = useSystemStore(s => s.loggedIn)
   const screensaver = useSystemStore(s => s.screensaver)
   const { addNotification, lock, logout, shutdown, restart } = useSystemStore()
@@ -64,6 +54,59 @@ export default function Desktop() {
     return () => document.removeEventListener('mousedown', handler, true)
   }, [menuOpen])
 
+  // Desktop keyboard shortcuts (the list lives in lib/shortcuts.ts)
+  useEffect(() => {
+    let superAlone = false
+    const onKeyDown = (e: KeyboardEvent) => {
+      // Super/Cmd pressed and released on its own toggles the start menu
+      superAlone = e.key === 'Meta' || e.key === 'OS'
+      if (isTyping(e.target)) return
+      const action = matchShortcut(e)
+      if (!action) return
+      e.preventDefault()
+      const ws = useWindowStore.getState()
+      const open = Object.values(ws.windows).filter(w => !w.minimised).sort((a, b) => b.zIndex - a.zIndex)
+      const top = open[0]
+      if (action === 'startMenu') { setMenuOpen(o => !o); setActiveTray(null) }
+      else if (action === 'help') openApp('help')
+      else if (action === 'nextWindow') {
+        // Bring the window at the back to the front, so repeated presses
+        // cycle through every window (minimised ones included)
+        const back = Object.values(ws.windows).sort((a, b) => a.zIndex - b.zIndex)[0]
+        if (back) ws.focusWindow(back.id)
+      }
+      else if (!top) return
+      else if (action === 'snapLeft') ws.snapWindow(top.id, 'left')
+      else if (action === 'snapRight') ws.snapWindow(top.id, 'right')
+      else if (action === 'maximise') ws.maximiseWindow(top.id)
+      else if (action === 'restore') {
+        if (top.maximised || top.snapped) ws.restoreWindow(top.id)
+        else ws.minimiseWindow(top.id)
+      }
+    }
+    const onKeyUp = (e: KeyboardEvent) => {
+      if ((e.key === 'Meta' || e.key === 'OS') && superAlone) { setMenuOpen(o => !o); setActiveTray(null) }
+      superAlone = false
+    }
+    const reset = () => { superAlone = false }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('blur', reset)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('blur', reset)
+    }
+  }, [])
+
+  // Escape closes whichever tray popover is open
+  useEffect(() => {
+    if (!activeTray) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setActiveTray(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [activeTray])
+
   useEffect(() => {
     if (!loggedIn) return
     const t1 = setTimeout(() => addNotification({ type: 'info', title: 'Welcome back, dean.', message: 'DeanOS v2.1.0 loaded successfully.' }), 1200)
@@ -81,7 +124,7 @@ export default function Desktop() {
       {/* Desktop area */}
       <div
         style={{
-          flex: 1, background: WALLPAPERS[wallpaper] ?? WALLPAPERS.aurora,
+          flex: 1, ...wallpaperStyle,
           position: 'relative', overflow: 'hidden',
         }}
         onMouseDown={e => { if (e.target === e.currentTarget) setDesktopCtx(null) }}
@@ -117,7 +160,7 @@ export default function Desktop() {
         {/* Start Menu */}
         {menuOpen && (
           <div ref={menuRef} onClick={e => e.stopPropagation()}>
-            <StartMenu />
+            <StartMenu onClose={returnFocus => { setMenuOpen(false); if (returnFocus) startBtnRef.current?.focus() }} />
           </div>
         )}
 
@@ -133,19 +176,19 @@ export default function Desktop() {
             onClose={() => setDesktopCtx(null)}
             items={[
               {
-                label: 'Change Wallpaper', icon: '🖼️',
+                label: 'Change wallpaper', icon: 'photos',
                 onClick: () => addNotification({ type: 'info', title: 'Wallpaper', message: 'Open Settings to change the wallpaper.' }),
               },
               {
-                label: 'Refresh Desktop', icon: '↺',
+                label: 'Refresh desktop', icon: 'refresh',
                 onClick: () => addNotification({ type: 'success', title: 'Desktop refreshed', message: '' }),
               },
               { label: '', divider: true },
-              { label: 'Lock Screen', icon: '🔒', onClick: lock },
+              { label: 'Lock screen', icon: 'lock', onClick: lock },
               { label: '', divider: true },
-              { label: 'Log Out',      icon: '↩',  onClick: logout,   danger: true },
-              { label: 'Restart',      icon: '↺',  onClick: restart,  danger: false },
-              { label: 'Shut Down',    icon: '⏻',  onClick: shutdown, danger: true },
+              { label: 'Log out',      icon: 'logout', onClick: logout,   danger: true },
+              { label: 'Restart',      icon: 'refresh', onClick: restart,  danger: false },
+              { label: 'Shut down',    icon: 'power', onClick: shutdown, danger: true },
             ]}
           />
         )}
@@ -162,27 +205,33 @@ export default function Desktop() {
       {/* Taskbar */}
       <div
         style={{
-          height: '40px', backgroundColor: 'rgba(10,15,30,0.95)', borderTop: '1px solid #1E2D45',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 8px', backdropFilter: 'blur(8px)', zIndex: 1000, flexShrink: 0,
+          height: '40px', backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-raised)',
+          display: 'flex', alignItems: 'center',
+          padding: '0 6px', zIndex: 1000, flexShrink: 0,
         }}
       >
         {/* Left: Start button */}
         <button
           ref={startBtnRef}
-          onMouseDown={e => { e.stopPropagation(); setMenuOpen(o => !o); setActiveTray(null) }}
+          aria-label="Start menu"
+          aria-expanded={menuOpen}
+          onMouseDown={e => e.stopPropagation()}
+          onClick={() => { setMenuOpen(o => !o); setActiveTray(null) }}
+          className="btn-reset hv-bg"
           style={{
-            backgroundColor: menuOpen ? '#00D4FF' : '#1E2D45', color: menuOpen ? '#0A0F1E' : '#E8F4F8',
-            border: '1px solid #2A3F5F', borderRadius: '6px', padding: '4px 14px',
-            fontFamily: '"JetBrains Mono", monospace', fontSize: '13px', fontWeight: 600,
-            cursor: 'pointer', transition: 'background-color 0.15s, color 0.15s',
+            '--bg': menuOpen ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
+            boxShadow: menuOpen ? 'inset 0 -2px 0 var(--color-blue)' : 'none',
+            borderRadius: 'var(--radius-control)', padding: '0 12px', height: '30px',
+            fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-blue)',
           }}
         >
-          D
+          DeanOS
         </button>
 
+        <TaskbarWindows />
+
         {/* Right: System Tray */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flexShrink: 0 }}>
           <NotificationBell open={activeTray === 'notif'} onToggle={() => toggleTray('notif')} />
           <WeatherWidget open={activeTray === 'weather'} onToggle={() => toggleTray('weather')} />
           <WiFiWidget open={activeTray === 'wifi'} onToggle={() => toggleTray('wifi')} />

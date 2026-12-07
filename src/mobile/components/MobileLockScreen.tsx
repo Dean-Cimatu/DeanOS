@@ -2,8 +2,12 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useMobileStore } from '../store/mobileStore'
 import { useWeather, describeCode } from '../../hooks/useWeather'
+import { PixelIcon } from '../../components/os/PixelIcon'
+import { useWallpaper } from '../../lib/wallpaper'
+import { useSettingsStore } from '../../store/settingsStore'
 
 export const MobileLockScreen = () => {
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const [now, setNow] = useState(new Date())
   const [unlocking, setUnlocking] = useState(false)
   const { data: weather, loading: weatherLoading } = useWeather()
@@ -55,19 +59,6 @@ export const MobileLockScreen = () => {
   return (
     <>
       <style>{`
-        @keyframes aurora1 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          50% { transform: translate(8%, -12%) scale(1.15); }
-        }
-        @keyframes aurora2 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          50% { transform: translate(-10%, 8%) scale(1.2); }
-        }
-        @keyframes aurora3 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          33% { transform: translate(6%, 10%) scale(1.1); }
-          66% { transform: translate(-8%, -6%) scale(1.18); }
-        }
         @keyframes pulse {
           0%, 100% { opacity: 0.4; }
           50% { opacity: 0.15; }
@@ -92,33 +83,17 @@ export const MobileLockScreen = () => {
         onMouseUp={onMouseUp}
       >
         {/* Wallpaper */}
-        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, background: '#0A0F1E' }}>
-          <div style={{
-            position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.6,
-            background: 'radial-gradient(ellipse 70% 60% at 30% 40%, #00D4FF22 0%, transparent 70%)',
-            animation: 'aurora1 12s ease-in-out infinite',
-          }} />
-          <div style={{
-            position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.5,
-            background: 'radial-gradient(ellipse 60% 70% at 75% 60%, #1E2D4588 0%, #00D4FF11 40%, transparent 70%)',
-            animation: 'aurora2 16s ease-in-out infinite',
-          }} />
-          <div style={{
-            position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.4,
-            background: 'radial-gradient(ellipse 80% 50% at 50% 80%, #121929CC 0%, #00D4FF0A 50%, transparent 75%)',
-            animation: 'aurora3 20s ease-in-out infinite',
-          }} />
-        </div>
+        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, ...wallpaperStyle }} />
 
         {/* Overlay */}
-        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, background: 'rgba(0,0,0,0.25)' }} />
+        <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, background: 'color-mix(in srgb, var(--color-shadow) 25%, transparent)' }} />
 
         {/* Top scrim — iOS status bar legibility */}
         <div style={{
           position: 'absolute',
           top: 0, left: 0, right: 0,
           height: '10%',
-          background: 'linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 100%)',
+          background: 'linear-gradient(to bottom, color-mix(in srgb, var(--color-shadow) 50%, transparent) 0%, transparent 100%)',
           pointerEvents: 'none',
           zIndex: 1,
         }} />
@@ -130,20 +105,20 @@ export const MobileLockScreen = () => {
           paddingTop: '15vh',
         }}>
           <span style={{
-            color: 'white',
-            fontSize: '4.5rem',
+            color: 'var(--color-text)',
+            fontSize: 'var(--text-5xl)',
             fontWeight: 100,
-            fontFamily: 'Inter, -apple-system, sans-serif',
+            fontFamily: 'var(--font-ui)',
             letterSpacing: '-0.025em',
             lineHeight: 1,
           }}>
             {timeStr}
           </span>
           <span style={{
-            color: 'rgba(255,255,255,0.7)',
-            fontSize: '1.125rem',
+            color: 'color-mix(in srgb, var(--color-text) 70%, transparent)',
+            fontSize: 'var(--text-xl)',
             marginTop: '8px',
-            fontFamily: 'Inter, -apple-system, sans-serif',
+            fontFamily: 'var(--font-ui)',
           }}>
             {dateStr}
           </span>
@@ -153,13 +128,13 @@ export const MobileLockScreen = () => {
             <div style={{
               marginTop: 16,
               width: 128, height: 28,
-              borderRadius: 9999,
-              background: 'rgba(255,255,255,0.1)',
+              borderRadius: 'var(--radius-round)',
+              background: 'color-mix(in srgb, var(--color-text) 10%, transparent)',
               animation: 'pulse 1.5s ease-in-out infinite',
             }} />
           )}
           {!weatherLoading && weather && (() => {
-            const { label, emoji } = describeCode(weather.current.code)
+            const { label, icon } = describeCode(weather.current.code)
             return (
               <>
                 <motion.div
@@ -171,17 +146,17 @@ export const MobileLockScreen = () => {
                     marginTop: 16,
                   }}
                 >
-                  <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>{emoji}</span>
+                  <PixelIcon name={icon} size={32} />
                   <span style={{
-                    color: 'white', fontSize: '1.5rem', fontWeight: 300,
-                    fontFamily: 'Inter, -apple-system, sans-serif',
+                    color: 'var(--color-text)', fontSize: 'var(--text-2xl)', fontWeight: 300,
+                    fontFamily: 'var(--font-ui)',
                   }}>
                     {weather.current.temp}°C
                   </span>
-                  <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '1.25rem' }}>·</span>
+                  <span style={{ color: 'color-mix(in srgb, var(--color-text) 30%, transparent)', fontSize: 'var(--text-xl)' }}>·</span>
                   <span style={{
-                    color: 'rgba(255,255,255,0.7)', fontSize: '1rem',
-                    fontFamily: 'Inter, -apple-system, sans-serif',
+                    color: 'color-mix(in srgb, var(--color-text) 70%, transparent)', fontSize: 'var(--text-lg)',
+                    fontFamily: 'var(--font-ui)',
                   }}>
                     {label}
                   </span>
@@ -191,12 +166,12 @@ export const MobileLockScreen = () => {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.4 }}
                   style={{
-                    color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem',
-                    fontFamily: 'Inter, -apple-system, sans-serif',
+                    color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', fontSize: 'var(--text-sm)',
+                    fontFamily: 'var(--font-ui)',
                     marginTop: 4,
                   }}
                 >
-                  📍 London, UK
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><PixelIcon name="pin" /> London, UK</span>
                 </motion.span>
               </>
             )
@@ -213,16 +188,16 @@ export const MobileLockScreen = () => {
           <motion.div
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 2, ease: 'easeInOut', repeat: Infinity }}
-            style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1.5rem' }}
+            style={{ color: 'color-mix(in srgb, var(--color-text) 60%, transparent)', fontSize: 'var(--text-2xl)' }}
           >
             ↑
           </motion.div>
           <motion.span
             style={{
-              color: 'rgba(255,255,255,0.5)',
-              fontSize: '0.875rem',
+              color: 'color-mix(in srgb, var(--color-text) 50%, transparent)',
+              fontSize: 'var(--text-md)',
               marginTop: '8px',
-              fontFamily: 'Inter, -apple-system, sans-serif',
+              fontFamily: 'var(--font-ui)',
             }}
             animate={{ opacity: labelVisible ? 1 : 0 }}
             transition={{ duration: 0.6 }}

@@ -1,49 +1,92 @@
 import { useWindowStore } from "../store/windowStore"
 import type { WindowState } from "../store/windowStore"
-import { useRef, useEffect } from 'react'
-import Terminal from './Terminal'
-import BrowserApp from './apps/BrowserApp'
-import Settings from './apps/Settings'
-import FileManager from './apps/FileManager'
-import FileViewer from './apps/FileViewer'
-import MusicPlayer from './apps/MusicPlayer'
-import PhotoViewer from './apps/PhotoViewer'
-import CodeRunner from './apps/CodeRunner'
-import Calculator from './apps/Calculator'
-import GameLibrary from './apps/GameLibrary'
-import PicoRacer from './apps/PicoRacer'
-import RogueSurvivor from './apps/RogueSurvivor'
-import { MobileWeather as WeatherApp } from '../mobile/components/MobileWeather'
+import { useRef, useEffect, useState, lazy, Suspense } from 'react'
 import ResizeHandle from './ResizeHandle'
 import type { ResizeDirection } from './ResizeHandle'
+import { appForWindow } from '../data/appRegistry'
+import { AppIcon } from './os/AppIcon'
+import { PixelIcon } from './os/PixelIcon'
 
 interface WindowProps {
   id: string
   windowData: WindowState
 }
 
+// Apps load the first time one of their windows opens, which keeps the
+// first download small
+const Terminal = lazy(() => import('./Terminal'))
+const BrowserApp = lazy(() => import('./apps/BrowserApp'))
+const Settings = lazy(() => import('./apps/Settings'))
+const FileManager = lazy(() => import('./apps/FileManager'))
+const FileViewer = lazy(() => import('./apps/FileViewer'))
+const MusicPlayer = lazy(() => import('./apps/MusicPlayer'))
+const PhotoViewer = lazy(() => import('./apps/PhotoViewer'))
+const CodeRunner = lazy(() => import('./apps/CodeRunner'))
+const Calculator = lazy(() => import('./apps/Calculator'))
+const GameLibrary = lazy(() => import('./apps/GameLibrary'))
+const PicoRacer = lazy(() => import('./apps/PicoRacer'))
+const RogueSurvivor = lazy(() => import('./apps/RogueSurvivor'))
+const HelpApp = lazy(() => import('./apps/HelpApp'))
+const WeatherApp = lazy(() => import('../mobile/components/MobileWeather').then(m => ({ default: m.MobileWeather })))
+
 const MIN_W = 320
 const MIN_H = 240
 
 const DIRECTIONS: ResizeDirection[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
+type SnapTarget = 'left' | 'right' | 'max' | null
+
 export default function Window({ id, windowData }: WindowProps) {
-  const { closeWindow, focusWindow, moveWindow, minimiseWindow, maximiseWindow, updateWindowSize } = useWindowStore()
+  const { closeWindow, focusWindow, moveWindow, minimiseWindow, maximiseWindow, updateWindowSize, snapWindow, restoreWindow, rememberWindow } = useWindowStore()
+
+  // The focused window is the one on top. It gets the blue edge.
+  const isActive = useWindowStore(s =>
+    windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => !w.minimised).map(w => w.zIndex)))
+  const app = appForWindow(id)
+  const iconId = app?.iconId ?? id.split('-')[0]
 
   const isDragging = useRef(false)
   const dragStart = useRef({ mouseX: 0, mouseY: 0, winX: 0, winY: 0 })
+  // Where the window will land if dropped now: a screen half, or maximised
+  const [snapPreview, setSnapPreview] = useState<SnapTarget>(null)
+  const snapTarget = useRef<SnapTarget>(null)
 
   const handleTitleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) return
     isDragging.current = true
-    dragStart.current = { mouseX: e.clientX, mouseY: e.clientY, winX: windowData.x, winY: windowData.y }
+    let winX = windowData.x
+    const winY = windowData.y
+    // Dragging a maximised or snapped window first returns it to its normal
+    // size, keeping the same spot of the title bar under the cursor
+    if (windowData.maximised || windowData.snapped) {
+      const ratio = (e.clientX - windowData.x) / windowData.width
+      winX = Math.round(e.clientX - ratio * windowData.preMaxWidth)
+      restoreWindow(id)
+      moveWindow(id, winX, winY)
+    }
+    dragStart.current = { mouseX: e.clientX, mouseY: e.clientY, winX, winY }
   }
 
   useEffect(() => {
     const onMove = (e: globalThis.MouseEvent) => {
       if (!isDragging.current) return
-      moveWindow(id, dragStart.current.winX + (e.clientX - dragStart.current.mouseX), dragStart.current.winY + (e.clientY - dragStart.current.mouseY))
+      moveWindow(id, dragStart.current.winX + (e.clientX - dragStart.current.mouseX), Math.max(0, dragStart.current.winY + (e.clientY - dragStart.current.mouseY)))
+      const target: SnapTarget = e.clientY <= 2 ? 'max'
+        : e.clientX <= 4 ? 'left'
+        : e.clientX >= window.innerWidth - 5 ? 'right'
+        : null
+      if (target !== snapTarget.current) { snapTarget.current = target; setSnapPreview(target) }
     }
-    const onUp = () => { isDragging.current = false }
+    const onUp = () => {
+      if (!isDragging.current) return
+      isDragging.current = false
+      const target = snapTarget.current
+      snapTarget.current = null
+      setSnapPreview(null)
+      if (target === 'max') maximiseWindow(id)
+      else if (target) snapWindow(id, target)
+      else rememberWindow(id)
+    }
     document.addEventListener('mousemove', onMove)
     document.addEventListener('mouseup', onUp)
     return () => { document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp) }
@@ -84,6 +127,7 @@ export default function Window({ id, windowData }: WindowProps) {
     const onMouseUp = () => {
       document.removeEventListener('mousemove', onMouseMove)
       document.removeEventListener('mouseup', onMouseUp)
+      rememberWindow(id)
     }
 
     document.addEventListener('mousemove', onMouseMove)
@@ -91,6 +135,17 @@ export default function Window({ id, windowData }: WindowProps) {
   }
 
   return (
+    <>
+    {snapPreview && (
+      <div aria-hidden style={{
+        position: 'fixed', top: 0, bottom: 40, zIndex: windowData.zIndex,
+        left: snapPreview === 'right' ? '50%' : 0,
+        right: snapPreview === 'left' ? '50%' : 0,
+        background: 'color-mix(in srgb, var(--color-blue) 12%, transparent)',
+        outline: '2px solid var(--color-blue)', outlineOffset: '-6px',
+        borderRadius: 'var(--radius-window)', pointerEvents: 'none',
+      }} />
+    )}
     <div
       onMouseDown={() => focusWindow(id)}
       style={{
@@ -98,55 +153,45 @@ export default function Window({ id, windowData }: WindowProps) {
         left: windowData.x, top: windowData.y,
         width: windowData.width, height: windowData.height,
         zIndex: windowData.zIndex,
-        borderRadius: windowData.maximised ? '0' : '10px',
+        borderRadius: windowData.maximised || windowData.snapped ? '0' : 'var(--radius-window)',
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
-        boxShadow: '0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06)',
+        boxShadow: isActive
+          ? 'var(--shadow-window), 0 0 0 1px var(--color-blue)'
+          : 'var(--shadow-menu), 0 0 0 1px var(--color-raised)',
       }}
     >
       {/* Resize handles — hidden when maximised */}
-      {!windowData.maximised && DIRECTIONS.map(dir => (
+      {!windowData.maximised && !windowData.snapped && DIRECTIONS.map(dir => (
         <ResizeHandle key={dir} direction={dir} onResizeStart={handleResizeStart} />
       ))}
 
       {/* Titlebar */}
       <div
         onMouseDown={handleTitleMouseDown}
+        onDoubleClick={() => maximiseWindow(id)}
         style={{
-          position: 'relative', height: '38px', flexShrink: 0,
-          backgroundColor: '#1A2744', borderBottom: '1px solid #2A3F5F',
-          display: 'flex', alignItems: 'center',
-          padding: '0 12px', userSelect: 'none', cursor: 'default',
+          height: '36px', flexShrink: 0,
+          backgroundColor: 'var(--color-raised)',
+          display: 'flex', alignItems: 'center', gap: '8px',
+          padding: '0 4px 0 10px', userSelect: 'none', cursor: 'default',
         }}
       >
-        {/* Traffic lights */}
-        <div style={{ display: 'flex', gap: '8px', zIndex: 1 }} onMouseDown={e => e.stopPropagation()}>
-          <button
-            onClick={() => closeWindow(id)}
-            onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FF5F57', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
-          />
-          <button
-            onClick={() => minimiseWindow(id)}
-            onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FEBC2E', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
-          />
-          <button
-            onClick={() => maximiseWindow(id)}
-            onMouseDown={e => e.stopPropagation()}
-            style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#28C840', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
-          />
-        </div>
-
-        {/* Centered title */}
-        <div style={{
-          position: 'absolute', left: 0, right: 0, top: 0, bottom: 0,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          pointerEvents: 'none',
+        <AppIcon iconId={iconId} size={16} />
+        <h2 style={{
+          flex: 1, minWidth: 0, margin: 0,
+          color: isActive ? 'var(--color-text)' : 'var(--color-muted)',
+          fontSize: 'var(--text-base)', fontWeight: 600, fontFamily: 'var(--font-ui)',
+          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
         }}>
-          <span style={{ color: '#8899AA', fontSize: '12px', fontFamily: '"JetBrains Mono", monospace', fontWeight: 500 }}>
-            {windowData.title}
-          </span>
+          {windowData.title}
+        </h2>
+
+        {/* Window controls. stopPropagation keeps a click from starting a drag. */}
+        <div style={{ display: 'flex', gap: '2px' }} onMouseDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
+          <WindowButton label="Minimise" icon="minimise" onClick={() => minimiseWindow(id)} />
+          <WindowButton label={windowData.maximised ? 'Restore' : 'Maximise'} icon="maximise" onClick={() => maximiseWindow(id)} />
+          <WindowButton label="Close" icon="close" danger onClick={() => closeWindow(id)} />
         </div>
       </div>
 
@@ -154,24 +199,25 @@ export default function Window({ id, windowData }: WindowProps) {
       <div style={{
         flex: 1, overflow: 'hidden',
         backgroundColor:
-          id.startsWith('browser')     ? '#121929' :
-          id.startsWith('terminal')    ? '#0A0F1E' :
-          id.startsWith('settings')    ? '#0D1828' :
-          id.startsWith('files')       ? '#0D1828' :
-          id.startsWith('fileviewer')  ? '#0D1828' :
-          id.startsWith('music')       ? '#0A0F1E' :
-          id.startsWith('photos')      ? '#0A0F1E' :
-          id.startsWith('coderunner')   ? '#0A0F1E' :
-          id.startsWith('calculator')    ? '#0A0F1E' :
-          id.startsWith('weather')       ? '#0a1628' :
-          id.startsWith('gamelibrary')   ? '#0D1828' :
-          id.startsWith('picoracer')     ? '#0A0F1E' :
-          id.startsWith('roguesurvivor') ? '#0A0F1E' :
-          'white',
+          id.startsWith('browser')     ? 'var(--color-surface)' :
+          id.startsWith('terminal')    ? 'var(--color-bg)' :
+          id.startsWith('settings')    ? 'var(--color-surface)' :
+          id.startsWith('files')       ? 'var(--color-surface)' :
+          id.startsWith('fileviewer')  ? 'var(--color-surface)' :
+          id.startsWith('music')       ? 'var(--color-bg)' :
+          id.startsWith('photos')      ? 'var(--color-bg)' :
+          id.startsWith('coderunner')   ? 'var(--color-bg)' :
+          id.startsWith('calculator')    ? 'var(--color-bg)' :
+          id.startsWith('weather')       ? 'var(--color-surface)' :
+          id.startsWith('gamelibrary')   ? 'var(--color-surface)' :
+          id.startsWith('picoracer')     ? 'var(--color-bg)' :
+          id.startsWith('roguesurvivor') ? 'var(--color-bg)' :
+          'var(--color-surface)',
         display: 'flex',
       }}>
+        <Suspense fallback={<AppLoading />}>
         {id.startsWith('terminal')    && <Terminal />}
-        {id.startsWith('browser')     && <BrowserApp initialPage={windowData.initialPage} />}
+        {id.startsWith('browser')     && <BrowserApp initialUrl={windowData.initialPage} />}
         {id.startsWith('settings')    && <Settings />}
         {id.startsWith('files')       && <FileManager />}
         {id.startsWith('fileviewer')  && <FileViewer filename={windowData.initialPage ?? ''} />}
@@ -183,7 +229,40 @@ export default function Window({ id, windowData }: WindowProps) {
         {id.startsWith('gamelibrary')   && <GameLibrary />}
         {id.startsWith('picoracer')     && <PicoRacer />}
         {id.startsWith('roguesurvivor') && <RogueSurvivor />}
+        {id.startsWith('help')          && <HelpApp />}
+        </Suspense>
       </div>
+    </div>
+    </>
+  )
+}
+
+function WindowButton({ label, icon, danger = false, onClick }: {
+  label: string; icon: string; danger?: boolean; onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="btn-reset hv-bg hv-fg"
+      style={{
+        '--bg': 'transparent', '--bg-hover': danger ? 'var(--color-red)' : 'var(--color-surface)',
+        '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+        width: 32, height: 28, borderRadius: 'var(--radius-control)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}
+    >
+      <PixelIcon name={icon} />
+    </button>
+  )
+}
+
+function AppLoading() {
+  return (
+    <div role="status" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)', fontSize: 'var(--text-md)' }}>
+      Loading…
     </div>
   )
 }

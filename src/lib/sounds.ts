@@ -16,7 +16,9 @@ export function unlockAudio() {
   try {
     const c = getCtx()
     if (c.state === 'suspended') c.resume()
-  } catch {}
+  } catch {
+    // No Web Audio support: stay silent rather than crash
+  }
 }
 
 function tone(
@@ -41,7 +43,9 @@ function tone(
     gain.gain.exponentialRampToValueAtTime(0.0001, t + duration / 1000)
     osc.start(t)
     osc.stop(t + duration / 1000 + 0.05)
-  } catch {}
+  } catch {
+    // No Web Audio support: stay silent rather than crash
+  }
 }
 
 // ── Individual sounds ──────────────────────────────────────────────────────

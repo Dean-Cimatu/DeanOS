@@ -1,38 +1,18 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
-import { useClickOutside } from '../../../hooks/useClickOutside'
+import { PixelIcon } from '../PixelIcon'
 
-function VolumeIcon({ volume, muted, color = '#E8F4F8' }: { volume: number; muted: boolean; color?: string }) {
-  if (muted || volume === 0) {
-    return (
-      <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-        <path d="M1 4.5H3.5L7 2V12L3.5 9.5H1V4.5Z" fill={color} />
-        <line x1="10" y1="4.5" x2="14" y2="8.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="14" y1="4.5" x2="10" y2="8.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    )
-  }
-  if (volume < 50) {
-    return (
-      <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-        <path d="M1 4.5H3.5L7 2V12L3.5 9.5H1V4.5Z" fill={color} />
-        <path d="M9.5 5A2.5 2.5 0 0 1 9.5 9" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    )
-  }
+function VolumeIcon({ volume, muted, color = 'var(--color-text)' }: { volume: number; muted: boolean; color?: string }) {
   return (
-    <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-      <path d="M1 4.5H3.5L7 2V12L3.5 9.5H1V4.5Z" fill={color} />
-      <path d="M9.5 5A2.5 2.5 0 0 1 9.5 9" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M11.5 3A5.5 5.5 0 0 1 11.5 11" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <span style={{ color, display: 'flex' }}>
+      <PixelIcon name={muted || volume === 0 ? 'mute' : 'volume'} />
+    </span>
   )
 }
 
-function VolumePopover({ onClose }: { onClose: () => void }) {
+function VolumePopover() {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
   const volume = useSystemStore(s => s.volume)
   const isMuted = useSystemStore(s => s.isMuted)
   const setVolume = useSystemStore(s => s.setVolume)
@@ -48,37 +28,37 @@ function VolumePopover({ onClose }: { onClose: () => void }) {
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', bottom: '44px', right: 0, width: '200px',
-        backgroundColor: '#1E2D45', border: '1px solid #2A3F5F', borderRadius: '12px',
-        padding: '16px', boxShadow: '0 25px 50px rgba(0,0,0,0.6)', zIndex: 9999,
-        fontFamily: '"JetBrains Mono", monospace',
+        backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
+        padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
+        fontFamily: 'var(--font-ui)',
       }}
     >
-      <div style={{ color: '#E8F4F8', fontSize: '13px', fontWeight: 700, marginBottom: '14px' }}>Volume</div>
+      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '14px' }}>Volume</div>
 
       {/* Volume display */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
         <VolumeIcon volume={volume} muted={isMuted} />
-        <span style={{ color: '#E8F4F8', fontSize: '12px', minWidth: '32px' }}>{isMuted ? 'Muted' : `${volume}%`}</span>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', minWidth: '32px' }}>{isMuted ? 'Muted' : `${volume}%`}</span>
       </div>
 
       {/* Slider */}
       <input
         type="range" min={0} max={100} value={isMuted ? 0 : volume}
         onChange={e => { if (isMuted) toggleMute(); setVolume(Number(e.target.value)) }}
-        style={{ width: '100%', accentColor: '#00D4FF', marginBottom: '12px', cursor: 'pointer' }}
+        style={{ width: '100%', accentColor: 'var(--color-blue)', marginBottom: '12px', cursor: 'pointer' }}
       />
 
       {/* Mute toggle */}
       <button
         onClick={toggleMute}
+        className="hv-bd"
         style={{
-          width: '100%', padding: '6px', borderRadius: '6px', border: '1px solid #2A3F5F',
-          backgroundColor: isMuted ? '#00D4FF22' : 'transparent',
-          color: isMuted ? '#00D4FF' : '#8899AA', fontSize: '11px', cursor: 'pointer',
-          fontFamily: '"JetBrains Mono", monospace', transition: 'all 0.15s',
+          '--bd': 'var(--color-raised)', '--bd-hover': isMuted ? 'var(--color-raised)' : 'var(--color-blue)',
+          width: '100%', padding: '6px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid',
+          backgroundColor: isMuted ? 'color-mix(in srgb, var(--color-blue) 13%, transparent)' : 'transparent',
+          color: isMuted ? 'var(--color-blue)' : 'var(--color-muted)', fontSize: 'var(--text-xs)', cursor: 'pointer',
+          fontFamily: 'var(--font-ui)', transition: 'all var(--duration-fast)',
         }}
-        onMouseEnter={e => { if (!isMuted) e.currentTarget.style.borderColor = '#00D4FF' }}
-        onMouseLeave={e => { if (!isMuted) e.currentTarget.style.borderColor = '#2A3F5F' }}
       >
         {isMuted ? 'Unmute' : 'Mute'}
       </button>
@@ -90,7 +70,6 @@ export function VolumeWidget({ open, onToggle }: { open: boolean; onToggle: () =
   const volume = useSystemStore(s => s.volume)
   const isMuted = useSystemStore(s => s.isMuted)
   const setVolume = useSystemStore(s => s.setVolume)
-  const [hovered, setHovered] = useState(false)
 
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault()
@@ -102,22 +81,24 @@ export function VolumeWidget({ open, onToggle }: { open: boolean; onToggle: () =
     <div
       style={{ position: 'relative' }}
       onMouseDown={e => e.stopPropagation()}
-      onClick={e => { e.stopPropagation(); onToggle() }}
       onWheel={handleWheel}
     >
-      <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+      <button
+        type="button"
+        aria-label="Volume"
+        aria-expanded={open}
+        onClick={e => { e.stopPropagation(); onToggle() }}
+        className="btn-reset hv-bg"
         style={{
-          display: 'flex', alignItems: 'center', padding: '3px 7px', borderRadius: '5px',
+          display: 'flex', alignItems: 'center', padding: '3px 7px', borderRadius: 'var(--radius-control)',
           cursor: 'pointer', height: '30px',
-          backgroundColor: open || hovered ? '#1E2D45' : 'transparent', transition: 'background-color 0.12s',
+          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
         }}
       >
         <VolumeIcon volume={volume} muted={isMuted} />
-      </div>
+      </button>
       <AnimatePresence>
-        {open && <VolumePopover onClose={onToggle} />}
+        {open && <VolumePopover />}
       </AnimatePresence>
     </div>
   )

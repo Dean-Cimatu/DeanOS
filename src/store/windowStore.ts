@@ -1,117 +1,136 @@
-import { create } from "zustand"
+import { create } from 'zustand'
+import { persist, createJSONStorage } from 'zustand/middleware'
+import { safeStorage } from '../lib/storage'
+import { appForWindow } from '../data/appRegistry'
 
-export type WindowState ={
-    id: string
-    title: string
-    x: number
-    y: number
-    width: number
-    height: number
-    zIndex: number
-    minimised: boolean
-    maximised: boolean
-    preMaxX: number,
-    preMaxY: number,
-    preMaxWidth: number,
-    preMaxHeight: number,
-    initialPage?: string
-}
-type StoreType ={
-    windows: Record<string, WindowState>
-    nextZIndex: number
-    openWindow (window : WindowState): void
-    closeWindow (id: string): void
-    focusWindow(id: string): void
-    moveWindow(id: string, x: number, y: number): void
-    updateWindowSize(id: string, width: number, height: number): void
-    minimiseWindow(id: string): void
-    maximiseWindow(id: string):void
+export type WindowState = {
+  id: string
+  title: string
+  x: number
+  y: number
+  width: number
+  height: number
+  zIndex: number
+  minimised: boolean
+  maximised: boolean
+  /** Snapped to the left or right half of the screen */
+  snapped?: 'left' | 'right'
+  /** Where the window goes back to when un-maximised or un-snapped */
+  preMaxX: number
+  preMaxY: number
+  preMaxWidth: number
+  preMaxHeight: number
+  /** Browser: the URL to open. File viewer: the filename. */
+  initialPage?: string
 }
 
-export const useWindowStore = create<StoreType>((set) => ({
-    windows: {} as Record<string, WindowState>,
-    nextZIndex: 1,
+export type Geometry = { x: number; y: number; width: number; height: number }
 
-    openWindow: (window) => set((state) => ({
-        windows: { ...state.windows, [window.id]: { ...window, zIndex: state.nextZIndex } },
-        nextZIndex: state.nextZIndex + 1,
-    })),
-    closeWindow: (id) => set((state) => {
-        const { [id]: _, ...rest } = state.windows
-            return { windows: rest }
-    }),
-    focusWindow: (id) => set((state) => ({
-        windows: {
-            ...state.windows,
-            [id]: { ...state.windows[id], zIndex: state.nextZIndex }
-        },
-        nextZIndex: state.nextZIndex + 1
-    })),
-    moveWindow: (id, x, y) => set((state) => ({
-        windows: {
-            ...state.windows,
-            [id]: { ...state.windows[id],x, y },
-        },
-    })),
-    updateWindowSize: (id, width, height) => set((state) => ({
-        windows: {
-            ...state.windows,
-            [id]: { ...state.windows[id], width, height },
-        },
-    })),
-    minimiseWindow: (id) => set((state) => ({
-        windows: {
-            ...state.windows,
-            [id]: {...state.windows[id], minimised: !state.windows[id].minimised,}
-        }
-    })),
-    maximiseWindow: (id) => set((state) => {
-    const isCurrentlyMaximised = state.windows[id].maximised
-    const preMaxX = state.windows[id].x
-    const preMaxY = state.windows[id].y
-    const preMaxWidth = state.windows[id].width
-    const preMaxHeight = state.windows[id].height
-    
-    let newX, newY, newWidth, newHeight, newPreMaxX, newPreMaxY, newPreMaxWidth, newPreMaxHeight
-    
-    if (isCurrentlyMaximised) {
-        // Unmaximize — restore from preMax
-        newX = state.windows[id].preMaxX
-        newY = state.windows[id].preMaxY
-        newWidth = state.windows[id].preMaxWidth
-        newHeight = state.windows[id].preMaxHeight
-        newPreMaxX = preMaxX
-        newPreMaxY = preMaxY
-        newPreMaxWidth = preMaxWidth
-        newPreMaxHeight = preMaxHeight
-    } else {
-        // Maximize — save current and expand
-        newX = 0
-        newY = 0
-        newWidth = window.innerWidth
-        newHeight = window.innerHeight - 40
-        newPreMaxX = preMaxX
-        newPreMaxY = preMaxY
-        newPreMaxWidth = preMaxWidth
-        newPreMaxHeight = preMaxHeight
+type StoreType = {
+  windows: Record<string, WindowState>
+  nextZIndex: number
+  /** Last free-floating position and size of each app, kept across reloads */
+  remembered: Record<string, Geometry>
+  openWindow(window: WindowState): void
+  closeWindow(id: string): void
+  focusWindow(id: string): void
+  moveWindow(id: string, x: number, y: number): void
+  updateWindowSize(id: string, width: number, height: number): void
+  minimiseWindow(id: string): void
+  maximiseWindow(id: string): void
+  snapWindow(id: string, side: 'left' | 'right'): void
+  /** Back to the free-floating size, if maximised or snapped */
+  restoreWindow(id: string): void
+  /** Save a window's position for next time (after a drag or resize) */
+  rememberWindow(id: string): void
+}
+
+const TASKBAR_H = 40
+
+const isTiled = (w: WindowState) => w.maximised || !!w.snapped
+
+/** The window's free-floating geometry, even while maximised or snapped. */
+const floating = (w: WindowState): Geometry =>
+  isTiled(w)
+    ? { x: w.preMaxX, y: w.preMaxY, width: w.preMaxWidth, height: w.preMaxHeight }
+    : { x: w.x, y: w.y, width: w.width, height: w.height }
+
+const update = (state: StoreType, id: string, patch: Partial<WindowState>) =>
+  state.windows[id] ? { windows: { ...state.windows, [id]: { ...state.windows[id], ...patch } } } : {}
+
+const remember = (state: StoreType, id: string) => {
+  const w = state.windows[id]
+  const app = appForWindow(id)
+  return w && app ? { remembered: { ...state.remembered, [app.id]: floating(w) } } : {}
+}
+
+export const useWindowStore = create<StoreType>()(persist((set) => ({
+  windows: {},
+  nextZIndex: 1,
+  remembered: {},
+
+  openWindow: (window) => set((state) => ({
+    windows: { ...state.windows, [window.id]: { ...window, zIndex: state.nextZIndex } },
+    nextZIndex: state.nextZIndex + 1,
+  })),
+
+  closeWindow: (id) => set((state) => {
+    const rest = { ...state.windows }
+    delete rest[id]
+    return { ...remember(state, id), windows: rest }
+  }),
+
+  // Focusing also restores a minimised window, otherwise it could never come back
+  focusWindow: (id) => set((state) => ({
+    ...update(state, id, { zIndex: state.nextZIndex, minimised: false }),
+    nextZIndex: state.nextZIndex + 1,
+  })),
+
+  moveWindow: (id, x, y) => set((state) => update(state, id, { x, y })),
+
+  updateWindowSize: (id, width, height) => set((state) => update(state, id, { width, height })),
+
+  minimiseWindow: (id) => set((state) => update(state, id, { minimised: !state.windows[id]?.minimised })),
+
+  maximiseWindow: (id) => set((state) => {
+    const w = state.windows[id]
+    if (!w) return {}
+    if (w.maximised) {
+      return update(state, id, { maximised: false, snapped: undefined, ...floating(w) })
     }
-    
-    return {
-        windows: {
-            ...state.windows,
-            [id]: {
-                ...state.windows[id],
-                maximised: !isCurrentlyMaximised,
-                x: newX,
-                y: newY,
-                width: newWidth,
-                height: newHeight,
-                preMaxX: newPreMaxX,
-                preMaxY: newPreMaxY,
-                preMaxWidth: newPreMaxWidth,
-                preMaxHeight: newPreMaxHeight,
-            }
-        }
-    }
-})
+    const f = floating(w)
+    return update(state, id, {
+      maximised: true, snapped: undefined,
+      x: 0, y: 0, width: window.innerWidth, height: window.innerHeight - TASKBAR_H,
+      preMaxX: f.x, preMaxY: f.y, preMaxWidth: f.width, preMaxHeight: f.height,
+    })
+  }),
+
+  snapWindow: (id, side) => set((state) => {
+    const w = state.windows[id]
+    if (!w) return {}
+    const f = floating(w)
+    const half = Math.floor(window.innerWidth / 2)
+    return update(state, id, {
+      maximised: false, snapped: side,
+      x: side === 'left' ? 0 : half, y: 0,
+      width: side === 'left' ? half : window.innerWidth - half,
+      height: window.innerHeight - TASKBAR_H,
+      preMaxX: f.x, preMaxY: f.y, preMaxWidth: f.width, preMaxHeight: f.height,
+    })
+  }),
+
+  restoreWindow: (id) => set((state) => {
+    const w = state.windows[id]
+    if (!w || !isTiled(w)) return {}
+    return update(state, id, { maximised: false, snapped: undefined, ...floating(w) })
+  }),
+
+  rememberWindow: (id) => set((state) => remember(state, id)),
+}), {
+  name: 'deanos-windows',
+  storage: createJSONStorage(() => safeStorage),
+  // Only window positions persist. Open windows reset on reload, because
+  // a reload replays the boot and login anyway.
+  partialize: (state) => ({ remembered: state.remembered }),
 }))
