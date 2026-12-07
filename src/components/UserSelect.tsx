@@ -6,9 +6,9 @@ import { Icon } from './os/Icon'
 
 const PASSWORD = 'password'
 
-const USERS: { id: Profile; name: string; detail: string; initials: string }[] = [
-  { id: 'dean', name: 'Dean Cimatu', detail: 'Riced setup, password needed', initials: 'DC' },
-  { id: 'guest', name: 'Guest', detail: 'Just look around, no password', initials: 'G' },
+const USERS: { id: Profile; name: string; initials: string }[] = [
+  { id: 'dean', name: 'Dean Cimatu', initials: 'DC' },
+  { id: 'guest', name: 'Guest', initials: 'G' },
 ]
 
 function useClock() {
@@ -198,7 +198,6 @@ export default function UserSelect() {
                     <Avatar initials={u.initials} size={44} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'block', fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{u.name}</span>
-                      <span style={{ display: 'block', fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: 2 }}>{u.detail}</span>
                     </span>
                     <span style={{ color: 'var(--color-muted)', display: 'flex' }}><Icon name="forward" /></span>
                   </button>
@@ -226,7 +225,7 @@ export default function UserSelect() {
                 type="password"
                 placeholder="Password"
                 aria-label="Password for Dean Cimatu"
-                aria-describedby="login-hint"
+                aria-describedby={attempts > 0 ? 'login-hint' : undefined}
                 aria-invalid={error}
                 autoFocus
                 readOnly={autoTyping}
@@ -261,10 +260,10 @@ export default function UserSelect() {
               </button>
             </div>
 
-            {/* The hint is always on show; errors and status appear on the line below */}
-            <div id="login-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
+            {/* The hint only appears once a password has been wrong */}
+            {attempts > 0 && <div id="login-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
               Hint: the password is <span style={{ color: 'var(--color-text)' }}>password</span>
-            </div>
+            </div>}
             <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)' }}>
               {!autoTyping && error && <span style={{ color: 'var(--color-red)' }}>Incorrect password.</span>}
               {!autoTyping && !error && capsLock && <span style={{ color: 'var(--color-yellow)' }}>Caps Lock is on.</span>}

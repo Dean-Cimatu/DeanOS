@@ -10,7 +10,7 @@ It has two profiles, chosen on a user-select screen after boot:
   so any visitor feels at home straight away.
 - **Dean**: Dean's own riced setup. A tiling-window-manager look
   (Hyprland/i3 style) in the Gruvbox palette, with Dean's photos as
-  wallpapers. Password-protected, with the password hint on show.
+  wallpapers. Password-protected; the hint appears after a wrong attempt.
 
 Fun comes from what DeanOS does (features, easter eggs, games), not from
 colour. Personal touches come from Dean's real photos.
@@ -23,8 +23,9 @@ https://os.deancimatu.com.
 - Same overall flow as today: boot sequence, user select, desktop, start
   menu (or launcher), windows, bar/tray, apps.
 - The boot sequence always plays in full. It is part of the experience.
-- The login screen becomes a user-select screen: Guest (no password) and
-  Dean (password, with its hint visible).
+- The login screen is a user-select screen: Guest (no password) and Dean
+  (password). No hand-holding: no descriptions under the users, and the
+  password hint only appears after a wrong attempt.
 - Both profiles run the same apps. A profile restyles the whole system:
   shell, bar, notifications and every app, cohesively. No app may keep a
   look of its own.
