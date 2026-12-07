@@ -63,3 +63,15 @@ Conventions added in Phase 2:
   focus ring goes round the whole field.
 - Status colours mean something: `statusColor(type)` for notifications;
   never use red, yellow, green or blue as decoration.
+
+## Phase 3 result (Browser app)
+- Browser loads `HOME_URL` from `src/config.ts` in a sandboxed iframe, with
+  back, forward, reload, home, address bar, bookmarks and "Open in new tab".
+- deancimatu.com sends no framing headers, but until the domains move it
+  serves DeanOS, so the home page shows DeanOS inside itself.
+- Blocked frames can't be detected (they still fire `load`), so
+  `FRAME_BLOCKED_HOSTS` lists hosts whose headers were checked; they go
+  straight to the fallback. Unknown sites time out to it after 8 seconds.
+- Old portfolio pages deleted; no file imports them. Main chunk 607 KB.
+- Phase 6 must replace the stale "CV is live, open Browser -> CV"
+  notification in Desktop.tsx (Phase 5 rewrites those notifications).
