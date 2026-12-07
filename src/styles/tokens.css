@@ -4,9 +4,8 @@
  * hard-code a value. See docs/BRIEF.md for what each token is for.
  */
 
-/* Calm is the base; naming it lets a preview card show Calm inside another theme */
-:root,
-[data-theme="calm"] {
+/* The neutral base: boot and the user-select screen use it */
+:root {
   /* Surfaces: depth comes from stepping bg -> surface -> raised */
   --color-bg: #22212B;
   --color-surface: #2D2C38;
@@ -21,6 +20,10 @@
   --color-yellow: #F5C542;  /* warnings */
   --color-green: #00FF88;   /* success (the boot's neon green) */
   --color-blue: #00D4FF;    /* focus ring, selection, active window, logo (the boot's cyan) */
+
+  /* Desktop icon labels sit on the wallpaper, so they stay white with a
+     shadow in every profile, like on real desktops */
+  --color-on-wallpaper: #FFFFFF;
 
   /* Darkest value, only used as the base for shadows and scrims */
   --color-shadow: #0E0D12;
@@ -101,66 +104,78 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* ── Themes ────────────────────────────────────────────────────────────
-   Each theme only swaps values; every component already reads tokens.
-   Status colours keep their single jobs in every theme. */
+/* ── Profiles ──────────────────────────────────────────────────────────
+   Picking a user sets data-theme on <html>. Before anyone is picked (boot
+   and the user-select screen) the neutral base above applies, like a real
+   login manager. Status colours keep their single jobs in both profiles;
+   --color-blue is the profile's accent. */
 
-/* Synthwave: a purple night with a sunset horizon and neon tiles */
-[data-theme="synthwave"] {
-  --color-bg: #1B1030;
-  --color-surface: #261744;
-  --color-raised: #36225C;
-  --color-text: #F7F0FF;
-  --color-muted: #BBA9DD;
-  --color-red: #FF4D6D;
-  --color-yellow: #FFD23F;
-  --color-green: #3DFFA2;
-  --color-blue: #00E5FF;
-  --color-shadow: #0B0614;
+/* Guest: GNOME, light and friendly. Values from GNOME's libadwaita
+   stylesheet (light), e.g. window #fafafb, accent blue_3 #3584e4. */
+[data-theme="guest"] {
+  --color-bg: #FAFAFB;
+  --color-surface: #FFFFFF;
+  --color-raised: #EBEBED;
+  --color-text: rgb(0 0 6 / 80%);
+  --color-muted: #77767B;
+  --color-red: #E01B24;
+  --color-yellow: #E5A50A;
+  --color-green: #2EC27E;
+  --color-blue: #3584E4;
+  --color-shadow: #1D1D20;
 
-  --tile-a: #00B8D9; --tile-a-ink: #FFFFFF;
-  --tile-b: #FF9F1C; --tile-b-ink: #2A1200;
-  --tile-c: #8B5CF6; --tile-c-ink: #FFFFFF;
-  --tile-d: #FF3FA4; --tile-d-ink: #FFFFFF;
-  --tile-e: #2ED47A; --tile-e-ink: #062414;
-  --tile-f: #3B82F6; --tile-f-ink: #FFFFFF;
-  --folder: #FF9F1C;
+  /* Light surfaces need softer shadows than the dark profiles */
+  --shadow-control: 0 1px 2px rgb(0 0 6 / 10%);
+  --shadow-menu: 0 1px 3px rgb(0 0 6 / 12%), 0 8px 24px rgb(0 0 6 / 12%);
+  --shadow-window: 0 2px 6px rgb(0 0 6 / 12%), 0 16px 40px rgb(0 0 6 / 14%);
+  --scrim: rgb(0 0 6 / 30%);
 
-  --wall-0: #0B0614;
-  --wall-1: #2A0E52;
-  --wall-2: #6B1A7E;
-  --wall-3: #E0457B;
-  --wall-4: #FFB86B;
-  --wall-dot: #36225C;
+  /* libadwaita palette: blue_3, yellow_4, purple_3, orange_3, green_4, dark_2 */
+  --tile-a: #3584E4; --tile-a-ink: #FFFFFF;
+  --tile-b: #F5C211; --tile-b-ink: #241F31;
+  --tile-c: #9141AC; --tile-c-ink: #FFFFFF;
+  --tile-d: #FF7800; --tile-d-ink: #FFFFFF;
+  --tile-e: #2EC27E; --tile-e-ink: #FFFFFF;
+  --tile-f: #5E5C64; --tile-f-ink: #FFFFFF;
+  --folder: #62A0EA;
+
+  --wall-0: #1A5FB4;
+  --wall-1: #3584E4;
+  --wall-2: #62A0EA;
+  --wall-3: #99C1F1;
+  --wall-4: #DEDDDA;
+  --wall-dot: #EBEBED;
 }
 
-/* Arcade: a midnight-blue cabinet with the console's four face-button colours */
-[data-theme="arcade"] {
-  --color-bg: #0E1220;
-  --color-surface: #171D33;
-  --color-raised: #242C4B;
-  --color-text: #F2F5FF;
-  --color-muted: #A6B0D3;
-  --color-red: #FF3B5C;
-  --color-yellow: #FFC800;
-  --color-green: #2BE07A;
-  --color-blue: #33C7FF;
-  --color-shadow: #05070E;
+/* Dean: a riced setup in Gruvbox. Values from morhetz/gruvbox (dark):
+   bg dark0_hard, surface dark0, raised dark1, accent bright_yellow. */
+[data-theme="dean"] {
+  --color-bg: #1D2021;
+  --color-surface: #282828;
+  --color-raised: #3C3836;
+  --color-text: #EBDBB2;
+  --color-muted: #A89984;
+  --color-red: #FB4934;
+  --color-yellow: #FE8019;
+  --color-green: #B8BB26;
+  --color-blue: #FABD2F;
+  --color-shadow: #0E0F0F;
 
-  --tile-a: #2F6BFF; --tile-a-ink: #FFFFFF;
-  --tile-b: #FFC800; --tile-b-ink: #231A00;
-  --tile-c: #FF3B5C; --tile-c-ink: #FFFFFF;
-  --tile-d: #2BE07A; --tile-d-ink: #042214;
-  --tile-e: #A855F7; --tile-e-ink: #FFFFFF;
-  --tile-f: #FF8A00; --tile-f-ink: #241000;
-  --folder: #FFC800;
+  /* Gruvbox brights, all with dark0_hard ink */
+  --tile-a: #83A598; --tile-a-ink: #1D2021;
+  --tile-b: #FABD2F; --tile-b-ink: #1D2021;
+  --tile-c: #D3869B; --tile-c-ink: #1D2021;
+  --tile-d: #FE8019; --tile-d-ink: #1D2021;
+  --tile-e: #B8BB26; --tile-e-ink: #1D2021;
+  --tile-f: #8EC07C; --tile-f-ink: #1D2021;
+  --folder: #FABD2F;
 
-  --wall-0: #05070E;
-  --wall-1: #0E1A3D;
-  --wall-2: #18337A;
-  --wall-3: #2F6BFF;
-  --wall-4: #7FD0FF;
-  --wall-dot: #242C4B;
+  --wall-0: #141617;
+  --wall-1: #1D2021;
+  --wall-2: #282828;
+  --wall-3: #3C3836;
+  --wall-4: #504945;
+  --wall-dot: #3C3836;
 }
 
 @media (prefers-reduced-motion: reduce) {

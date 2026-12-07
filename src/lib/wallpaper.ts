@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { resolveToken } from '../styles/color'
-import { useSettingsStore } from '../store/settingsStore'
+import { useSystemStore } from '../store/systemStore'
 
 /**
  * Dithered pixel-art wallpapers, painted from the palette tokens.
@@ -126,8 +126,8 @@ export function renderWallpaper(id: PaintedId, width: number, height: number, pi
 export function useWallpaper(id: WallpaperId): CSSProperties {
   // Painted once for the viewport size at mount; `cover` handles later resizes
   const [size] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
-  // Repaint when the theme changes, since the colours come from it
-  const theme = useSettingsStore(s => s.theme)
+  // Repaint when the profile changes, since the colours come from it
+  const theme = useSystemStore(s => s.profile) ?? ''
   const photo = photoUrl(id)
   const url = useMemo(
     () => photo ?? renderWallpaper(id as PaintedId, size.w, size.h, PIXEL, theme),

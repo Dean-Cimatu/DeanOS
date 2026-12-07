@@ -10,6 +10,8 @@ interface Notification {
   appId?: string   // which app this notification belongs to
 }
 
+export type Profile = 'guest' | 'dean'
+
 interface SystemState {
   // Boot
   bootPhase: 0 | 1 | 2 | 3 | 4 | 5 | 6
@@ -17,6 +19,8 @@ interface SystemState {
   bootProgress: number
   // Auth
   loggedIn: boolean
+  /** Who is logged in: the GNOME-style guest or Dean's riced setup */
+  profile: Profile | null
   locked: boolean
   screensaver: boolean
   systemAction: null | 'shutdown' | 'restart'
@@ -35,7 +39,8 @@ interface SystemState {
   setBootPhase: (phase: 0 | 1 | 2 | 3 | 4 | 5 | 6) => void
   setBootComplete: (complete: boolean) => void
   setBootProgress: (progress: number) => void
-  setLoggedIn: (loggedIn: boolean) => void
+  /** Log in as a profile (the password check happens on the login screen) */
+  login: (profile: Profile) => void
   lock: () => void
   unlock: () => void
   activateScreensaver: () => void
@@ -62,6 +67,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   bootComplete: false,
   bootProgress: 0,
   loggedIn: false,
+  profile: null,
   locked: false,
   screensaver: false,
   systemAction: null,
@@ -78,12 +84,12 @@ export const useSystemStore = create<SystemState>((set) => ({
   setBootPhase: (phase) => set({ bootPhase: phase }),
   setBootComplete: (complete) => set({ bootComplete: complete }),
   setBootProgress: (progress) => set({ bootProgress: progress }),
-  setLoggedIn: (loggedIn) => set({ loggedIn }),
+  login: (profile) => set({ loggedIn: true, profile }),
   lock: () => set({ locked: true }),
   unlock: () => set({ locked: false }),
   activateScreensaver: () => set({ screensaver: true }),
   dismissScreensaver: () => set({ screensaver: false }),
-  logout: () => set({ loggedIn: false, locked: false, screensaver: false, notifications: [], unreadCount: 0 }),
+  logout: () => set({ loggedIn: false, profile: null, locked: false, screensaver: false, notifications: [], unreadCount: 0 }),
   shutdown: () => set({ systemAction: 'shutdown' }),
   restart: () => set({ systemAction: 'restart' }),
   setBattery: (level) => set({ batteryLevel: level, batteryLastTick: Date.now() }),

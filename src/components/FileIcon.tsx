@@ -52,10 +52,10 @@ export default function FileIcon({ file }: Props) {
       >
         <AppIcon iconId={file.iconId} size={48} />
         <span style={{
-          fontSize: 'var(--text-xs)', color: 'var(--color-text)', textAlign: 'center',
+          fontSize: 'var(--text-xs)', color: 'var(--color-on-wallpaper)', textAlign: 'center',
           fontFamily: 'var(--font-ui)', lineHeight: 1.3,
           wordBreak: 'break-word', maxWidth: '72px',
-          textShadow: '0 1px 4px color-mix(in srgb, var(--color-shadow) 90%, transparent)',
+          textShadow: '0 1px 3px color-mix(in srgb, var(--color-shadow) 85%, transparent), 0 0 1px var(--color-shadow)',
         }}>
           {file.name}
         </span>

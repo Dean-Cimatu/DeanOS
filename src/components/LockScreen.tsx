@@ -21,6 +21,8 @@ function useClock() {
 export default function LockScreen() {
   const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
   const { unlock, logout, shutdown, restart } = useSystemStore()
+  // Guests have no password, so their lock screen just unlocks
+  const isGuest = useSystemStore(s => s.profile) === 'guest'
 
   const [password, setPassword] = useState('')
   const [error, setError] = useState(false)
@@ -96,8 +98,24 @@ export default function LockScreen() {
           <AppIcon iconId="about" size={64} />
         </div>
         <h1 style={{ margin: '0 0 20px', color: 'var(--color-text)', fontSize: 'var(--text-lg)', fontWeight: 600 }}>
-          Dean Cimatu
+          {isGuest ? 'Guest' : 'Dean Cimatu'}
         </h1>
+
+        {isGuest ? (
+          <button
+            type="button"
+            autoFocus
+            onClick={unlock}
+            className="btn-reset hv-bg"
+            style={{
+              '--bg': 'var(--color-blue)', '--bg-hover': 'color-mix(in srgb, var(--color-blue), var(--color-text) 15%)',
+              color: 'var(--color-bg)', fontWeight: 600, fontSize: 'var(--text-md)',
+              padding: '10px 28px', borderRadius: 'var(--radius-control)',
+            }}
+          >
+            Unlock
+          </button>
+        ) : (<>
 
         <div className="field" style={{
           width: '100%',
@@ -148,6 +166,7 @@ export default function LockScreen() {
         <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)', color: 'var(--color-red)' }}>
           {error && 'Incorrect password.'}
         </div>
+        </>)}
 
         <button
           type="button"
