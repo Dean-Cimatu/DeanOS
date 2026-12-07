@@ -4,7 +4,6 @@ import { SHORTCUTS } from '../../lib/shortcuts'
 export default function HelpApp() {
   return (
     <div style={{ height: '100%', overflowY: 'auto', padding: '20px 24px', background: 'var(--color-surface)', fontFamily: 'var(--font-ui)' }}>
-      <h2 style={{ margin: '0 0 4px', fontSize: 'var(--text-xl)', color: 'var(--color-text)', fontWeight: 600 }}>Keyboard shortcuts</h2>
       <p style={{ margin: '0 0 16px', fontSize: 'var(--text-md)', color: 'var(--color-muted)' }}>
         Shortcuts don't fire while you're typing in a text field.
       </p>

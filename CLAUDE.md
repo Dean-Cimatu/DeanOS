@@ -27,17 +27,17 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   Browser startpage + "open in new tab" card. Next Browser steps are in
   the brief (reader views, then snapshots). Games are placeholders until
   Dean provides Pico-8 / Godot web exports.
-- **Phase 5 progress:** slice 1 done (user select + per-profile colours).
-  Both profiles still share one layout (bottom taskbar, same window
-  chrome, pixel icons).
-- **Next step (Phase 5, slice 2):** build the shared component kit
-  (window chrome, bar, button, list row, popover, notification, field,
-  tabs, menu) plus one simple line-icon set used by both profiles. Then:
-  - Guest = GNOME Shell layout: top bar, centred header-bar titles,
-    rounded corners.
-  - Dean = riced tiling look: thin top bar with workspaces and focused
-    title, gaps, 2px yellow focus border, small radii, mono details.
-  Stop and show Dean screenshots of both before restyling every app.
+- **Live since PR #4** (`redesign/apps-kit`, which includes
+  `redesign/layouts`): Phase 5 slice 2 and the first pass of slice 3.
+  Guest = GNOME Shell layout (top bar, dock, header bars); Dean = riced
+  waybar, tiling gaps, yellow focus border. Shell parts in
+  components/shell, free space in lib/workArea.ts. Per-profile radius,
+  --font-chrome and --sidebar-bg tokens. Login shows no user descriptions;
+  the password hint appears only after a wrong attempt.
+- **Next step (rest of Phase 5, slice 3):** notifications and tray
+  popovers on the kit, a closer pass on Music, Code Runner and
+  Calculator. Open questions for Dean: keep desktop icons? swap the pixel
+  wallpapers for smooth gradients until his photos arrive?
 - **After that:** restyle every app on the kit, screenshot both profiles,
   retire the pixel icons, then Phase 6 (facts/copy) and Phase 7 (fun
   features one at a time).

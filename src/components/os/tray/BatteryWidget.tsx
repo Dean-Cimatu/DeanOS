@@ -34,7 +34,7 @@ function BatteryPopover({ level }: { level: number }) {
       transition={{ duration: 0.15, ease: 'easeOut' }}
       onClick={e => e.stopPropagation()}
       style={{
-        position: 'absolute', bottom: '44px', right: 0, width: '224px',
+        position: 'absolute', top: 'calc(100% + 6px)', right: 0, width: '224px',
         backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
         fontFamily: 'var(--font-ui)',
@@ -69,13 +69,13 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
         style={{
           display: 'flex', alignItems: 'center', gap: '5px',
           padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
-          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>
           <BatteryIcon level={batteryLevel} color={color} />
         </div>
-        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)' }}>
+        <span style={{ color: 'var(--bar-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)' }}>
           {batteryLevel}%
         </span>
       </button>

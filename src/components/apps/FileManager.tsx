@@ -145,7 +145,7 @@ export default function FileManager() {
         {/* Sidebar */}
         <div style={{
           width: 180, flexShrink: 0,
-          backgroundColor: 'var(--color-surface)', borderRight: '1px solid var(--color-raised)',
+          backgroundColor: 'var(--sidebar-bg)', borderRight: '1px solid var(--color-raised)', fontFamily: 'var(--font-chrome)',
           padding: '12px 8px', overflowY: 'auto',
         }}>
           <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', padding: '4px 10px 8px', fontWeight: 600 }}>
@@ -258,7 +258,7 @@ export default function FileManager() {
       }}>
         <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>
           {files.length} item{files.length !== 1 ? 's' : ''}
-          {selected && ` — ${selected} selected`}
+          {selected && `, ${selected} selected`}
         </span>
         <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-ui)' }}>
           dean@deanos:{dirAlias(dir)}

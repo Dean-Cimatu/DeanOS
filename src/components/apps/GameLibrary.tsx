@@ -56,9 +56,8 @@ export default function GameLibrary() {
         backgroundColor: 'var(--color-bg)',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text)' }}>Games</div>
-        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: '2px' }}>
-          {GAMES.length} games — in development
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
+          {GAMES.length} games, both in development
         </div>
       </div>
 

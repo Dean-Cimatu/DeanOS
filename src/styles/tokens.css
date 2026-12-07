@@ -54,6 +54,24 @@
   --tile-f: var(--color-raised); --tile-f-ink: var(--color-text);
   --folder: var(--color-muted);
 
+  /* Shell layout: the top bar and window chrome. Each profile sets these. */
+  --bar-bg: var(--color-surface);
+  --bar-fg: var(--color-text);
+  --bar-muted: var(--color-muted);
+  --bar-hover: var(--color-raised);
+  --bar-height: 36px;
+  --win-radius: var(--radius-window);
+  --win-border: var(--color-raised);
+  --win-border-active: var(--color-blue);
+  --win-border-width: 1px;
+  --titlebar-bg: var(--color-raised);
+  --titlebar-height: 36px;
+  --tiling-gap: 0px;
+
+  /* App chrome: sidebars, toolbars and list labels */
+  --font-chrome: var(--font-ui);
+  --sidebar-bg: var(--color-bg);
+
   /* Wallpaper ramp, darkest to lightest, plus the dot colour for Plain */
   --wall-0: var(--color-shadow);
   --wall-1: var(--color-bg);
@@ -154,6 +172,23 @@
   --tile-f: #5E5C64; --tile-f-ink: #FFFFFF;
   --folder: #62A0EA;
 
+  /* GNOME Shell: a black top bar, header bars the colour of the window,
+     generous rounding, depth from shadow rather than borders */
+  --bar-bg: #000000;
+  --bar-fg: #FFFFFF;
+  --bar-muted: #C0BFBC;
+  --bar-hover: rgb(255 255 255 / 17%);
+  --bar-height: 32px;
+  --win-radius: 12px;
+  --win-border: transparent;
+  --win-border-active: transparent;
+  --titlebar-bg: #FFFFFF;
+  --titlebar-height: 46px;
+  /* libadwaita proportions: rounder controls and cards, grey sidebars */
+  --radius-control: 8px;
+  --radius-window: 12px;
+  --sidebar-bg: #EBEBED;
+
   --wall-0: #1A5FB4;
   --wall-1: #3584E4;
   --wall-2: #62A0EA;
@@ -184,6 +219,26 @@
   --tile-e: #B8BB26; --tile-e-ink: #1D2021;
   --tile-f: #8EC07C; --tile-f-ink: #1D2021;
   --folder: #FABD2F;
+
+  /* Riced tiling WM: a slim bar of modules, gaps between tiled windows,
+     a 2px accent border on the focused window, small radii */
+  --bar-bg: #1D2021;
+  --bar-fg: #EBDBB2;
+  --bar-muted: #A89984;
+  --bar-hover: #3C3836;
+  --bar-height: 34px;
+  --win-radius: 4px;
+  --win-border: #3C3836;
+  --win-border-active: #FABD2F;
+  --win-border-width: 2px;
+  --titlebar-bg: #1D2021;
+  --titlebar-height: 28px;
+  --tiling-gap: 8px;
+  /* Crisp corners, monospace chrome, sidebars on the darkest tone */
+  --radius-control: 3px;
+  --radius-window: 4px;
+  --font-chrome: var(--font-mono);
+  --sidebar-bg: #1D2021;
 
   --wall-0: #141617;
   --wall-1: #1D2021;

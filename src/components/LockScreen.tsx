@@ -26,6 +26,8 @@ export default function LockScreen() {
 
   const [password, setPassword] = useState('')
   const [error, setError] = useState(false)
+  // The hint only appears once a password has been wrong
+  const [attempts, setAttempts] = useState(0)
 
   const now = useClock()
   const formControls = useAnimation()
@@ -44,6 +46,7 @@ export default function LockScreen() {
       unlock()
     } else {
       playErrorPing()
+      setAttempts(a => a + 1)
       setError(true)
       await formControls.start({ x: [-10, 10, -6, 6, -2, 2, 0], transition: { duration: 0.4 } })
       formControls.set({ x: 0 })
@@ -132,7 +135,7 @@ export default function LockScreen() {
             type="password"
             placeholder="Password"
             aria-label="Password"
-            aria-describedby="lock-hint"
+            aria-describedby={attempts > 0 ? 'lock-hint' : undefined}
             aria-invalid={error}
             autoFocus
             value={password}
@@ -160,9 +163,9 @@ export default function LockScreen() {
           </button>
         </div>
 
-        <div id="lock-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
+        {attempts > 0 && <div id="lock-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
           Hint: the password is <span style={{ color: 'var(--color-text)' }}>password</span>
-        </div>
+        </div>}
         <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)', color: 'var(--color-red)' }}>
           {error && 'Incorrect password.'}
         </div>
