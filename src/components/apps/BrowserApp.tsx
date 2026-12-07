@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HOME_URL, BOOKMARKS, FRAME_BLOCKED_HOSTS } from '../../config'
-import { PixelIcon } from '../os/PixelIcon'
+import { Icon } from '../os/Icon'
 
 // A page that has not loaded after this long gets the fallback card
 const LOAD_TIMEOUT_MS = 8000
@@ -129,7 +129,7 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
             borderRadius: 'var(--radius-control)',
           }}
         >
-          <PixelIcon name="external" />
+          <Icon name="external" />
         </a>
       </div>
 
@@ -194,7 +194,7 @@ function Fallback({ host, url, reason, onRetry }: {
       alignItems: 'center', justifyContent: 'center', gap: '12px',
       padding: '24px', textAlign: 'center', fontFamily: 'var(--font-ui)',
     }}>
-      <span style={{ color: 'var(--color-muted)' }}><PixelIcon name="browser" size={48} /></span>
+      <span style={{ color: 'var(--color-muted)' }}><Icon name="browser" size={48} /></span>
       <h2 style={{ margin: 0, fontSize: 'var(--text-xl)', color: 'var(--color-text)', fontWeight: 600 }}>
         {reason === 'blocked' ? `${host} can't be shown here` : `${host} is taking too long`}
       </h2>
@@ -216,7 +216,7 @@ function Fallback({ host, url, reason, onRetry }: {
             display: 'flex', alignItems: 'center', gap: '8px',
           }}
         >
-          <PixelIcon name="external" /> Open in new tab
+          <Icon name="external" /> Open in new tab
         </a>
         {reason === 'timeout' && (
           <button
@@ -257,7 +257,7 @@ function ToolButton({ label, icon, disabled = false, onClick }: {
         cursor: disabled ? 'default' : 'pointer',
       }}
     >
-      <PixelIcon name={icon} />
+      <Icon name={icon} />
     </button>
   )
 }

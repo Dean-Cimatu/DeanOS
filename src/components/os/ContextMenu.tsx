@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { PixelIcon } from './PixelIcon'
+import { Icon } from './Icon'
 
 export interface ContextMenuItem {
   label?: string
@@ -77,7 +77,7 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
             }}
           >
             {item.icon && (
-              <PixelIcon name={item.icon} />
+              <Icon name={item.icon} />
             )}
             {item.label}
           </button>

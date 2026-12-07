@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { PixelIcon } from '../PixelIcon'
+import { Icon } from '../Icon'
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
@@ -74,7 +74,7 @@ export function CalendarPopover({ date }: CalendarPopoverProps) {
           aria-label="Previous month"
           onClick={() => setOffset(o => o - 1)}
         >
-          <PixelIcon name="back" />
+          <Icon name="back" />
         </button>
         <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700 }}>
           {monthName} {year}
@@ -85,7 +85,7 @@ export function CalendarPopover({ date }: CalendarPopoverProps) {
           aria-label="Next month"
           onClick={() => setOffset(o => o + 1)}
         >
-          <PixelIcon name="forward" />
+          <Icon name="forward" />
         </button>
       </div>
 

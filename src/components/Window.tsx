@@ -5,7 +5,7 @@ import ResizeHandle from './ResizeHandle'
 import type { ResizeDirection } from './ResizeHandle'
 import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
-import { PixelIcon } from './os/PixelIcon'
+import { Icon } from './os/Icon'
 import { motion, useReducedMotion } from 'framer-motion'
 
 interface WindowProps {
@@ -275,7 +275,7 @@ function WindowButton({ label, icon, danger = false, onClick }: {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      <PixelIcon name={icon} />
+      <Icon name={icon} />
     </button>
   )
 }

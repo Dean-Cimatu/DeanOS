@@ -1,5 +1,5 @@
 import { useWeather, describeCode } from '../../hooks/useWeather'
-import { PixelIcon } from '../os/PixelIcon'
+import { Icon } from '../os/Icon'
 
 const DAY_LABELS = ['Today', 'Tomorrow', 'Day 3']
 
@@ -48,7 +48,7 @@ export default function WeatherApp() {
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         textAlign: 'center',
       }}>
-        <PixelIcon name={icon} size={64} />
+        <Icon name={icon} size={64} />
 
         <div style={{
           fontSize: 'var(--text-5xl)', fontWeight: 200, color: 'var(--color-text)',
@@ -66,7 +66,7 @@ export default function WeatherApp() {
           marginTop: 8, letterSpacing: '0.05em',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
         }}>
-          <PixelIcon name="pin" /> London, UK
+          <Icon name="pin" /> London, UK
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export default function WeatherApp() {
           <div key={label} style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
           }}>
-            <PixelIcon name={icon} size={32} />
+            <Icon name={icon} size={32} />
             <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{value}</span>
             <span style={{ fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)' }}>{label}</span>
           </div>
@@ -112,7 +112,7 @@ export default function WeatherApp() {
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 60%, transparent)', width: 72 }}>
                 {DAY_LABELS[i]}
               </span>
-              <span style={{ marginRight: 10 }}><PixelIcon name={fe} label={fl} /></span>
+              <span style={{ marginRight: 10 }}><Icon name={fe} label={fl} /></span>
               <span style={{ flex: 1, fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 50%, transparent)' }}>{fl}</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', fontWeight: 600 }}>{day.high}°</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', marginLeft: 8 }}>{day.low}°</span>

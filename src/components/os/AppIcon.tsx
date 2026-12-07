@@ -1,2 +1,2 @@
-// App and file icons are pixel art now; see PixelIcon.tsx and pixelIcons.ts.
-export { AppIcon } from './PixelIcon'
+// App and file icons; see Icon.tsx
+export { AppIcon } from './Icon'

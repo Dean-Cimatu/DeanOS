@@ -1,11 +1,11 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { PixelIcon } from '../PixelIcon'
+import { Icon } from '../Icon'
 
 function WiFiIcon({ color = 'var(--color-text)' }: { color?: string }) {
   return (
     <span style={{ color, display: 'flex' }}>
-      <PixelIcon name="wifi" />
+      <Icon name="wifi" />
     </span>
   )
 }

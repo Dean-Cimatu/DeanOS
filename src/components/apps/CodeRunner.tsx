@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { PixelIcon } from '../os/PixelIcon'
+import { Icon } from '../os/Icon'
 
 const INITIAL_CODE = `// hello_world.js — DeanOS v2.1.0
 // A simple greeting from the OS kernel.
@@ -162,7 +162,7 @@ export default function CodeRunner() {
             display: 'flex', alignItems: 'center', gap: '4px',
           }}
         >
-          <PixelIcon name="play" /> Run
+          <Icon name="play" /> Run
         </button>
       </div>
 
@@ -246,7 +246,7 @@ export default function CodeRunner() {
               }}>
                 {line.type !== 'log' && (
                   <span style={{ marginRight: '4px', display: 'inline-block', verticalAlign: 'middle' }}>
-                    <PixelIcon name={line.type === 'error' ? 'close' : 'info'} label={line.type === 'error' ? 'Error' : 'Info'} />
+                    <Icon name={line.type === 'error' ? 'close' : 'info'} label={line.type === 'error' ? 'Error' : 'Info'} />
                   </span>
                 )}
                 {line.text}
