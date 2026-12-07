@@ -52,6 +52,14 @@ export default function Desktop() {
     return () => document.removeEventListener('mousedown', handler, true)
   }, [menuOpen])
 
+  // Escape closes whichever tray popover is open
+  useEffect(() => {
+    if (!activeTray) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setActiveTray(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [activeTray])
+
   useEffect(() => {
     if (!loggedIn) return
     const t1 = setTimeout(() => addNotification({ type: 'info', title: 'Welcome back, dean.', message: 'DeanOS v2.1.0 loaded successfully.' }), 1200)

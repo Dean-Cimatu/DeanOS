@@ -1,12 +1,10 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useClickOutside } from '../../../hooks/useClickOutside'
 import { useWeather, describeCode } from '../../../hooks/useWeather'
 import { PixelIcon } from '../PixelIcon'
 
-function WeatherPopover({ onClose }: { onClose: () => void }) {
+function WeatherPopover() {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
 
   const { data, loading, error } = useWeather()
 
@@ -129,7 +127,7 @@ export function WeatherWidget({ open, onToggle }: { open: boolean; onToggle: () 
         {label}
       </button>
       <AnimatePresence>
-        {open && <WeatherPopover onClose={onToggle} />}
+        {open && <WeatherPopover />}
       </AnimatePresence>
     </div>
   )

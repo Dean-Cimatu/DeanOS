@@ -219,9 +219,10 @@ const BUTTONS: Btn[] = [
   { label: '=',   variant: 'operator',  action: { type: 'EQUALS' } },
 ]
 
-const BG: Record<Variant, string>       = { number: 'var(--color-raised)', operator: 'var(--color-blue)', function: 'var(--color-raised)' }
-const BG_HOVER: Record<Variant, string> = { number: 'var(--color-raised)', operator: 'var(--color-blue)', function: 'var(--color-muted)' }
-const FG: Record<Variant, string>       = { number: 'var(--color-text)', operator: 'var(--color-bg)', function: 'var(--color-text)' }
+// Neutral steps only: blue means selection and focus, not "this is an operator"
+const BG: Record<Variant, string>       = { number: 'var(--color-raised)', operator: 'var(--color-surface)', function: 'var(--color-surface)' }
+const BG_HOVER: Record<Variant, string> = { number: 'color-mix(in srgb, var(--color-raised), var(--color-text) 12%)', operator: 'var(--color-raised)', function: 'var(--color-raised)' }
+const FG: Record<Variant, string>       = { number: 'var(--color-text)', operator: 'var(--color-text)', function: 'var(--color-muted)' }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 

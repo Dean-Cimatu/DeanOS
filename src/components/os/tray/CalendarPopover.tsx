@@ -1,18 +1,15 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useClickOutside } from '../../../hooks/useClickOutside'
 import { PixelIcon } from '../PixelIcon'
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
 interface CalendarPopoverProps {
   date: Date
-  onClose: () => void
 }
 
-export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
+export function CalendarPopover({ date }: CalendarPopoverProps) {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
 
   // Which month is on show, as an offset from the current one
   const [offset, setOffset] = useState(0)
@@ -64,7 +61,7 @@ export function CalendarPopover({ date, onClose }: CalendarPopoverProps) {
     >
       {/* Digital clock */}
       <div style={{ textAlign: 'center', marginBottom: '14px', paddingBottom: '12px', borderBottom: '1px solid var(--color-raised)' }}>
-        <span style={{ color: 'var(--color-blue)', fontSize: 'var(--text-2xl)', fontWeight: 700, letterSpacing: '0.05em' }}>
+        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
           {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
         </span>
       </div>

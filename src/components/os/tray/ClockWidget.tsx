@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
 import { CalendarPopover } from './CalendarPopover'
@@ -17,8 +17,6 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
 
   const timeStr = currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
   const dateStr = currentTime.toLocaleDateString([], { weekday: 'short', day: '2-digit' })
-
-  const handleClose = useCallback(() => onToggle(), [onToggle])
 
   return (
     <div
@@ -55,7 +53,7 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
       </button>
 
       <AnimatePresence>
-        {open && <CalendarPopover date={currentTime} onClose={handleClose} />}
+        {open && <CalendarPopover date={currentTime} />}
       </AnimatePresence>
     </div>
   )

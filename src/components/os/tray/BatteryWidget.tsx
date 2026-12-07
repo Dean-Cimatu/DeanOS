@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
-import { useClickOutside } from '../../../hooks/useClickOutside'
 
 
 // Colour only when it means something: yellow is a warning, red is critical
@@ -23,9 +22,8 @@ function BatteryIcon({ level, color }: { level: number; color: string }) {
   )
 }
 
-function BatteryPopover({ level, onClose }: { level: number; onClose: () => void }) {
+function BatteryPopover({ level }: { level: number }) {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
   const color = batteryColor(level)
   return (
     <motion.div
@@ -82,7 +80,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
         </span>
       </button>
       <AnimatePresence>
-        {open && <BatteryPopover level={batteryLevel} onClose={onToggle} />}
+        {open && <BatteryPopover level={batteryLevel} />}
       </AnimatePresence>
       <style>{`@keyframes battPulse { 0%,100%{opacity:1} 50%{opacity:0.35} }`}</style>
     </div>

@@ -15,7 +15,7 @@ const PHOTOS: Photo[] = [
     title: 'Formula Student Track Day',
     subtitle: 'MDX Racing — out on track testing the car',
     date: 'Jul 2025',
-    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-yellow) 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-muted) 100%)',
     tags: ['Motorsport', 'MDX Racing', 'Testing'],
   },
   {
@@ -23,7 +23,7 @@ const PHOTOS: Photo[] = [
     title: 'Formula Student Workshop',
     subtitle: 'Computer vision sprint — YOLO cone detection integration',
     date: 'May 2025',
-    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 40%, var(--color-red) 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 40%, var(--color-muted) 100%)',
     tags: ['Engineering', 'Motorsport', 'AI'],
   },
   {
@@ -31,7 +31,7 @@ const PHOTOS: Photo[] = [
     title: 'MDX Hackathon',
     subtitle: '24-hour build at Middlesex — StudyBuddy built here',
     date: 'Mar 2026',
-    gradient: 'linear-gradient(135deg, var(--color-bg) 0%, var(--color-blue) 50%, var(--color-blue) 100%)',
+    gradient: 'linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 50%, var(--color-raised) 100%)',
     tags: ['Hackathon', 'React', 'Claude API'],
   },
   {

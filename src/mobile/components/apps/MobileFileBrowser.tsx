@@ -141,12 +141,15 @@ function makeComponents(fontSize: FontSize): Components {
 const Row = ({
   icon, title, sub, onTap, index,
 }: { icon: string; title: string; sub?: string; onTap: () => void; index: number }) => (
-  <motion.div
+  <motion.button
+    type="button"
+    className="btn-reset"
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: index * 0.06, type: 'spring', stiffness: 360, damping: 28 }}
-    onPointerUp={onTap}
+    onClick={onTap}
     style={{
+      width: '100%', textAlign: 'left',
       display: 'flex', alignItems: 'center', gap: 14,
       padding: '14px 16px',
       background: 'var(--color-raised)',
@@ -177,7 +180,7 @@ const Row = ({
       )}
     </div>
     <span style={{ color: 'var(--color-muted)', flexShrink: 0, display: 'flex' }}><PixelIcon name="forward" /></span>
-  </motion.div>
+  </motion.button>
 )
 
 // ── Main component ────────────────────────────────────────────────────────────

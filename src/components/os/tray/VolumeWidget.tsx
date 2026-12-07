@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
-import { useClickOutside } from '../../../hooks/useClickOutside'
 import { PixelIcon } from '../PixelIcon'
 
 function VolumeIcon({ volume, muted, color = 'var(--color-text)' }: { volume: number; muted: boolean; color?: string }) {
@@ -12,9 +11,8 @@ function VolumeIcon({ volume, muted, color = 'var(--color-text)' }: { volume: nu
   )
 }
 
-function VolumePopover({ onClose }: { onClose: () => void }) {
+function VolumePopover() {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
   const volume = useSystemStore(s => s.volume)
   const isMuted = useSystemStore(s => s.isMuted)
   const setVolume = useSystemStore(s => s.setVolume)
@@ -100,7 +98,7 @@ export function VolumeWidget({ open, onToggle }: { open: boolean; onToggle: () =
         <VolumeIcon volume={volume} muted={isMuted} />
       </button>
       <AnimatePresence>
-        {open && <VolumePopover onClose={onToggle} />}
+        {open && <VolumePopover />}
       </AnimatePresence>
     </div>
   )

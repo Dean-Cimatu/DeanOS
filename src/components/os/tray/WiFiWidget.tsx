@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useClickOutside } from '../../../hooks/useClickOutside'
 import { PixelIcon } from '../PixelIcon'
 
 function WiFiIcon({ color = 'var(--color-text)' }: { color?: string }) {
@@ -11,9 +10,8 @@ function WiFiIcon({ color = 'var(--color-text)' }: { color?: string }) {
   )
 }
 
-function WiFiPopover({ onClose }: { onClose: () => void }) {
+function WiFiPopover() {
   const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref as React.RefObject<HTMLElement>, onClose)
   return (
     <motion.div
       ref={ref}
@@ -82,7 +80,7 @@ export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => 
         <WiFiIcon />
       </button>
       <AnimatePresence>
-        {open && <WiFiPopover onClose={onToggle} />}
+        {open && <WiFiPopover />}
       </AnimatePresence>
     </div>
   )

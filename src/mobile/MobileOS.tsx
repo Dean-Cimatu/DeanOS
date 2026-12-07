@@ -174,6 +174,13 @@ export const MobileOS = () => {
             onPointerDown={onPillPointerDown}
             onPointerUp={onPillPointerUp}
             onPointerCancel={onPillPointerCancel}
+            // Swipes need a pointer; a keyboard gets the tap action (go home)
+            role="button"
+            tabIndex={0}
+            aria-label="Go home"
+            onKeyDown={e => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); useMobileStore.getState().goHome() }
+            }}
           >
             <motion.div
               style={{
@@ -184,16 +191,10 @@ export const MobileOS = () => {
               animate={
                 pillPressed
                   ? { scaleX: 1.3, backgroundColor: 'color-mix(in srgb, var(--color-blue) 80%, transparent)', opacity: 1 }
-                  : phase === 'home'
-                    ? { scaleX: [1, 1.15, 1], opacity: [0.4, 0.6, 0.4], backgroundColor: 'color-mix(in srgb, var(--color-text) 40%, transparent)' }
-                    : { scaleX: 1, opacity: 0.35, backgroundColor: 'color-mix(in srgb, var(--color-text) 35%, transparent)' }
+                  : { scaleX: 1, opacity: 0.5, backgroundColor: 'var(--color-muted)' }
               }
               transition={
-                pillPressed
-                  ? { duration: 0.1 }
-                  : phase === 'home'
-                    ? { duration: 3, repeat: Infinity, ease: 'easeInOut' }
-                    : { duration: 0.3 }
+                pillPressed ? { duration: 0.1 } : { duration: 0.3 }
               }
             />
           </motion.div>
