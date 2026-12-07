@@ -14,9 +14,8 @@ import Screensaver from './os/Screensaver'
 import { useWallpaper } from '../lib/wallpaper'
 import { matchShortcut, isTyping } from '../lib/shortcuts'
 import { openApp } from '../lib/launch'
-import { GnomeTopBar } from './shell/GnomeTopBar'
+import { GuestPanel } from './shell/GuestPanel'
 import { Waybar } from './shell/Waybar'
-import { Dock } from './shell/Dock'
 import type { TrayPanel } from './shell/TrayModules'
 import { useProfile } from '../hooks/useProfile'
 import { setWorkArea } from '../lib/workArea'
@@ -132,7 +131,8 @@ export default function Desktop() {
 
   useEffect(() => {
     if (!loggedIn) return
-    const t1 = setTimeout(() => addNotification({ type: 'info', title: 'Welcome back, dean.', message: 'DeanOS v2.1.0 loaded successfully.' }), 1200)
+    const welcome = useSystemStore.getState().profile === 'dean' ? 'Welcome back, dean.' : 'Welcome to DeanOS.'
+    const t1 = setTimeout(() => addNotification({ type: 'info', title: welcome, message: 'DeanOS v2.1.0 loaded successfully.' }), 1200)
     const t2 = setTimeout(() => addNotification({ type: 'success', title: 'CV is live', message: 'Open Browser → CV to view it.' }), 3500)
     const t3 = setTimeout(() => addNotification({ type: 'success', title: 'Car Hire System', message: 'carhire.deancimatu.com is live.' }), 10000)
     const t4 = setTimeout(() => addNotification({ type: 'info', title: 'Portfolio updated', message: '7 projects available in the Browser app.' }), 20000)
@@ -144,16 +144,15 @@ export default function Desktop() {
       style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', ...wallpaperStyle }}
       onMouseDown={() => setActiveTray(null)}
     >
-      {/* Each profile has its own top bar */}
-      {profile === 'dean'
-        ? <Waybar {...barProps} />
-        : <GnomeTopBar {...barProps} />}
+      {/* Dean's bar runs along the top */}
+      {profile === 'dean' && <Waybar {...barProps} />}
 
       {/* Desktop area: the space windows can use */}
       <div
         ref={areaRef}
         style={{
-          flex: 1, position: 'relative', overflow: 'hidden',
+          // Its own stacking layer, so windows and toasts never cover a bar's popovers
+          flex: 1, position: 'relative', overflow: 'hidden', zIndex: 0,
         }}
         onMouseDown={e => { if (e.target === e.currentTarget) setDesktopCtx(null) }}
         onContextMenu={e => {
@@ -193,6 +192,9 @@ export default function Desktop() {
           </div>
         )}
 
+        {/* Toast notifications, kept inside the desktop area so they clear the bars */}
+        <ToastContainer />
+
         {/* Notification Centre */}
         <AnimatePresence>
           {activeTray === 'notif' && <NotificationCentre onClose={() => setActiveTray(null)} />}
@@ -228,11 +230,8 @@ export default function Desktop() {
         {screensaver && <Screensaver key="screensaver" />}
       </AnimatePresence>
 
-      {/* Toast notifications */}
-      <ToastContainer />
-
-      {/* Guest gets a dock along the bottom */}
-      {profile === 'guest' && <Dock />}
+      {/* Guest's panel runs along the bottom */}
+      {profile === 'guest' && <GuestPanel {...barProps} />}
     </div>
   )
 }

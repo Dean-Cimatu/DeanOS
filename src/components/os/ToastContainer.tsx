@@ -10,8 +10,8 @@ export default function ToastContainer() {
 
   return (
     <div style={{
-      position: 'fixed',
-      bottom: '56px',  // above 40px taskbar + 16px gap
+      position: 'absolute',
+      bottom: '16px',  // inside the desktop area, so clear of any panel
       right: '16px',
       zIndex: 8000,
       display: 'flex',

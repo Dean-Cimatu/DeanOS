@@ -187,7 +187,7 @@ export default function Settings() {
                       transition: 'border-color var(--duration-fast)',
                     }}
                   >
-                    <img src={w.preview()} alt="" width={120} height={80} style={{ display: 'block', objectFit: 'cover', imageRendering: w.id.startsWith('photo:') ? 'auto' : 'pixelated' }} />
+                    <div aria-hidden style={{ width: 120, height: 80, ...w.style }} />
                     <div style={{
                       backgroundColor: 'var(--color-raised)', padding: '8px 12px',
                       fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',

@@ -4,6 +4,8 @@ import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
 import { ContextMenu } from './os/ContextMenu'
 import { openDesktopFile } from '../lib/launch'
+import { GlyphIcon } from './os/Icon'
+import { useProfile } from '../hooks/useProfile'
 
 interface Props {
   file: DesktopFile
@@ -14,6 +16,7 @@ export default function FileIcon({ file }: Props) {
   const addNotification = useSystemStore(s => s.addNotification)
   const [ctx, setCtx] = useState<{ x: number; y: number } | null>(null)
   const [selected, setSelected] = useState(false)
+  const riced = useProfile() === 'dean'
 
   const handleOpen = useCallback(() => openDesktopFile(file), [file])
 
@@ -41,7 +44,7 @@ export default function FileIcon({ file }: Props) {
         className="btn-reset hv-bg"
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
-          gap: '6px', padding: '8px 6px', borderRadius: 'var(--radius-window)',
+          gap: riced ? '8px' : '6px', padding: '8px 6px', borderRadius: 'var(--radius-window)',
           cursor: 'default', userSelect: 'none',
           width: 80,
           '--bg': selected ? 'color-mix(in srgb, var(--color-blue) 14%, transparent)' : 'transparent',
@@ -50,14 +53,21 @@ export default function FileIcon({ file }: Props) {
           transition: 'background-color var(--duration-fast), border-color var(--duration-fast)',
         }}
       >
-        <AppIcon iconId={file.iconId} size={48} />
+        {/* Guest gets friendly tiles; Dean gets bare glyphs in a boxed slot */}
+        {riced
+          ? <span style={{
+              width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              background: 'color-mix(in srgb, var(--color-bg) 80%, transparent)',
+              border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-control)',
+            }}><GlyphIcon iconId={file.iconId} size={24} /></span>
+          : <AppIcon iconId={file.iconId} size={48} />}
         <span style={{
           fontSize: 'var(--text-xs)', color: 'var(--color-on-wallpaper)', textAlign: 'center',
-          fontFamily: 'var(--font-ui)', lineHeight: 1.3,
+          fontFamily: riced ? 'var(--font-mono)' : 'var(--font-ui)', lineHeight: 1.3,
           wordBreak: 'break-word', maxWidth: '72px',
           textShadow: '0 1px 3px color-mix(in srgb, var(--color-shadow) 85%, transparent), 0 0 1px var(--color-shadow)',
         }}>
-          {file.name}
+          {riced ? file.name.toLowerCase() : file.name}
         </span>
       </button>
 

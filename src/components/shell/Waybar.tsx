@@ -35,7 +35,7 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
     <header
       className="bar"
       style={{
-        height: 'var(--bar-height)', flexShrink: 0, zIndex: 1000,
+        height: 'var(--bar-height)', flexShrink: 0, position: 'relative', zIndex: 1,
         background: 'var(--bar-bg)', color: 'var(--bar-fg)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)',
         display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 8, padding: '0 8px',
       }}

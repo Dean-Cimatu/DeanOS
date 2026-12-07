@@ -47,7 +47,7 @@ export function CalendarPopover({ date }: CalendarPopoverProps) {
       onClick={(e) => e.stopPropagation()}
       style={{
         position: 'absolute',
-        top: 'calc(100% + 6px)',
+        top: 'var(--pop-top, calc(100% + 6px))', bottom: 'var(--pop-bottom, auto)',
         right: 0,
         width: '256px',
         backgroundColor: 'var(--color-surface)',

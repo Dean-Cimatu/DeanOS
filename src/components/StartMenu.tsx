@@ -6,6 +6,7 @@ import { HOME_URL, GITHUB_URL } from '../config'
 import { APP_REGISTRY, type AppCategory } from '../data/appRegistry'
 import { desktopFiles, type DesktopFile } from '../data/desktopFiles'
 import { openApp, openDesktopFile } from '../lib/launch'
+import { useUserName } from '../hooks/useProfile'
 
 // ── App catalogue ─────────────────────────────────────────────────────────
 
@@ -52,6 +53,7 @@ const CATEGORIES: { id: 'all' | AppEntry['category']; label: string; icon: strin
 // onClose(true) also returns focus to the start button (used when cancelling)
 export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean) => void }) {
   const [query, setQuery]     = useState('')
+  const user = useUserName()
   const [category, setCategory] = useState<'all' | AppEntry['category']>('all')
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -102,7 +104,8 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
       onClick={e => e.stopPropagation()}
       onKeyDown={e => { if (e.key === 'Escape') onClose(true) }}
       style={{
-        position: 'absolute', top: 6, left: 6,
+        // Below a top bar, or above Guest's bottom panel
+        position: 'absolute', top: 'var(--menu-top)', bottom: 'var(--menu-bottom)', left: 6,
         width: 540, height: menuH,
         backgroundColor: 'var(--color-surface)',
         border: '1px solid var(--color-raised)',
@@ -123,7 +126,7 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
       }}>
         <AppIcon iconId="about" size={32} />
         <div>
-          <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600 }}>dean</div>
+          <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600 }}>{user}</div>
           <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', marginTop: '1px' }}>DeanOS v2.1.0</div>
         </div>
         {/* Search */}
