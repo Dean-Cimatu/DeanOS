@@ -75,3 +75,23 @@ Conventions added in Phase 2:
 - Old portfolio pages deleted; no file imports them. Main chunk 607 KB.
 - Phase 6 must replace the stale "CV is live, open Browser -> CV"
   notification in Desktop.tsx (Phase 5 rewrites those notifications).
+
+## Phase 4 result (desktop features)
+- `src/data/appRegistry.ts` lists every app; `openApp()` in `src/lib/launch.ts`
+  is the only way to open one (it cascades windows and reuses remembered
+  positions). Start menu, search, terminal and shortcuts all use it.
+- Shortcuts live in `src/lib/shortcuts.ts` (key handling and the Help
+  window read the same list). OS-reserved keys have alternatives.
+- Window memory and settings persist through `src/lib/storage.ts`
+  (never throws). Open windows reset on reload by design.
+- `tsconfig.json` now references `tsconfig.app.json`; before Phase 4 the
+  build type-checked with a stray config and skipped the strict checks.
+- Main JS chunk 136 KB (was 634 KB at baseline).
+
+Mobile decisions:
+- Search: the app drawer already searches apps; desktop files live in the
+  mobile Files app, so drawer search stays apps-only.
+- Keyboard shortcuts, edge snapping, window memory: desktop only (no
+  windows on mobile).
+- Terminal `open`: desktop only (mobile has no terminal app).
+- Settings persistence and lazy loading: both.
