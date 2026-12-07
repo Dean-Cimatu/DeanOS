@@ -6,6 +6,7 @@ import { mobileApps, dockApps } from '../data/mobileAppRegistry'
 import { useMobileStore } from '../store/mobileStore'
 import { useWallpaper } from '../../lib/wallpaper'
 import { useSettingsStore } from '../../store/settingsStore'
+import { PixelIcon } from '../../components/os/PixelIcon'
 
 export const MobileHomeScreen = () => {
   const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
@@ -122,7 +123,7 @@ export const MobileHomeScreen = () => {
           <motion.div
             style={{
               position: 'fixed',
-              bottom: 32, left: 0, right: 0,
+              bottom: 160, left: 0, right: 0,
               display: 'flex', justifyContent: 'center',
               zIndex: 99,
               pointerEvents: 'none',
@@ -132,11 +133,12 @@ export const MobileHomeScreen = () => {
             exit={{ opacity: 0 }}
           >
             <span style={{
-              color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
+              color: 'var(--color-muted)',
               fontSize: 'var(--text-sm)',
               fontFamily: 'var(--font-ui)',
+              display: 'flex', alignItems: 'center', gap: 6,
             }}>
-              ↑ Swipe up for all apps
+              <PixelIcon name="up" /> Swipe up for all apps
             </span>
           </motion.div>
         )}

@@ -148,7 +148,7 @@ export default function Settings() {
 
             {/* Accent colour */}
             <div style={{ marginBottom: '32px' }}>
-              <span style={fieldLabel}>Accent Color</span>
+              <span style={fieldLabel}>Accent colour</span>
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 {ACCENTS.map(({ hex, name }) => (
                   <button type="button" className="btn-reset" aria-label={name} aria-pressed={accentColor === hex}
@@ -173,7 +173,7 @@ export default function Settings() {
 
             {/* Font size */}
             <div style={{ marginBottom: '32px' }}>
-              <span style={fieldLabel}>Font Size</span>
+              <span style={fieldLabel}>Text size</span>
               <div style={{ display: 'flex', gap: '0' }}>
                 {FONT_SIZES.map(({ id, label }, i) => {
                   const active = fontSize === id
@@ -309,15 +309,8 @@ export default function Settings() {
               ...card, padding: '24px',
               display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '24px',
             }}>
-              <div style={{
-                width: 64, height: 64, borderRadius: 'var(--radius-window)',
-                background: 'linear-gradient(135deg, var(--color-blue), var(--color-blue))',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0, fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-ui)',
-                fontWeight: 700, color: 'var(--color-text)',
-              }}>D</div>
               <div>
-                <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, color: accentColor, marginBottom: '4px' }}>
+                <div style={{ fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-display)', color: 'var(--color-text)', marginBottom: '6px' }}>
                   DeanOS
                 </div>
                 <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>v2.1.0 — Kernel 6.1.0-deanos</div>
@@ -349,7 +342,7 @@ export default function Settings() {
             {/* Tech stack */}
             <div style={{ ...card, marginBottom: '20px' }}>
               <div style={{ padding: '14px 20px 10px', fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontWeight: 600, letterSpacing: '0.08em' }}>
-                Tech Stack
+                Tech stack
               </div>
               {[
                 { category: 'Runtime',    color: 'var(--color-blue)', items: ['React 18.3', 'TypeScript 5.4', 'Vite 5'] },

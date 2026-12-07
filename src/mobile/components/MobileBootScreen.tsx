@@ -39,24 +39,13 @@ export const MobileBootScreen = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{
-              width: 80,
-              height: 80,
-              background: 'var(--color-text)',
-              borderRadius: 'var(--radius-window)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: 'var(--shadow-window)',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-4xl)',
+              color: 'var(--color-text)',
+              lineHeight: 1,
             }}
           >
-            <span style={{
-              color: 'var(--color-muted)',
-              fontSize: 'var(--text-3xl)',
-              fontWeight: 700,
-              fontFamily: 'var(--font-ui)',
-            }}>
-              D
-            </span>
+            DeanOS
           </motion.div>
         )}
       </AnimatePresence>

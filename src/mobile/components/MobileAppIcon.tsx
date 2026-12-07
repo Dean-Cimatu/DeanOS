@@ -12,7 +12,8 @@ interface MobileAppIconProps {
 }
 
 export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIconProps) => {
-  const iconPx = size === 'large' ? 62 : 54
+  // Multiples of 16 keep the pixel icons crisp
+  const iconPx = size === 'large' ? 64 : 48
   const touchFired = useRef(false)
   const iconRef = useRef<HTMLDivElement>(null)
   const [ripple, setRipple] = useState(false)
@@ -59,7 +60,7 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
   }
 
   return (
-    <div
+    <button type="button" className="btn-reset"
       onTouchEnd={handleTouchEnd}
       onClick={handleClick}
       style={{
@@ -82,7 +83,7 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
         style={{
           flexShrink: 0,
           position: 'relative',
-          borderRadius: Math.round(iconPx * 0.22),
+          borderRadius: 'var(--radius-control)',
         }}
       >
         <AppIcon iconId={id} size={iconPx} />
@@ -129,7 +130,7 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
               style={{
                 position: 'absolute',
                 top: 0, right: 0, bottom: 0, left: 0,
-                borderRadius: Math.round(iconPx * 0.22),
+                borderRadius: 'var(--radius-control)',
                 background: 'color-mix(in srgb, var(--color-blue) 20%, transparent)',
                 pointerEvents: 'none',
               }}
@@ -148,6 +149,6 @@ export const MobileAppIcon = ({ id, name, onTap, size = 'normal' }: MobileAppIco
       }}>
         {name}
       </span>
-    </div>
+    </button>
   )
 }

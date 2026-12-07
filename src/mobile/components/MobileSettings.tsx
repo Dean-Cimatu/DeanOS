@@ -79,15 +79,8 @@ export const MobileSettings = () => {
         background: 'var(--color-surface)',
         borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
       }}>
-        <div style={{
-          width: 56, height: 56, borderRadius: 'var(--radius-window)', flexShrink: 0,
-          background: 'linear-gradient(135deg,var(--color-blue),var(--color-blue))',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'var(--color-text)',
-          fontFamily: 'var(--font-ui)',
-        }}>D</div>
         <div>
-          <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, color: accentColor }}>DeanOS</div>
+          <div style={{ fontSize: 'var(--text-2xl)', fontFamily: 'var(--font-display)', color: 'var(--color-text)' }}>DeanOS</div>
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: 2 }}>v2.1.0 · Mobile</div>
         </div>
       </div>
@@ -98,7 +91,7 @@ export const MobileSettings = () => {
 
         {/* Accent colour */}
         <div style={{ ...row, flexDirection: 'column', alignItems: 'flex-start' }}>
-          <span style={rowLabel}>Accent Colour</span>
+          <span style={rowLabel}>Accent colour</span>
           <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
             {ACCENTS.map(({ hex, name }) => (
               <button
@@ -121,7 +114,7 @@ export const MobileSettings = () => {
 
         {/* Font size */}
         <div style={row}>
-          <span style={rowLabel}>Text Size</span>
+          <span style={rowLabel}>Text size</span>
           <div style={{ display: 'flex', borderRadius: 'var(--radius-window)', overflow: 'hidden', border: '1px solid var(--color-raised)' }}>
             {FONT_SIZES.map(({ id, label }, i) => {
               const active = fontSize === id
@@ -199,7 +192,7 @@ export const MobileSettings = () => {
         <div style={lastRow}>
           <div style={{ flex: 1 }}>
             <div style={{ ...rowLabel, color: confirmReset ? 'var(--color-red)' : 'var(--color-text)' }}>
-              Reset All Settings
+              Reset all settings
             </div>
             <div style={rowSub}>Restore defaults</div>
           </div>
