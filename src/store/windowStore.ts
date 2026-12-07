@@ -14,6 +14,7 @@ export type WindowState ={
     preMaxY: number,
     preMaxWidth: number,
     preMaxHeight: number,
+    /** Browser: the URL to open. File viewer: the filename. */
     initialPage?: string
 }
 type StoreType ={

@@ -9,7 +9,7 @@ import { MobileFileBrowser } from './apps/MobileFileBrowser'
 import { MobileWeather } from './MobileWeather'
 
 const mobileAppMap: Record<string, React.FC> = {
-  browser:    () => <MobileBrowserWrapper initialPage="/" />,
+  browser:    () => <MobileBrowserWrapper />,
   calculator: Calculator,
   music:      MusicPlayer,
   settings:   MobileSettings,

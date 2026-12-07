@@ -170,7 +170,7 @@ export default function Window({ id, windowData }: WindowProps) {
         display: 'flex',
       }}>
         {id.startsWith('terminal')    && <Terminal />}
-        {id.startsWith('browser')     && <BrowserApp initialPage={windowData.initialPage} />}
+        {id.startsWith('browser')     && <BrowserApp initialUrl={windowData.initialPage} />}
         {id.startsWith('settings')    && <Settings />}
         {id.startsWith('files')       && <FileManager />}
         {id.startsWith('fileviewer')  && <FileViewer filename={windowData.initialPage ?? ''} />}

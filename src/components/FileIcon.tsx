@@ -147,12 +147,12 @@ function openApp(file: DesktopFile) {
 
   if (file.appId === 'browser') {
     ws.openWindow({
-      id: `browser-${(file.initialPage ?? '/').replace(/\//g, '') || 'home'}-${Date.now()}`,
+      id: `browser-${Date.now()}`,
       title: file.name,
       x: 80, y: 60, width: 900, height: 600,
       zIndex: 1, minimised: false, maximised: false,
       preMaxX: 80, preMaxY: 60, preMaxWidth: 900, preMaxHeight: 600,
-      initialPage: file.initialPage ?? '/',
+      initialPage: file.initialPage,
     })
   }
 }

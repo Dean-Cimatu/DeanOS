@@ -4,6 +4,7 @@ import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
 import type { WindowState } from '../store/windowStore'
 import { PixelIcon } from './os/PixelIcon'
+import { HOME_URL, GITHUB_URL } from '../config'
 
 // ── App catalogue ─────────────────────────────────────────────────────────
 
@@ -24,8 +25,8 @@ const ALL_APPS: AppEntry[] = [
   { id: 'terminal',  name: 'Terminal',        iconId: 'terminal',  appId: 'terminal',   category: 'system',    description: 'Command line interface' },
   { id: 'files',     name: 'Files',           iconId: 'files',     appId: 'files',      category: 'system',    description: 'Browse the filesystem' },
   { id: 'settings',  name: 'System Settings', iconId: 'settings',  appId: 'settings',   category: 'system',    description: 'Customise your desktop', singleton: true },
-  { id: 'about',     name: 'About Me',        iconId: 'about',     appId: 'browser',    category: 'portfolio', description: 'Personal background and bio', initialPage: '/about' },
-  { id: 'projects',  name: 'Projects',        iconId: 'projects',  appId: 'browser',    category: 'portfolio', description: 'Portfolio project showcase', initialPage: '/projects' },
+  { id: 'about',     name: 'About me',        iconId: 'about',     appId: 'browser',    category: 'portfolio', description: 'Dean\'s personal site', initialPage: HOME_URL },
+  { id: 'projects',  name: 'Projects',        iconId: 'projects',  appId: 'browser',    category: 'portfolio', description: 'Dean\'s code on GitHub', initialPage: GITHUB_URL },
   { id: 'music',     name: 'Music',           iconId: 'music',     appId: 'music',      category: 'media',     description: 'Spotify music player', singleton: true },
   { id: 'weather',   name: 'Weather',         iconId: 'weather',   appId: 'weather',    category: 'accessories', description: 'Live weather for London', singleton: true },
   { id: 'calculator',name: 'Calculator',      iconId: 'calculator',appId: 'calculator', category: 'accessories', description: 'Standard calculator', singleton: true },
@@ -288,7 +289,7 @@ function AppRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
 function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
   const places: AppEntry[] = [
     { id: 'home',     name: 'Home',     iconId: 'files',    appId: 'files',    category: 'system',    description: 'Home folder' },
-    { id: 'projects', name: 'Projects', iconId: 'projects', appId: 'browser',  category: 'portfolio', description: 'Portfolio projects', initialPage: '/projects' },
+    { id: 'projects', name: 'Projects', iconId: 'projects', appId: 'browser',  category: 'portfolio', description: 'Dean\'s code on GitHub', initialPage: GITHUB_URL },
     { id: 'settings', name: 'Settings', iconId: 'settings', appId: 'settings', category: 'system',    description: 'System settings', singleton: true },
   ]
 

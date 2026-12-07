@@ -17,8 +17,7 @@ export const APP_REGISTRY: AppDefinition[] = [
     defaultSize: { width: 900, height: 600 },
     minSize: { width: 600, height: 400 },
     category: 'internet',
-    description: 'Browse the web and portfolio',
-    initialPage: '/',
+    description: 'Browse the web',
   },
   {
     id: 'terminal',
