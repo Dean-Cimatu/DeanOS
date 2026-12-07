@@ -39,12 +39,15 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   top bar and dock are gone). Dean's desktop icons are bare Gruvbox glyphs
   (GlyphIcon in os/Icon.tsx). Wallpapers are CSS gradients from --wall-*
   tokens. The logged-in user name follows the profile (hooks/useProfile.ts).
-- **Paused here on 2026-12-07 at Dean's request.** Next (rest of Phase 5,
-  slice 3): notifications and tray popovers on the kit, a closer pass on
-  Music, Code Runner and Calculator, then lock screen styling per profile
-  (in the brief), plus Dean's 2026-12-07 notes in the brief (more colour
-  on his profile, a per-user login page, faster minimise). After that: Phase 6 (facts/copy), Phase 7 (fun
-  features one at a time).
+- **Merged as PR #6:** colour on Dean's profile, per-user login page,
+  faster minimise.
+- **On `redesign/apps-pass` (local, not pushed):** Music, Code Runner and
+  Calculator restyled; lock screen per profile (GNOME calm / hyprlock);
+  pixel font fully retired. Waiting for Dean's feedback.
+- **Next:** Phase 5 wrap-up (the brief's stale bits, Photos "Set as
+  wallpaper" once photos exist), then Phase 6: fewer first-login
+  notifications, remove outdated ones (CV is live, car hire), facts and
+  copy, accessibility pass. Then Phase 7 fun features.
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).
 - **Preview:** `npx vite --host` gives http://localhost:5173 (phones are

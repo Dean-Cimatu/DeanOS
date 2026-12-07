@@ -4,7 +4,6 @@ import { useSystemStore } from '../store/systemStore'
 import { playErrorPing, playStartupChime } from '../lib/sounds'
 import { useWallpaper } from '../lib/wallpaper'
 import { useSettingsStore } from '../store/settingsStore'
-import { AppIcon } from './os/AppIcon'
 import { Icon } from './os/Icon'
 
 const PASSWORD = 'password'
@@ -54,36 +53,45 @@ export default function LockScreen() {
     }
   }
 
+  // Guest: GNOME's calm lock screen, a big clock over the blurred
+  // wallpaper. Dean: a hyprlock-style rice, a huge mono clock and a framed
+  // password pill on a darkened wallpaper.
+  const riced = !isGuest
+  const onWall = 'var(--color-on-wallpaper)'
+  const shadow = '0 1px 4px color-mix(in srgb, var(--color-shadow) 55%, transparent)'
+
   return (
     <div
       style={{
         position: 'fixed', inset: 0,
-        ...wallpaperStyle,
-        display: 'flex', flexDirection: 'column',
-        alignItems: 'center',
-        fontFamily: 'var(--font-ui)',
-        overflow: 'hidden',
-        userSelect: 'none',
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
+        fontFamily: 'var(--font-chrome)', overflow: 'hidden', userSelect: 'none',
+        color: onWall, textShadow: shadow, background: 'var(--color-bg)',
       }}
     >
-      {/* Top bar: logo and lock state */}
-      <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0, height: '48px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px',
-      }}>
-        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-blue)' }}>DeanOS</span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>
-          <Icon name="lock" /> Locked
-        </span>
-      </div>
+      {/* The wallpaper, blurred on Guest and dimmed on both so text stays readable */}
+      <div aria-hidden style={{
+        position: 'absolute', inset: riced ? 0 : -40, ...wallpaperStyle,
+        filter: riced ? 'brightness(0.55)' : 'blur(24px) brightness(0.8)',
+      }} />
 
       {/* Clock */}
-      <div style={{ textAlign: 'center', marginTop: 'auto', paddingTop: '80px', zIndex: 1 }}>
-        <div style={{ fontSize: 'var(--text-6xl)', fontWeight: 300, color: 'var(--color-text)', lineHeight: 1 }}>
+      <div style={{ textAlign: 'center', marginTop: riced ? '14vh' : '18vh', zIndex: 1 }}>
+        {riced && (
+          <div style={{ fontSize: 'var(--text-md)', color: 'var(--glyph-yellow)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <Icon name="lock" /> locked
+          </div>
+        )}
+        <div style={{
+          fontSize: riced ? 'calc(var(--text-6xl) * 1.6)' : 'var(--text-6xl)',
+          fontWeight: riced ? 700 : 300, lineHeight: 1, letterSpacing: riced ? '-0.02em' : 0,
+        }}>
           {timeStr}
         </div>
-        <div style={{ fontSize: 'var(--text-xl)', color: 'var(--color-muted)', marginTop: '10px' }}>
-          {dateStr}
+        <div style={{ fontSize: 'var(--text-xl)', marginTop: 12, opacity: 0.85 }}>
+          {riced
+            ? now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toLowerCase()
+            : dateStr}
         </div>
       </div>
 
@@ -93,15 +101,22 @@ export default function LockScreen() {
         initial={{ opacity: 0, y: 20 }}
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
-          marginTop: '48px', marginBottom: 'auto',
+          marginTop: 'auto', marginBottom: '14vh',
           zIndex: 1, width: '320px', maxWidth: 'calc(100vw - 32px)',
         }}
       >
-        <div style={{ marginBottom: '12px' }}>
-          <AppIcon iconId="about" size={64} />
-        </div>
-        <h1 style={{ margin: '0 0 20px', color: 'var(--color-text)', fontSize: 'var(--text-lg)', fontWeight: 600 }}>
-          {isGuest ? 'Guest' : 'Dean Cimatu'}
+        <span aria-hidden style={{
+          width: 72, height: 72, marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          borderRadius: riced ? 'var(--radius-window)' : 'var(--radius-round)',
+          background: riced ? 'var(--color-raised)' : 'color-mix(in srgb, var(--color-on-wallpaper) 25%, transparent)',
+          border: riced ? '2px solid var(--win-border-active)' : 'none',
+          color: riced ? 'var(--win-border-active)' : onWall,
+          fontSize: 'var(--text-xl)', fontWeight: 600, textShadow: 'none',
+        }}>
+          {isGuest ? 'G' : 'DC'}
+        </span>
+        <h1 style={{ margin: '0 0 18px', fontSize: 'var(--text-lg)', fontWeight: 600 }}>
+          {isGuest ? 'Guest' : <><span style={{ color: 'var(--term-green)' }}>dean</span>@<span style={{ color: 'var(--term-cyan)' }}>deanos</span></>}
         </h1>
 
         {isGuest ? (
@@ -111,29 +126,28 @@ export default function LockScreen() {
             onClick={unlock}
             className="btn-reset hv-bg"
             style={{
-              '--bg': 'var(--color-blue)', '--bg-hover': 'color-mix(in srgb, var(--color-blue), var(--color-text) 15%)',
-              color: 'var(--color-bg)', fontWeight: 600, fontSize: 'var(--text-md)',
-              padding: '10px 28px', borderRadius: 'var(--radius-control)',
+              '--bg': 'color-mix(in srgb, var(--color-on-wallpaper) 22%, transparent)',
+              '--bg-hover': 'color-mix(in srgb, var(--color-on-wallpaper) 32%, transparent)',
+              color: onWall, fontWeight: 600, fontSize: 'var(--text-md)', textShadow: 'none',
+              padding: '10px 32px', borderRadius: 'var(--radius-round)', backdropFilter: 'blur(8px)',
             }}
           >
             Unlock
           </button>
         ) : (<>
 
+        {/* hyprlock's input field: a rounded pill with a coloured frame */}
         <div className="field" style={{
           width: '100%',
           display: 'flex', alignItems: 'center',
-          backgroundColor: 'var(--color-surface)',
-          border: `1px solid ${error ? 'var(--color-red)' : 'var(--color-raised)'}`,
-          borderRadius: 'var(--radius-control)',
-          marginBottom: '8px',
+          backgroundColor: 'color-mix(in srgb, var(--color-bg) 85%, transparent)',
+          border: `2px solid ${error ? 'var(--color-red)' : 'var(--win-border-active)'}`,
+          borderRadius: 'var(--radius-round)',
+          marginBottom: '8px', textShadow: 'none',
         }}>
-          <span style={{ padding: '0 10px 0 12px', color: 'var(--color-muted)', display: 'flex' }}>
-            <Icon name="lock" />
-          </span>
           <input
             type="password"
-            placeholder="Password"
+            placeholder="input password..."
             aria-label="Password"
             aria-describedby={attempts > 0 ? 'lock-hint' : undefined}
             aria-invalid={error}
@@ -142,9 +156,9 @@ export default function LockScreen() {
             onChange={e => setPassword(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleUnlock() }}
             style={{
-              flex: 1, minWidth: 0, background: 'transparent', border: 'none',
-              padding: '12px 0', color: 'var(--color-text)',
-              fontSize: 'var(--text-md)', fontFamily: 'var(--font-ui)', caretColor: 'var(--color-blue)',
+              flex: 1, minWidth: 0, background: 'transparent', border: 'none', textAlign: 'center',
+              padding: '12px 0 12px 44px', color: 'var(--color-text)',
+              fontSize: 'var(--text-md)', fontFamily: 'var(--font-mono)', caretColor: 'var(--win-border-active)',
             }}
           />
           <button
@@ -155,18 +169,18 @@ export default function LockScreen() {
             style={{
               '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
               '--fg': password.length > 0 ? 'var(--color-text)' : 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
-              alignSelf: 'stretch', padding: '0 12px', display: 'flex', alignItems: 'center',
-              borderRadius: '0 var(--radius-control) var(--radius-control) 0',
+              width: 36, height: 36, marginRight: 4, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              borderRadius: 'var(--radius-round)',
             }}
           >
             <Icon name="arrowRight" />
           </button>
         </div>
 
-        {attempts > 0 && <div id="lock-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
-          Hint: the password is <span style={{ color: 'var(--color-text)' }}>password</span>
+        {attempts > 0 && <div id="lock-hint" style={{ width: '100%', textAlign: 'center', fontSize: 'var(--text-sm)', opacity: 0.85 }}>
+          hint: the password is <span style={{ color: 'var(--glyph-yellow)' }}>password</span>
         </div>}
-        <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)', color: 'var(--color-red)' }}>
+        <div role="status" style={{ width: '100%', textAlign: 'center', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)', color: 'var(--color-red)' }}>
           {error && 'Incorrect password.'}
         </div>
         </>)}
@@ -174,21 +188,20 @@ export default function LockScreen() {
         <button
           type="button"
           onClick={() => logout()}
-          className="btn-reset hv-fg hv-underline"
-          style={{ '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', marginTop: '12px', fontSize: 'var(--text-sm)' }}
+          className="btn-reset hv-op hv-underline"
+          style={{ '--op': '0.8', '--op-hover': '1', color: onWall, marginTop: '12px', fontSize: 'var(--text-sm)' }}
         >
-          Switch user
+          {riced ? 'switch user' : 'Switch user'}
         </button>
       </motion.div>
 
-      {/* Bottom bar */}
+      {/* Power options, floating over the wallpaper */}
       <div style={{
         position: 'absolute', bottom: 0, left: 0, right: 0,
-        height: '44px', zIndex: 10,
+        height: '48px', zIndex: 10,
         display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
         padding: '0 12px', gap: '2px',
-        borderTop: '1px solid var(--color-raised)',
-        backgroundColor: 'var(--color-surface)',
+        '--color-muted': onWall,
       }}>
         <BottomBtn label="Restart" onClick={restart}><Icon name="refresh" /></BottomBtn>
         <BottomBtn label="Shut down" danger onClick={shutdown}><Icon name="power" /></BottomBtn>

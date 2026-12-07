@@ -95,6 +95,9 @@
   --glyph-paper: var(--color-text); --glyph-slate: var(--color-muted);
 
   /* Code highlighting, for the terminal and code views only */
+  /* Text on an accent-filled button */
+  --color-on-accent: #FFFFFF;
+
   --syntax-comment: var(--color-muted);
   --syntax-string: var(--color-green);
   --syntax-number: var(--color-yellow);
@@ -117,7 +120,7 @@
 
   /* Type */
   --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-  --font-display: 'Pixelify Sans', var(--font-ui);
+  --font-display: var(--font-chrome);
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* One type scale. Nothing smaller than 11px */
@@ -264,6 +267,11 @@
   --wall-3: #3C3836;
   --wall-4: #504945;
   --wall-dot: #3C3836;
+  --color-on-accent: #1D2021;
+  /* Gruvbox syntax colours, as in the gruvbox vim theme */
+  --syntax-comment: #928374; --syntax-string: #B8BB26;
+  --syntax-number: #D3869B; --syntax-keyword: #FB4934;
+  --syntax-builtin: #8EC07C; --syntax-punct: #A89984;
   /* Gruvbox ANSI colours in the terminal */
   --term-cyan: #8EC07C; --term-green: #B8BB26;
   --term-red: #FB4934; --term-yellow: #FABD2F;

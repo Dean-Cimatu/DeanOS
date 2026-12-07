@@ -254,7 +254,7 @@ export default function Calculator() {
       display: 'flex', flexDirection: 'column',
       width: '100%', height: '100%',
       backgroundColor: 'var(--color-bg)',
-      fontFamily: 'var(--font-ui)',
+      fontFamily: 'var(--font-chrome)',
       userSelect: 'none',
     }}>
       {/* Display */}
@@ -289,23 +289,23 @@ export default function Calculator() {
         gap: '6px', padding: '8px 10px 10px',
       }}>
         {BUTTONS.map(btn => (
-          <button className="hv-bg"
+          <button className="hv-bg hv-press"
+            type="button"
             key={btn.label}
             onClick={() => dispatch(btn.action)}
             style={{
-              '--bg': BG[btn.variant], '--bg-hover': BG_HOVER[btn.variant],
+              // "=" is the suggested action, like GNOME Calculator: filled with the accent
+              '--bg': btn.label === '=' ? 'var(--color-blue)' : BG[btn.variant],
+              '--bg-hover': btn.label === '=' ? 'color-mix(in srgb, var(--color-blue), var(--color-text) 15%)' : BG_HOVER[btn.variant],
               gridColumn: btn.colSpan ? `span ${btn.colSpan}` : undefined,
-              color: FG[btn.variant],
+              color: btn.label === '=' ? 'var(--color-on-accent)' : FG[btn.variant],
               border: 'none', borderRadius: 'var(--radius-window)',
               fontSize: 'var(--text-xl)',
               fontWeight: btn.variant === 'number' ? 500 : 600,
-              fontFamily: 'var(--font-ui)',
+              fontFamily: 'var(--font-chrome)',
               cursor: 'pointer',
-              transition: 'background-color var(--duration-fast), transform var(--duration-fast)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
-            onMouseDown={e => { e.currentTarget.style.transform = 'scale(0.95)' }}
-            onMouseUp={e => { e.currentTarget.style.transform = 'scale(1)' }}
           >
             {btn.label}
           </button>
