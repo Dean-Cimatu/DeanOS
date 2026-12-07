@@ -105,7 +105,7 @@ export const MobileAppDrawer = () => {
           </div>
 
           {/* Search bar */}
-          <div style={{
+          <div className="field" style={{
             display: 'flex', alignItems: 'center', gap: 8,
             background: 'color-mix(in srgb, var(--color-text) 8%, transparent)',
             borderRadius: 'var(--radius-window)', padding: '10px 14px',

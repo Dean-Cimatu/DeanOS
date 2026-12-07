@@ -579,6 +579,7 @@ export default function Terminal() {
       {/* Hidden capture input */}
       <input
         ref={inputRef}
+        aria-label="Terminal command"
         value={input}
         autoFocus
         onChange={e => setInput(e.target.value)}

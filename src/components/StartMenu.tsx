@@ -140,9 +140,9 @@ export default function StartMenu({ onClose }: { onClose: () => void }) {
         </div>
         {/* Search */}
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '8px' }}>
-          <div style={{
+          <div className="field" style={{
             flex: 1, display: 'flex', alignItems: 'center',
-            backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)',
+            backgroundColor: 'var(--color-bg)', border: '1px solid var(--color-raised)',
             borderRadius: 'var(--radius-window)', padding: '6px 12px', gap: '7px',
           }}>
             <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="search" /></span>

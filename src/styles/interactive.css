@@ -21,6 +21,16 @@
   outline-offset: 2px;
 }
 
+/* A text input styled as part of a larger field (icon, input, button) gets
+   the ring around the whole field instead of around the bare input. */
+.field:focus-within {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.field input:focus-visible {
+  outline: none !important;
+}
+
 /* Strips browser button styling so a <button> can look like anything.
    Use a real button for anything clickable: it gets Tab, Enter and Space
    for free, where a clickable div gets none of them. */

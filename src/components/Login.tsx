@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore } from '../store/systemStore'
 import { unlockAudio, playErrorPing, playStartupChime } from '../lib/sounds'
-import { type ReactNode } from 'react'
 import { useWallpaper } from '../lib/wallpaper'
 import { useSettingsStore } from '../store/settingsStore'
+import { AppIcon } from './os/AppIcon'
+import { PixelIcon } from './os/PixelIcon'
 
 const PASSWORD = 'password'
 
@@ -17,73 +18,24 @@ function useClock() {
   return now
 }
 
-// ── Icons ──────────────────────────────────────────────────────────────────────
-
-function LockIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-    </svg>
-  )
-}
-
-function ArrowIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="5" y1="12" x2="19" y2="12"/>
-      <polyline points="12 5 19 12 12 19"/>
-    </svg>
-  )
-}
-
-function PowerIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
-      <line x1="12" y1="2" x2="12" y2="12"/>
-    </svg>
-  )
-}
-
-function KeyboardIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="6" width="20" height="12" rx="2"/>
-      <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h12"/>
-    </svg>
-  )
-}
-
-function A11yIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="7" r="2"/>
-      <path d="M12 22V13M8 13l-2 4M16 13l2 4M8 10l4 3 4-3"/>
-    </svg>
-  )
-}
-
-// ── Bottom bar button ──────────────────────────────────────────────────────────
-
 function BarBtn({ children, title, danger = false, onClick }: {
   children: ReactNode
   title: string
   danger?: boolean
-  onClick?: () => void
+  onClick: () => void
 }) {
   return (
     <button
-      className="hv-bg hv-fg"
+      type="button"
+      className="btn-reset hv-bg hv-fg"
       title={title}
       onClick={onClick}
       style={{
-        '--bg': 'transparent', '--bg-hover': 'color-mix(in srgb, var(--color-text) 12%, transparent)',
-        '--fg': 'color-mix(in srgb, var(--color-text) 50%, transparent)', '--fg-hover': danger ? 'var(--color-red)' : 'var(--color-text)',
+        '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+        '--fg': 'var(--color-muted)', '--fg-hover': danger ? 'var(--color-red)' : 'var(--color-text)',
         display: 'flex', alignItems: 'center', gap: '6px',
-        padding: '6px 12px', borderRadius: 'var(--radius-window)', border: 'none',
-        fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
-        transition: 'background var(--duration-fast), color var(--duration-fast)',
+        padding: '6px 12px', borderRadius: 'var(--radius-control)',
+        fontSize: 'var(--text-sm)',
       }}
     >
       {children}
@@ -102,7 +54,6 @@ export default function Login() {
   const [attempts, setAttempts] = useState(0)
   const [error, setError] = useState(false)
   const [loggingIn, setLoggingIn] = useState(false)
-  const [focused, setFocused] = useState(false)
   const [autoTyping, setAutoTyping] = useState(false)
   const autoTypingRef = useRef(false)
 
@@ -115,6 +66,13 @@ export default function Login() {
   useEffect(() => {
     formControls.start({ opacity: 1, y: 0, transition: { type: 'spring', stiffness: 240, damping: 22, delay: 0.2 } })
   }, [])
+
+  const enter = async () => {
+    setLoggingIn(true)
+    playStartupChime()
+    await formControls.start({ opacity: 0, scale: 1.03, transition: { duration: 0.3 } })
+    setLoggedIn(true)
+  }
 
   const startAutoType = () => {
     autoTypingRef.current = true
@@ -130,12 +88,7 @@ export default function Login() {
         setTimeout(typeNext, 120)
       } else {
         // Small pause after last char, then submit
-        setTimeout(async () => {
-          setLoggingIn(true)
-          playStartupChime()
-          await formControls.start({ opacity: 0, scale: 1.03, transition: { duration: 0.3 } })
-          setLoggedIn(true)
-        }, 400)
+        setTimeout(enter, 400)
       }
     }
 
@@ -146,10 +99,7 @@ export default function Login() {
   const handleLogin = async () => {
     if (loggingIn || autoTypingRef.current) return
     if (password === PASSWORD) {
-      setLoggingIn(true)
-      playStartupChime()
-      await formControls.start({ opacity: 0, scale: 1.03, transition: { duration: 0.3 } })
-      setLoggedIn(true)
+      await enter()
     } else {
       playErrorPing()
       const newAttempts = attempts + 1
@@ -163,6 +113,12 @@ export default function Login() {
         setTimeout(() => setError(false), 3500)
       }
     }
+  }
+
+  // A guest skips the password and lands on the same desktop
+  const handleGuest = () => {
+    if (loggingIn || autoTypingRef.current) return
+    enter()
   }
 
   return (
@@ -179,221 +135,141 @@ export default function Login() {
         userSelect: 'none',
       }}
     >
-      {/* ── Faint vignette ── */}
+      {/* ── Top bar: logo and clock ── */}
       <div style={{
-        position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, color-mix(in srgb, var(--color-shadow) 55%, transparent) 100%)',
-      }} />
+        position: 'absolute', top: 0, left: 0, right: 0,
+        height: '48px', zIndex: 10,
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 20px',
+      }}>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-text)' }}>DeanOS</span>
+        <span style={{ fontSize: 'var(--text-md)', color: 'var(--color-muted)' }}>{timeStr}, {dateStr}</span>
+      </div>
 
-      {/* ── Top bar: clock (left) ── */}
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        style={{
-          position: 'absolute', top: 0, left: 0, right: 0,
-          height: '52px', zIndex: 10,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '0 24px',
-        }}
-      >
-        {/* Clock centred in bar */}
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 'var(--text-md)', fontWeight: 500, color: 'color-mix(in srgb, var(--color-text) 75%, transparent)',
-            fontFamily: 'var(--font-ui)', letterSpacing: '0.04em',
-          }}>
-            {timeStr} &nbsp;·&nbsp; {dateStr}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* ── Centre: floating login (no card border) ── */}
+      {/* ── Centre: the login form ── */}
       <motion.div
         animate={formControls}
         initial={{ opacity: 0, y: 24 }}
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
           flex: 1, justifyContent: 'center',
-          zIndex: 1, width: '320px',
+          zIndex: 1, width: '440px', maxWidth: 'calc(100vw - 32px)',
         }}
       >
-        {/* Avatar */}
-        <div style={{
-          width: 96, height: 96, borderRadius: 'var(--radius-round)',
-          background: 'linear-gradient(145deg, var(--color-blue) 0%, var(--color-blue) 100%)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 'var(--text-3xl)', fontWeight: 700, color: 'var(--color-text)',
-          fontFamily: 'var(--font-mono)',
-          boxShadow: '0 4px 32px color-mix(in srgb, var(--color-shadow) 50%, transparent), 0 0 0 3px color-mix(in srgb, var(--color-text) 10%, transparent)',
-          marginBottom: '18px',
-        }}>
-          DC
+        <div style={{ marginBottom: '16px' }}>
+          <AppIcon iconId="about" size={96} />
         </div>
-
-        {/* Name */}
-        <div style={{
-          fontSize: 'var(--text-xl)', fontWeight: 400, color: 'color-mix(in srgb, var(--color-text) 92%, transparent)',
-          letterSpacing: '0.01em', marginBottom: '4px',
-        }}>
+        <h1 style={{ margin: '0 0 4px', fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--color-text)' }}>
           Dean Cimatu
-        </div>
-        <div style={{
-          fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 35%, transparent)',
-          fontFamily: 'var(--font-mono)', marginBottom: '28px',
-        }}>
+        </h1>
+        <div style={{ fontSize: 'var(--text-base)', color: 'var(--color-muted)', marginBottom: '28px' }}>
           dean
         </div>
 
-        {/* Password row — lock icon | input | arrow button */}
-        <div style={{
-          width: '100%', position: 'relative',
-          display: 'flex', alignItems: 'center',
-          backgroundColor: 'color-mix(in srgb, var(--color-text) 10%, transparent)',
-          border: `1px solid ${error ? 'color-mix(in srgb, var(--color-red) 70%, transparent)' : focused ? 'color-mix(in srgb, var(--color-text) 45%, transparent)' : 'color-mix(in srgb, var(--color-text) 18%, transparent)'}`,
-          borderRadius: 'var(--radius-window)',
-          backdropFilter: 'blur(12px)',
-          transition: 'border-color var(--duration-fast)',
-          marginBottom: '10px',
-        }}>
-          {/* Lock icon */}
-          <span style={{
-            padding: '0 12px', color: 'color-mix(in srgb, var(--color-text) 35%, transparent)',
-            display: 'flex', alignItems: 'center', flexShrink: 0,
+        {/* Password field and guest button, side by side */}
+        <div style={{ width: '100%', display: 'flex', gap: '8px', marginBottom: '10px' }}>
+          <div className="field" style={{
+            flex: 1, minWidth: 0,
+            display: 'flex', alignItems: 'center',
+            backgroundColor: 'var(--color-surface)',
+            border: `1px solid ${error ? 'var(--color-red)' : 'var(--color-raised)'}`,
+            borderRadius: 'var(--radius-control)',
           }}>
-            <LockIcon />
-          </span>
-
-          <input
-            type="password"
-            placeholder="Password"
-            autoFocus
-            readOnly={autoTyping}
-            value={password}
-            onChange={e => { if (!autoTyping) setPassword(e.target.value) }}
-            onKeyDown={e => {
-              if (autoTyping) return
-              setCapsLock(e.getModifierState('CapsLock'))
-              if (e.key === 'Enter') handleLogin()
-            }}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            style={{
-              flex: 1,
-              background: 'transparent',
-              border: 'none',
-              outline: 'none',
-              padding: '13px 0',
-              color: autoTyping ? 'color-mix(in srgb, var(--color-blue) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 92%, transparent)',
-              fontSize: 'var(--text-lg)',
-              fontFamily: 'var(--font-ui)',
-              caretColor: 'var(--color-blue)',
-              cursor: autoTyping ? 'default' : 'text',
-            }}
-          />
-
-          {/* Submit arrow */}
+            <span style={{ padding: '0 10px 0 12px', color: 'var(--color-muted)', display: 'flex' }}>
+              <PixelIcon name="lock" />
+            </span>
+            <input
+              type="password"
+              placeholder="Password"
+              aria-label="Password"
+              aria-describedby="login-hint"
+              aria-invalid={error}
+              autoFocus
+              readOnly={autoTyping}
+              value={password}
+              onChange={e => { if (!autoTyping) setPassword(e.target.value) }}
+              onKeyDown={e => {
+                if (autoTyping) return
+                setCapsLock(e.getModifierState('CapsLock'))
+                if (e.key === 'Enter') handleLogin()
+              }}
+              style={{
+                flex: 1, minWidth: 0,
+                background: 'transparent', border: 'none',
+                padding: '12px 0',
+                color: 'var(--color-text)',
+                fontSize: 'var(--text-lg)', fontFamily: 'var(--font-ui)',
+                caretColor: 'var(--color-blue)',
+                cursor: autoTyping ? 'default' : 'text',
+              }}
+            />
+            <button
+              type="button"
+              aria-label="Log in"
+              onClick={handleLogin}
+              className="btn-reset hv-bg hv-fg"
+              style={{
+                '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+                '--fg': password.length > 0 ? 'var(--color-text)' : 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+                alignSelf: 'stretch', padding: '0 12px', display: 'flex', alignItems: 'center',
+                borderRadius: '0 var(--radius-control) var(--radius-control) 0',
+              }}
+            >
+              <PixelIcon name="arrowRight" />
+            </button>
+          </div>
           <button
-            className="hv-fg"
-            onClick={handleLogin}
+            type="button"
+            onClick={handleGuest}
+            className="btn-reset hv-bg"
             style={{
-              padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer',
-              '--fg': password.length > 0 ? 'color-mix(in srgb, var(--color-text) 85%, transparent)' : 'color-mix(in srgb, var(--color-text) 20%, transparent)',
-              '--fg-hover': password.length > 0 ? 'var(--color-blue)' : undefined,
-              display: 'flex', alignItems: 'center', flexShrink: 0,
-              transition: 'color var(--duration-fast)',
+              '--bg': 'var(--color-raised)', '--bg-hover': 'var(--color-surface)',
+              border: '1px solid var(--color-raised)',
+              padding: '0 14px', borderRadius: 'var(--radius-control)',
+              color: 'var(--color-text)', fontSize: 'var(--text-base)', whiteSpace: 'nowrap',
             }}
           >
-            <ArrowIcon />
+            Continue as guest
           </button>
         </div>
 
-        {/* Caps lock + error */}
-        <div style={{ width: '100%', minHeight: '20px', textAlign: 'center' }}>
-          {!autoTyping && capsLock && (
-            <div style={{ color: 'var(--color-yellow)', fontSize: 'var(--text-sm)' }}>
-              Caps Lock is on
-            </div>
-          )}
-          {autoTyping && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div style={{ color: 'color-mix(in srgb, var(--color-blue) 70%, transparent)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)' }}>
-                entering password automatically…
-              </div>
-            </motion.div>
-          )}
-          {!autoTyping && error && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <div style={{ color: 'color-mix(in srgb, var(--color-red) 90%, transparent)', fontSize: 'var(--text-sm)' }}>
-                Incorrect password
-                {attempts >= 1 && (
-                  <span style={{ color: 'color-mix(in srgb, var(--color-text) 30%, transparent)' }}>
-                    {' — '}hint: <span style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-mono)' }}>password</span>
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          )}
+        {/* The hint is always on show; errors and status appear on the line below */}
+        <div id="login-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
+          Hint: the password is <span style={{ color: 'var(--color-text)' }}>password</span>
+        </div>
+        <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)' }}>
+          {!autoTyping && error && <span style={{ color: 'var(--color-red)' }}>Incorrect password.</span>}
+          {!autoTyping && !error && capsLock && <span style={{ color: 'var(--color-yellow)' }}>Caps Lock is on.</span>}
+          {autoTyping && <span style={{ color: 'var(--color-muted)' }}>Typing the password for you…</span>}
         </div>
       </motion.div>
 
-      {/* ── Bottom action bar (Mint Slick Greeter style) ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.3 }}
-        style={{
-          position: 'absolute', bottom: 0, left: 0, right: 0,
-          height: '48px', zIndex: 10,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 12px',
-          borderTop: '1px solid color-mix(in srgb, var(--color-text) 6%, transparent)',
-          backgroundColor: 'color-mix(in srgb, var(--color-shadow) 35%, transparent)',
-          backdropFilter: 'blur(12px)',
-        }}
-      >
-        {/* Left: session / keyboard / accessibility */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-          <BarBtn title="Session">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-            DeanOS
-          </BarBtn>
-          <BarBtn title="Keyboard layout">
-            <KeyboardIcon />
-            EN
-          </BarBtn>
-          <BarBtn title="Accessibility">
-            <A11yIcon />
-          </BarBtn>
+      {/* ── Bottom bar ── */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0,
+        height: '44px', zIndex: 10,
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 12px',
+        borderTop: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--color-surface)',
+        fontSize: 'var(--text-sm)', color: 'var(--color-muted)',
+      }}>
+        <div style={{ display: 'flex', gap: '16px', padding: '0 8px' }}>
+          <span>Session: DeanOS</span>
+          <span>Keyboard: EN</span>
         </div>
-
-        {/* Centre: hostname */}
-        <span style={{ color: 'color-mix(in srgb, var(--color-text) 18%, transparent)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)' }}>
-          deanos-pc
-        </span>
-
-        {/* Right: power buttons */}
+        <span>deanos-pc</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-          <BarBtn title="Suspend" onClick={() => {}}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            Suspend
-          </BarBtn>
           <BarBtn title="Restart" onClick={restart}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
-            </svg>
+            <PixelIcon name="refresh" />
             Restart
           </BarBtn>
-          <BarBtn title="Shut Down" danger onClick={shutdown}>
-            <PowerIcon />
-            Shut Down
+          <BarBtn title="Shut down" danger onClick={shutdown}>
+            <PixelIcon name="power" />
+            Shut down
           </BarBtn>
         </div>
-      </motion.div>
+      </div>
     </div>
   )
 }

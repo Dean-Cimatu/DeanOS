@@ -3,16 +3,6 @@ import { motion } from 'framer-motion'
 import { useSystemStore } from '../store/systemStore'
 import { playPostBeep } from '../lib/sounds'
 
-// ── ASCII art header ──────────────────────────────────────────────────────────
-
-const ASCII_ART = `\
-██████╗ ███████╗ █████╗ ███╗   ██╗ ██████╗ ███████╗
-██╔══██╗██╔════╝██╔══██╗████╗  ██║██╔═══██╗██╔════╝
-██║  ██║█████╗  ███████║██╔██╗ ██║██║   ██║███████╗
-██║  ██║██╔══╝  ██╔══██║██║╚██╗██║██║   ██║╚════██║
-██████╔╝███████╗██║  ██║██║ ╚████║╚██████╔╝███████║
-╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝`
-
 // ── POST scroll lines ─────────────────────────────────────────────────────────
 
 interface PostEntry {
@@ -117,7 +107,7 @@ function renderPostLine(text: string) {
 // ── Constants ─────────────────────────────────────────────────────────────────
 
 const LINE_H = 20 // px per line
-const HEADER_H = 140 // approx height of ASCII art + subtitle + divider
+const HEADER_H = 140 // approx height of the wordmark, subtitle and divider
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms))
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -184,28 +174,20 @@ export default function Boot() {
         padding: '24px 5%',
       }}
     >
-      {/* ── ASCII art header ── */}
+      {/* ── Splash: the DeanOS wordmark ── */}
       <div style={{ flexShrink: 0 }}>
-        <pre style={{
-          color: 'var(--color-blue)',
-          fontSize: 'var(--text-xs)',
-          lineHeight: '15px',
-          margin: 0,
-          letterSpacing: '0.01em',
-        }}>
-          {ASCII_ART}
-        </pre>
         <div style={{
-          color: 'var(--color-muted)',
-          fontSize: 'var(--text-xs)',
-          marginTop: '8px',
-          letterSpacing: '0.04em',
+          fontFamily: 'var(--font-display)', fontSize: 'var(--text-5xl)',
+          color: 'var(--color-text)', lineHeight: 1,
         }}>
-          version 2.1.0 &nbsp;·&nbsp; kernel 6.1.0-deanos &nbsp;·&nbsp; x86_64
+          DeanOS
+        </div>
+        <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)', marginTop: '10px' }}>
+          Version 2.1.0, kernel 6.1.0-deanos, x86_64
         </div>
         <div style={{
           borderBottom: '1px solid var(--color-surface)',
-          marginTop: '12px',
+          marginTop: '16px',
           marginBottom: '14px',
         }} />
       </div>
