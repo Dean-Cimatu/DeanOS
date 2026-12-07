@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Icon } from '../os/Icon'
 
-const INITIAL_CODE = `// hello_world.js — DeanOS v2.1.0
+const INITIAL_CODE = `// hello_world.js, DeanOS v2.1.0
 // A simple greeting from the OS kernel.
 
 function greet(name) {
@@ -15,7 +15,7 @@ function greet(name) {
 
 const user = 'dean'
 console.log(greet(user))
-console.log('DeanOS v2.1.0 — all systems nominal.')
+console.log('DeanOS v2.1.0, all systems nominal.')
 console.log(\`Loaded at: \${new Date().toLocaleTimeString()}\`)
 `
 

@@ -123,7 +123,7 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
       </div>
 
       {/* Bookmarks */}
-      <nav aria-label="Bookmarks" style={{ display: 'flex', gap: '2px', padding: '4px 8px', borderBottom: '1px solid var(--color-raised)', flexShrink: 0, overflowX: 'auto' }}>
+      <nav aria-label="Bookmarks" style={{ fontFamily: 'var(--font-chrome)', display: 'flex', gap: '2px', padding: '4px 8px', borderBottom: '1px solid var(--color-raised)', flexShrink: 0, overflowX: 'auto' }}>
         {BOOKMARKS.map(b => (
           <button
             key={b.url}

@@ -68,6 +68,10 @@
   --titlebar-height: 36px;
   --tiling-gap: 0px;
 
+  /* App chrome: sidebars, toolbars and list labels */
+  --font-chrome: var(--font-ui);
+  --sidebar-bg: var(--color-bg);
+
   /* Wallpaper ramp, darkest to lightest, plus the dot colour for Plain */
   --wall-0: var(--color-shadow);
   --wall-1: var(--color-bg);
@@ -180,6 +184,10 @@
   --win-border-active: transparent;
   --titlebar-bg: #FFFFFF;
   --titlebar-height: 46px;
+  /* libadwaita proportions: rounder controls and cards, grey sidebars */
+  --radius-control: 8px;
+  --radius-window: 12px;
+  --sidebar-bg: #EBEBED;
 
   --wall-0: #1A5FB4;
   --wall-1: #3584E4;
@@ -226,6 +234,11 @@
   --titlebar-bg: #1D2021;
   --titlebar-height: 28px;
   --tiling-gap: 8px;
+  /* Crisp corners, monospace chrome, sidebars on the darkest tone */
+  --radius-control: 3px;
+  --radius-window: 4px;
+  --font-chrome: var(--font-mono);
+  --sidebar-bg: #1D2021;
 
   --wall-0: #141617;
   --wall-1: #1D2021;

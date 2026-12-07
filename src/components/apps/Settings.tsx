@@ -91,7 +91,7 @@ export default function Settings() {
       {/* ── Sidebar ── */}
       <div style={{
         width: 200, flexShrink: 0,
-        backgroundColor: 'var(--color-bg)', borderRight: '1px solid var(--color-raised)',
+        backgroundColor: 'var(--sidebar-bg)', borderRight: '1px solid var(--color-raised)', fontFamily: 'var(--font-chrome)',
         display: 'flex', flexDirection: 'column', padding: '12px 8px',
         overflowY: 'auto',
       }}>
@@ -279,7 +279,7 @@ export default function Settings() {
                 <div style={{ fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-display)', color: 'var(--color-blue)', marginBottom: '6px' }}>
                   DeanOS
                 </div>
-                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>v2.1.0 — Kernel 6.1.0-deanos</div>
+                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>v2.1.0, kernel 6.1.0-deanos</div>
                 <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', marginTop: '2px' }}>
                   A browser-based portfolio OS
                 </div>

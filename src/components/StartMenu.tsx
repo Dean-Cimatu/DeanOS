@@ -110,7 +110,8 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
         boxShadow: 'var(--shadow-menu)',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden', zIndex: 2000,
-        fontFamily: 'var(--font-ui)',
+        // Riced launchers are monospace; GNOME's stays in the UI font
+        fontFamily: 'var(--font-chrome)',
       }}
     >
       {/* ── Header: user info ── */}
@@ -143,7 +144,7 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
               style={{
                 background: 'none', border: 'none', outline: 'none',
                 color: 'var(--color-text)', fontSize: 'var(--text-base)', flex: 1, minWidth: 0,
-                fontFamily: 'var(--font-ui)',
+                fontFamily: 'var(--font-chrome)',
               }}
             />
             {query && (
@@ -236,7 +237,7 @@ function FavRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
       padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
       color: 'var(--color-text)',
       fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
-      fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast)',
+      fontFamily: 'var(--font-chrome)', transition: 'background var(--duration-fast)',
     }}
     >
       <AppIcon iconId={app.iconId} size={22} />
@@ -255,7 +256,7 @@ function CatRow({ cat, active, onClick }: {
       padding: '7px 10px', borderRadius: 'var(--radius-window)', border: 'none',
       color: active ? 'var(--color-blue)' : 'var(--color-muted)',
       fontSize: 'var(--text-sm)', cursor: 'pointer', width: '100%', textAlign: 'left',
-      fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
+      fontFamily: 'var(--font-chrome)', transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >
       <Icon name={cat.icon} />
@@ -272,7 +273,7 @@ function AppRow({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
       padding: '8px 10px', borderRadius: 'var(--radius-window)', border: 'none',
       color: 'var(--color-text)',
       cursor: 'pointer', width: '100%', textAlign: 'left',
-      fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast)',
+      fontFamily: 'var(--font-chrome)', transition: 'background var(--duration-fast)',
     }}
     >
       <AppIcon iconId={app.iconId} size={32} />
@@ -297,7 +298,7 @@ function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px',
       border: 'none', 
       cursor: 'pointer', padding: '6px 10px', borderRadius: 'var(--radius-window)',
-      fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)',
+      fontSize: 'var(--text-xs)', fontFamily: 'var(--font-chrome)',
       transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >
@@ -337,7 +338,7 @@ function PlaceBtn({ app, onLaunch }: { app: AppEntry; onLaunch: () => void }) {
       display: 'flex', alignItems: 'center', gap: '7px',
       border: 'none', 
       cursor: 'pointer', padding: '5px 10px', borderRadius: 'var(--radius-window)',
-      fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
+      fontSize: 'var(--text-sm)', fontFamily: 'var(--font-chrome)',
       transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >

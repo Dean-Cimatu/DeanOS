@@ -13,7 +13,7 @@ const PHOTOS: Photo[] = [
   {
     id: 'fs-trackday',
     title: 'Formula Student Track Day',
-    subtitle: 'MDX Racing — out on track testing the car',
+    subtitle: 'MDX Racing, out on track testing the car',
     date: 'Jul 2025',
     gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-muted) 100%)',
     tags: ['Motorsport', 'MDX Racing', 'Testing'],
@@ -21,7 +21,7 @@ const PHOTOS: Photo[] = [
   {
     id: 'fs-workshop',
     title: 'Formula Student Workshop',
-    subtitle: 'Computer vision sprint — YOLO cone detection integration',
+    subtitle: 'Computer vision sprint: YOLO cone detection',
     date: 'May 2025',
     gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 40%, var(--color-muted) 100%)',
     tags: ['Engineering', 'Motorsport', 'AI'],
@@ -29,7 +29,7 @@ const PHOTOS: Photo[] = [
   {
     id: 'mdx-hackathon',
     title: 'MDX Hackathon',
-    subtitle: '24-hour build at Middlesex — StudyBuddy built here',
+    subtitle: '24-hour build at Middlesex, where StudyBuddy was made',
     date: 'Mar 2026',
     gradient: 'linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 50%, var(--color-raised) 100%)',
     tags: ['Hackathon', 'React', 'Claude API'],
@@ -37,7 +37,7 @@ const PHOTOS: Photo[] = [
   {
     id: 'carhire',
     title: 'Car Hire System Launch',
-    subtitle: 'Shipped the full-stack car hire platform — C#, ASP.NET, Azure',
+    subtitle: 'Shipped the car hire platform: C#, ASP.NET, Azure',
     date: 'Apr 2026',
     gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-raised) 100%)',
     tags: ['Full-stack', 'Solo', 'Live'],
@@ -53,15 +53,6 @@ export default function PhotoViewer() {
       width: '100%', height: '100%',
       backgroundColor: 'var(--color-bg)', fontFamily: 'var(--font-ui)',
     }}>
-      {/* Header */}
-      <div style={{
-        padding: '14px 20px', borderBottom: '1px solid var(--color-raised)',
-        backgroundColor: 'var(--color-surface)', flexShrink: 0,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      }}>
-        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontWeight: 600 }}>Photos</span>
-        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>{PHOTOS.length} photos</span>
-      </div>
 
       {selected ? (
         /* ── Light box ── */
