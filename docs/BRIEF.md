@@ -193,6 +193,14 @@ deliberately hides it, and the main JS chunk is under 500 KB.
 - Dean's photos as selectable wallpapers (and in the Photos app, with
   "Set as wallpaper"). Location data stripped, sizes optimised.
 - Retire the Synthwave, Arcade and Calm themes and the accent picker.
+- Dean's notes (2026-12-07), to do in this phase:
+  - Dean's profile is too plain in colour. Bring in more of the Gruvbox
+    accents (bar modules, window icons, focus states, terminal, app
+    highlights) so it feels like a lived-in rice, without going neon.
+  - The login page is dull. Make it change with the user: picking Guest
+    shows a light, friendly greeter; picking Dean switches to a riced
+    Gruvbox greeter (mono type, his wallpaper), so the two feel distinct.
+  - Minimising is a little too slow. Speed up the genie animation.
 Done when: every screen is screenshotted in both profiles at 1440x900
 and 390x844, nothing looks out of place in either, and every
 interactive element is reachable by Tab.
@@ -201,6 +209,12 @@ interactive element is reachable by Tab.
 Update anything that states facts: Terminal commands (projects, skills,
 contact, neofetch), desktop .md files, resume.txt, fileContents.ts.
 Rewrite copy plainly, then review it with the unslop or slop-stopper skill.
+- First login fires too many notifications at once. Cut it to one quiet
+  welcome at most; anything else waits or goes to the notification list
+  without a toast.
+- Remove outdated notifications: "CV is live" (the page is gone) and
+  "Car Hire System ... is live" (the site is offline). Check every other
+  notification against the facts below.
 Run an accessibility pass (ui-ux-behaves:review or design:accessibility-review).
 Done when: every fact below is reflected, and the review findings are fixed
 or listed for Dean.
@@ -240,7 +254,9 @@ small games.
 - Formula Student AI: logistics and management role.
 - Links: deancimatu.com, github.com/Dean-Cimatu, linkedin.com/in/dean-cimatu.
 - Offline projects (mention as past work only, no live links):
-  StudyBuddy, EasyHire car hire.
+  StudyBuddy, EasyHire car hire. The car hire site
+  (carhire.deancimatu.com) is down for good because hosting cost too
+  much; nothing may say it is live or link to it.
 - No "open to placement 2025/26" anywhere.
 
 ## Out of scope
