@@ -25,6 +25,13 @@
      shadow in every profile, like on real desktops */
   --color-on-wallpaper: #FFFFFF;
 
+  /* App and file icons are drawn objects (paper, outline, detail). They
+     keep these colours in every profile so they read on any wallpaper. */
+  --icon-outline: #1C1B1A;
+  --icon-paper: #F2EFE8;
+  --icon-detail: #A8A49C;
+  --icon-dark: #3A3836;
+
   /* Darkest value, only used as the base for shadows and scrims */
   --color-shadow: #0E0D12;
 

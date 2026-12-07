@@ -1,16 +1,6 @@
-import { GLYPHS, FILES, TILE } from './pixelIcons'
+import { GLYPHS, FILES } from './pixelIcons'
 
 type Layer = { fill: string; opacity?: number; d: string }
-
-// Tones used by app tiles and file icons
-const TONES: Record<string, string> = {
-  k: 'var(--color-shadow)',
-  w: 'var(--color-text)',
-  m: 'var(--color-muted)',
-  r: 'var(--color-raised)',
-  s: 'var(--color-surface)',
-  b: 'var(--color-bg)',
-}
 
 // UI icons follow the text colour of whatever they sit in, so a button's
 // hover colour reaches its icon too. Dark tones become see-through.
@@ -44,30 +34,16 @@ function toLayers(grid: string[], offset: number, tone: (ch: string) => { fill: 
   return [...paths.values()]
 }
 
-// Which tile colour each app gets. Families share a colour: the web is a,
-// files and work are b, tools are c, media is d, play is e, connections f.
-const APP_TILE: Record<string, string> = {
-  browser: 'a', weather: 'a', info: 'a',
-  files: 'b', projects: 'b', resume: 'b',
-  settings: 'c', calculator: 'c', github: 'c', roguesurvivor: 'c',
-  music: 'd', about: 'd', photos: 'd',
-  games: 'e', code: 'e', picoracer: 'e',
-  linkedin: 'f', mail: 'f',
+// App and file drawings use the fixed icon colours (see tokens.css)
+const ICON_TONES: Record<string, string> = {
+  k: 'var(--icon-outline)',
+  w: 'var(--icon-paper)',
+  m: 'var(--icon-detail)',
+  b: 'var(--icon-dark)',
 }
 
-/** Tile tones for one app: tile colour, ink on top, and a softer ink. */
-function tileTones(iconId: string): Record<string, string> {
-  const t = APP_TILE[iconId]
-  if (!t) return TONES
-  const tile = `var(--tile-${t})`
-  const ink = `var(--tile-${t}-ink)`
-  return { ...TONES, r: tile, w: ink, m: `color-mix(in srgb, ${ink} 55%, ${tile})` }
-}
-
-// Files: folders take the folder colour; documents stay paper white
-const FILE_TONES: Record<string, Record<string, string>> = {
-  folder: { ...TONES, m: 'var(--folder)', w: 'color-mix(in srgb, var(--folder), var(--color-text) 45%)' },
-}
+// Icon ids that share a drawing
+const ALIASES: Record<string, string> = { files: 'folder', resume: 'document' }
 
 const cache = new Map<string, Layer[]>()
 
@@ -76,18 +52,9 @@ function layersFor(name: string, kind: 'app' | 'ui'): Layer[] | null {
   const hit = cache.get(key)
   if (hit) return hit
   let layers: Layer[] | null = null
-  if (FILES[name]) {
-    const tones = FILE_TONES[name] ?? TONES
-    layers = toLayers(FILES[name], 0, ch => (tones[ch] ? { fill: tones[ch] } : undefined))
-  } else if (GLYPHS[name] && kind === 'app') {
-    // Stamp the glyph into the tile's 10x10 hole, then draw the whole tile
-    const glyph = GLYPHS[name]
-    const merged = TILE.map((row, y) =>
-      y >= 3 && y < 13
-        ? row.slice(0, 3) + [...glyph[y - 3]].map(ch => (ch === '.' ? 'r' : ch)).join('') + row.slice(13)
-        : row)
-    const tones = tileTones(name)
-    layers = toLayers(merged, 0, ch => (tones[ch] ? { fill: tones[ch] } : undefined))
+  const drawing = FILES[ALIASES[name] ?? name]
+  if (kind === 'app' && drawing) {
+    layers = toLayers(drawing, 0, ch => (ICON_TONES[ch] ? { fill: ICON_TONES[ch] } : undefined))
   } else if (GLYPHS[name]) {
     layers = toLayers(GLYPHS[name], 3, ch => UI_TONES[ch])
   }
@@ -129,7 +96,7 @@ export function PixelIcon({ name, size = 16, label }: { name: string; size?: num
 }
 
 /**
- * An app or file icon: a glyph on a raised tile, or a full file drawing.
+ * An app or file icon: a full drawing of the object, like a document page.
  * The box is always `size` square; the art inside snaps to whole pixels.
  */
 export function AppIcon({ iconId, size = 48 }: { iconId: string; size?: number }) {
