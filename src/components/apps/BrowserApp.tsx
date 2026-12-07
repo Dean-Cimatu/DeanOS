@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { HOME_URL, BOOKMARKS, FRAME_BLOCKED_HOSTS } from '../../config'
+import { START_URL, BOOKMARKS, FRAMEABLE_HOSTS } from '../../config'
+import StartPage from './browser/StartPage'
+import { toUrl } from '../../lib/url'
 import { Icon } from '../os/Icon'
 
 // A page that has not loaded after this long gets the fallback card
@@ -7,33 +9,16 @@ const LOAD_TIMEOUT_MS = 8000
 
 type Status = 'loading' | 'loaded' | 'blocked' | 'timeout'
 
-/**
- * Turn whatever was typed into a web address, or null if it isn't one.
- * Only http and https are allowed: a javascript: or data: URL would run
- * code inside DeanOS.
- */
-function toUrl(input: string): string | null {
-  const text = input.trim()
-  if (!text || /\s/.test(text)) return null
-  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(text) ? text : `https://${text}`
-  try {
-    const url = new URL(withScheme)
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
-    if (!url.hostname.includes('.') && url.hostname !== 'localhost') return null
-    return url.href
-  } catch {
-    return null
-  }
-}
 
-function isFrameBlocked(url: string): boolean {
+/** Only hosts known to allow framing load in the window by default. */
+function isFrameable(url: string): boolean {
   const host = new URL(url).hostname
-  return FRAME_BLOCKED_HOSTS.some(h => host === h || host.endsWith('.' + h))
+  return FRAMEABLE_HOSTS.some(h => host === h || host.endsWith('.' + h))
 }
 
-const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+const hostOf = (url: string) => (url === START_URL ? 'Start' : new URL(url).hostname.replace(/^www\./, ''))
 
-export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: string }) {
+export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: string }) {
   // Our own history: pages opened from the address bar and bookmarks.
   // Clicks inside a framed site are invisible to us (the browser hides
   // another site's page for security), so they don't appear here.
@@ -45,8 +30,12 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
   const [loaded, setLoaded] = useState<string | null>(null)
   const [timedOut, setTimedOut] = useState<string | null>(null)
 
+  // Sites the visitor chose to try in the window anyway
+  const [forced, setForced] = useState<string[]>([])
+
   const url = history[index]
-  const blocked = isFrameBlocked(url)
+  const isStart = url === START_URL
+  const blocked = !isStart && !isFrameable(url) && !forced.includes(url)
   // Each load attempt has its own key, so a reload starts fresh
   const attempt = `${url}#${reloadKey}`
   const status: Status = blocked ? 'blocked'
@@ -56,10 +45,10 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
 
   // A timer catches pages that never finish loading
   useEffect(() => {
-    if (blocked) return
+    if (blocked || isStart) return
     const t = setTimeout(() => setTimedOut(attempt), LOAD_TIMEOUT_MS)
     return () => clearTimeout(t)
-  }, [attempt, blocked])
+  }, [attempt, blocked, isStart])
 
   const go = (i: number) => { setIndex(i); setAddress(history[i]); setAddressError(false) }
 
@@ -86,7 +75,7 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
         <ToolButton label="Back" icon="back" disabled={index === 0} onClick={() => go(index - 1)} />
         <ToolButton label="Forward" icon="forward" disabled={index >= history.length - 1} onClick={() => go(index + 1)} />
         <ToolButton label="Reload" icon="refresh" onClick={() => setReloadKey(k => k + 1)} />
-        <ToolButton label="Home" icon="home" onClick={() => open(HOME_URL)} />
+        <ToolButton label="Home" icon="home" onClick={() => open(START_URL)} />
 
         <form
           className="field"
@@ -115,7 +104,7 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
           />
         </form>
 
-        <a
+        {!isStart && <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
@@ -130,7 +119,7 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
           }}
         >
           <Icon name="external" />
-        </a>
+        </a>}
       </div>
 
       {/* Bookmarks */}
@@ -160,13 +149,14 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
 
       {/* Page */}
       <div style={{ flex: 1, position: 'relative', background: 'var(--color-bg)' }}>
-        {status === 'loading' && (
+        {isStart && <StartPage onOpen={open} />}
+        {!isStart && status === 'loading' && (
           <div role="status" aria-label={`Loading ${hostOf(url)}`} style={{
             position: 'absolute', top: 0, left: 0, height: 2, width: '60%', zIndex: 1,
             background: 'var(--color-blue)',
           }} />
         )}
-        {showFrame && (
+        {!isStart && showFrame && (
           <iframe
             key={attempt}
             src={url}
@@ -177,16 +167,20 @@ export default function BrowserApp({ initialUrl = HOME_URL }: { initialUrl?: str
             style={{ border: 0, width: '100%', height: '100%', display: 'block', background: 'var(--color-bg)' }}
           />
         )}
-        {!showFrame && (
-          <Fallback host={hostOf(url)} url={url} reason={status} onRetry={() => setReloadKey(k => k + 1)} />
+        {!isStart && !showFrame && (
+          <Fallback
+            host={hostOf(url)} url={url} reason={status}
+            onRetry={() => setReloadKey(k => k + 1)}
+            onTryHere={() => setForced(f => [...f, url])}
+          />
         )}
       </div>
     </div>
   )
 }
 
-function Fallback({ host, url, reason, onRetry }: {
-  host: string; url: string; reason: Status; onRetry: () => void
+function Fallback({ host, url, reason, onRetry, onTryHere }: {
+  host: string; url: string; reason: Status; onRetry: () => void; onTryHere: () => void
 }) {
   return (
     <div style={{
@@ -196,11 +190,11 @@ function Fallback({ host, url, reason, onRetry }: {
     }}>
       <span style={{ color: 'var(--color-muted)' }}><Icon name="browser" size={48} /></span>
       <h2 style={{ margin: 0, fontSize: 'var(--text-xl)', color: 'var(--color-text)', fontWeight: 600 }}>
-        {reason === 'blocked' ? `${host} can't be shown here` : `${host} is taking too long`}
+        {reason === 'blocked' ? `${host} opens in a new tab` : `${host} is taking too long`}
       </h2>
       <p style={{ margin: 0, maxWidth: '42ch', fontSize: 'var(--text-md)', color: 'var(--color-muted)', lineHeight: 1.5 }}>
         {reason === 'blocked'
-          ? 'This site doesn\'t allow other sites to show it inside a window. You can still open it in a new tab.'
+          ? 'Most sites don\'t allow other sites to show them inside a window, so this one opens in a tab of its own.'
           : 'The page hasn\'t loaded. It may block being shown inside a window, or it may be offline.'}
       </p>
       <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
@@ -218,6 +212,21 @@ function Fallback({ host, url, reason, onRetry }: {
         >
           <Icon name="external" /> Open in new tab
         </a>
+        {reason === 'blocked' && (
+          <button
+            type="button"
+            onClick={onTryHere}
+            className="btn-reset hv-bg"
+            style={{
+              '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+              border: '1px solid var(--color-raised)',
+              color: 'var(--color-text)', fontSize: 'var(--text-md)',
+              padding: '8px 14px', borderRadius: 'var(--radius-control)',
+            }}
+          >
+            Try showing it here
+          </button>
+        )}
         {reason === 'timeout' && (
           <button
             type="button"
