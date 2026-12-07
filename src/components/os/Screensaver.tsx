@@ -91,7 +91,7 @@ export default function Screensaver() {
         <div style={{
           fontSize: 'var(--text-2xl)',
           fontWeight: 700,
-          fontFamily: 'var(--font-display)',
+          fontFamily: 'var(--font-chrome)',
           lineHeight: 1.2,
           whiteSpace: 'nowrap',
           color: colour,
@@ -116,7 +116,7 @@ export default function Screensaver() {
         textAlign: 'center',
         color: 'var(--color-muted)',
         fontSize: 'var(--text-sm)',
-        fontFamily: 'var(--font-display)',
+        fontFamily: 'var(--font-chrome)',
         opacity: hintVisible ? 1 : 0,
         transition: 'opacity var(--duration-slow) ease',
         pointerEvents: 'none',

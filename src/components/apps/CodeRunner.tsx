@@ -156,7 +156,7 @@ export default function CodeRunner() {
           onClick={runCode}
           style={{
             '--bg': 'color-mix(in srgb, var(--color-blue) 10%, transparent)', '--bg-hover': 'color-mix(in srgb, var(--color-blue) 20%, transparent)',
-            padding: '5px 14px', borderRadius: 'var(--radius-window)', border: '1px solid var(--color-blue)',
+            padding: '5px 14px', borderRadius: 'var(--radius-control)', border: '1px solid var(--color-blue)',
             color: 'var(--color-blue)', fontSize: 'var(--text-xs)',
             cursor: 'pointer', fontFamily: 'var(--font-mono)',
             fontWeight: 600, transition: 'background var(--duration-fast)',
