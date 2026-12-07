@@ -33,17 +33,17 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
         style={{
           position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
           padding: '3px 7px', borderRadius: 'var(--radius-control)', cursor: 'pointer', height: '30px',
-          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <span style={{ color: 'var(--color-text)', display: 'flex' }}>
+        <span style={{ color: 'var(--bar-fg)', display: 'flex' }}>
           <Icon name="bell" />
         </span>
         {unreadCount > 0 && (
           <span key={pulseKey} style={{
             position: 'absolute', top: '2px', right: '2px',
             width: '14px', height: '14px', borderRadius: 'var(--radius-round)',
-            backgroundColor: 'var(--color-red)', fontSize: 'var(--text-xs)', color: 'var(--color-text)',
+            backgroundColor: 'var(--color-red)', fontSize: 'var(--text-xs)', color: 'var(--bar-fg)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontWeight: 700, fontFamily: 'var(--font-ui)',
             animation: pulseKey > 0 ? 'bellPulse var(--duration-slow) var(--ease-out)' : 'none',

@@ -7,6 +7,8 @@ import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
 import { Icon } from './os/Icon'
 import { motion, useReducedMotion, type TargetAndTransition } from 'framer-motion'
+import { getWorkArea } from '../lib/workArea'
+import { useProfile } from '../hooks/useProfile'
 
 interface WindowProps {
   id: string
@@ -33,6 +35,17 @@ const WeatherApp = lazy(() => import('./apps/WeatherApp'))
 const MIN_W = 320
 const MIN_H = 240
 
+/** Where a snapped window would land, for the drag preview (screen coordinates). */
+function previewRect(target: 'left' | 'right' | 'max') {
+  const { left, top, width, height, gap } = getWorkArea()
+  const half = Math.floor((width - gap * 3) / 2)
+  if (target === 'max') return { left: left + gap, top: top + gap, width: width - gap * 2, height: height - gap * 2 }
+  return {
+    left: left + (target === 'left' ? gap : gap * 2 + half), top: top + gap,
+    width: target === 'left' ? half : width - gap * 3 - half, height: height - gap * 2,
+  }
+}
+
 const DIRECTIONS: ResizeDirection[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 
 type SnapTarget = 'left' | 'right' | 'max' | null
@@ -44,6 +57,7 @@ export default function Window({ id, windowData }: WindowProps) {
   const isActive = useWindowStore(s =>
     windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => !w.minimised).map(w => w.zIndex)))
   const app = appForWindow(id)
+  const profile = useProfile()
   const reduceMotion = useReducedMotion()
 
   /**
@@ -55,8 +69,10 @@ export default function Window({ id, windowData }: WindowProps) {
    */
   const genie = (minimising: boolean): TargetAndTransition => {
     const { x, y, width: w, height: h } = windowData
-    const btn = document.querySelector(`[data-window-id="${CSS.escape(id)}"]`)?.getBoundingClientRect()
-    const target = btn ?? { left: x + w / 2, width: 0, top: window.innerHeight - 40 }
+    // This window's entry in the bar, or its app's icon in the dock
+    const btn = (document.querySelector(`[data-window-id="${CSS.escape(id)}"]`)
+      ?? document.querySelector(`[data-app-id="${CSS.escape(appForWindow(id)?.id ?? '')}"]`))?.getBoundingClientRect()
+    const target = btn ?? { left: x + w / 2, width: 0, top: window.innerHeight }
     const bx = target.left + target.width / 2
     // Where along the bottom edge the funnel narrows to (as a percentage)
     const tip = Math.min(92, Math.max(8, ((bx - x) / w) * 100))
@@ -124,9 +140,11 @@ export default function Window({ id, windowData }: WindowProps) {
     const onMove = (e: globalThis.MouseEvent) => {
       if (!isDragging.current) return
       moveWindow(id, dragStart.current.winX + (e.clientX - dragStart.current.mouseX), Math.max(0, dragStart.current.winY + (e.clientY - dragStart.current.mouseY)))
-      const target: SnapTarget = e.clientY <= 2 ? 'max'
-        : e.clientX <= 4 ? 'left'
-        : e.clientX >= window.innerWidth - 5 ? 'right'
+      // Edges of the work area (under the top bar, above the dock)
+      const a = getWorkArea()
+      const target: SnapTarget = e.clientY <= a.top + 4 ? 'max'
+        : e.clientX <= a.left + 4 ? 'left'
+        : e.clientX >= a.left + a.width - 5 ? 'right'
         : null
       if (target !== snapTarget.current) { snapTarget.current = target; setSnapPreview(target) }
     }
@@ -191,9 +209,8 @@ export default function Window({ id, windowData }: WindowProps) {
     <>
     {snapPreview && (
       <div aria-hidden style={{
-        position: 'fixed', top: 0, bottom: 40, zIndex: windowData.zIndex,
-        left: snapPreview === 'right' ? '50%' : 0,
-        right: snapPreview === 'left' ? '50%' : 0,
+        position: 'fixed', zIndex: windowData.zIndex,
+        ...previewRect(snapPreview),
         background: 'color-mix(in srgb, var(--color-blue) 12%, transparent)',
         outline: '2px solid var(--color-blue)', outlineOffset: '-6px',
         borderRadius: 'var(--radius-window)', pointerEvents: 'none',
@@ -219,12 +236,12 @@ export default function Window({ id, windowData }: WindowProps) {
         left: windowData.x, top: windowData.y,
         width: windowData.width, height: windowData.height,
         zIndex: windowData.zIndex,
-        borderRadius: windowData.maximised || windowData.snapped ? '0' : 'var(--radius-window)',
+        // GNOME squares off maximised windows; the tiling profile keeps its radius
+        borderRadius: (windowData.maximised || windowData.snapped) && profile === 'guest' ? '0' : 'var(--win-radius)',
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
-        boxShadow: isActive
-          ? 'var(--shadow-window), 0 0 0 1px var(--color-blue)'
-          : 'var(--shadow-menu), 0 0 0 1px var(--color-raised)',
+        // GNOME shows focus with a deeper shadow; the tiling profile with a border
+        boxShadow: `${isActive ? 'var(--shadow-window)' : 'var(--shadow-menu)'}, 0 0 0 var(--win-border-width) ${isActive ? 'var(--win-border-active)' : 'var(--win-border)'}`,
       }}
     >
       {/* Resize handles — hidden when maximised */}
@@ -237,27 +254,31 @@ export default function Window({ id, windowData }: WindowProps) {
         onMouseDown={handleTitleMouseDown}
         onDoubleClick={() => maximiseWindow(id)}
         style={{
-          height: '36px', flexShrink: 0,
-          backgroundColor: 'var(--color-raised)',
-          display: 'flex', alignItems: 'center', gap: '8px',
-          padding: '0 4px 0 10px', userSelect: 'none', cursor: 'default',
+          height: 'var(--titlebar-height)', flexShrink: 0,
+          backgroundColor: 'var(--titlebar-bg)',
+          borderBottom: profile === 'guest' ? '1px solid var(--color-raised)' : 'none',
+          // GNOME centres the title; the tiling profile keeps it left
+          display: 'grid', gridTemplateColumns: profile === 'guest' ? '1fr auto 1fr' : 'auto 1fr auto',
+          alignItems: 'center', gap: '8px',
+          padding: profile === 'guest' ? '0 8px' : '0 4px 0 10px', userSelect: 'none', cursor: 'default',
         }}
       >
-        <AppIcon iconId={iconId} size={16} />
+        {profile === 'guest' ? <span /> : <AppIcon iconId={iconId} size={14} />}
         <h2 style={{
-          flex: 1, minWidth: 0, margin: 0,
+          minWidth: 0, margin: 0, textAlign: profile === 'guest' ? 'center' : 'left',
           color: isActive ? 'var(--color-text)' : 'var(--color-muted)',
-          fontSize: 'var(--text-base)', fontWeight: 600, fontFamily: 'var(--font-ui)',
+          fontSize: profile === 'guest' ? 'var(--text-md)' : 'var(--text-sm)', fontWeight: profile === 'guest' ? 700 : 500,
+          fontFamily: profile === 'guest' ? 'var(--font-ui)' : 'var(--font-mono)',
           whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
         }}>
-          {windowData.title}
+          {profile === 'guest' ? windowData.title : windowData.title.toLowerCase()}
         </h2>
 
         {/* Window controls. stopPropagation keeps a click from starting a drag. */}
-        <div style={{ display: 'flex', gap: '2px' }} onMouseDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
-          <WindowButton label="Minimise" icon="minimise" onClick={() => minimiseWindow(id)} />
-          <WindowButton label={windowData.maximised ? 'Restore' : 'Maximise'} icon="maximise" onClick={() => maximiseWindow(id)} />
-          <WindowButton label="Close" icon="close" danger onClick={() => closeWindow(id)} />
+        <div style={{ display: 'flex', gap: profile === 'guest' ? '10px' : '2px', justifyContent: 'flex-end' }} onMouseDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}>
+          <WindowButton round={profile === 'guest'} label="Minimise" icon="minimise" onClick={() => minimiseWindow(id)} />
+          <WindowButton round={profile === 'guest'} label={windowData.maximised ? 'Restore' : 'Maximise'} icon="maximise" onClick={() => maximiseWindow(id)} />
+          <WindowButton round={profile === 'guest'} label="Close" icon="close" danger onClick={() => closeWindow(id)} />
         </div>
       </div>
 
@@ -303,8 +324,12 @@ export default function Window({ id, windowData }: WindowProps) {
   )
 }
 
-function WindowButton({ label, icon, danger = false, onClick }: {
-  label: string; icon: string; danger?: boolean; onClick: () => void
+/**
+ * A window control. GNOME's are small grey circles (close stays grey);
+ * the tiling profile's are flat, and close turns red on hover.
+ */
+function WindowButton({ label, icon, danger = false, round = false, onClick }: {
+  label: string; icon: string; danger?: boolean; round?: boolean; onClick: () => void
 }) {
   return (
     <button
@@ -314,13 +339,14 @@ function WindowButton({ label, icon, danger = false, onClick }: {
       onClick={onClick}
       className="btn-reset hv-bg hv-fg"
       style={{
-        '--bg': 'transparent', '--bg-hover': danger ? 'var(--color-red)' : 'var(--color-surface)',
-        '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
-        width: 32, height: 28, borderRadius: 'var(--radius-control)',
+        '--bg': round ? 'color-mix(in srgb, var(--color-text) 10%, transparent)' : 'transparent',
+        '--bg-hover': round ? 'color-mix(in srgb, var(--color-text) 17%, transparent)' : danger ? 'var(--color-red)' : 'var(--bar-hover)',
+        '--fg': round ? 'var(--color-text)' : 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+        width: round ? 24 : 28, height: round ? 24 : 22, borderRadius: round ? 'var(--radius-round)' : 'var(--radius-control)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      <Icon name={icon} />
+      <Icon name={icon} size={round ? 14 : 16} />
     </button>
   )
 }

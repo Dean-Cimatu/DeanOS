@@ -1,0 +1,101 @@
+import type { ReactNode, Ref } from 'react'
+import { useWindowStore } from '../../store/windowStore'
+import { appForWindow } from '../../data/appRegistry'
+import { AppIcon } from '../os/AppIcon'
+import { Tray, type TrayProps } from './TrayModules'
+
+/** A rounded module on the bar, waybar style. */
+function Module({ children, label }: { children: ReactNode; label?: string }) {
+  return (
+    <div role={label ? 'group' : undefined} aria-label={label} style={{
+      display: 'flex', alignItems: 'center', gap: 2, height: 26, padding: '0 4px',
+      background: 'var(--color-surface)', borderRadius: 'var(--radius-control)',
+    }}>
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Dean's bar, like a riced waybar: a slim strip of modules floating above
+ * the windows. Launcher and open windows on the left, the focused window's
+ * title in the middle, status modules on the right, all in monospace.
+ */
+export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
+  menuOpen: boolean; onMenu: () => void; menuRef: Ref<HTMLButtonElement>
+}) {
+  const windows = useWindowStore(s => s.windows)
+  const { focusWindow, minimiseWindow } = useWindowStore()
+  const list = Object.values(windows)
+  const visible = list.filter(w => !w.minimised)
+  const topZ = visible.length ? Math.max(...visible.map(w => w.zIndex)) : -1
+  const focused = visible.find(w => w.zIndex === topZ)
+
+  return (
+    <header
+      className="bar"
+      style={{
+        height: 'var(--bar-height)', flexShrink: 0, zIndex: 1000,
+        background: 'var(--bar-bg)', color: 'var(--bar-fg)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)',
+        display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 8, padding: '0 8px',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+        <Module>
+          <button
+            ref={menuRef}
+            type="button"
+            aria-label="Start menu"
+            aria-expanded={menuOpen}
+            onMouseDown={e => e.stopPropagation()}
+            onClick={onMenu}
+            className="btn-reset hv-bg"
+            style={{
+              '--bg': menuOpen ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)',
+              color: 'var(--color-blue)', padding: '2px 8px', borderRadius: 'var(--radius-control)', fontWeight: 700,
+            }}
+          >
+            deanos
+          </button>
+        </Module>
+        {list.length > 0 && (
+          <Module label="Open windows">
+            {list.map(w => {
+              const active = w.id === focused?.id
+              return (
+                <button
+                  key={w.id}
+                  type="button"
+                  data-window-id={w.id}
+                  title={w.title}
+                  aria-label={w.title}
+                  aria-pressed={active}
+                  onClick={() => (active ? minimiseWindow(w.id) : focusWindow(w.id))}
+                  className="btn-reset hv-bg"
+                  style={{
+                    '--bg': active ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)',
+                    padding: 3, borderRadius: 'var(--radius-control)',
+                    boxShadow: active ? 'inset 0 -2px 0 var(--color-blue)' : 'none',
+                    opacity: w.minimised ? 0.5 : 1,
+                  }}
+                >
+                  <AppIcon iconId={appForWindow(w.id)?.iconId ?? 'document'} size={18} />
+                </button>
+              )
+            })}
+          </Module>
+        )}
+      </div>
+
+      <div style={{ color: 'var(--bar-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '40vw' }}>
+        {focused ? focused.title.toLowerCase() : 'desktop'}
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 6 }}>
+        <Module><Tray {...tray} items={['weather']} /></Module>
+        <Module><Tray {...tray} items={['wifi', 'volume', 'battery']} /></Module>
+        <Module><Tray {...tray} items={['notif', 'clock']} /></Module>
+      </div>
+    </header>
+  )
+}

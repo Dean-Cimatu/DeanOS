@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
 import { CalendarPopover } from './CalendarPopover'
+import { useProfile } from '../../../hooks/useProfile'
 
 export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const currentTime = useSystemStore((state) => state.currentTime)
@@ -16,7 +17,11 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
   }, [])
 
   const timeStr = currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
-  const dateStr = currentTime.toLocaleDateString([], { weekday: 'short', day: '2-digit' })
+  // GNOME: "Mon 7 Dec 12:50". Waybar (Dean): "mon 07 12:50" in monospace.
+  const profile = useProfile()
+  const label = profile === 'dean'
+    ? `${currentTime.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit' }).toLowerCase().replace(',', '')}  ${timeStr}`
+    : `${currentTime.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '')}  ${timeStr}`
 
   return (
     <div
@@ -32,23 +37,21 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
         className="btn-reset hv-bg"
         style={{
           display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-end',
-          padding: '2px 8px',
-          marginLeft: '4px',
-          borderRadius: 'var(--radius-control)',
-          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
+          alignItems: 'center',
+          padding: '2px 10px',
+          '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)',
           cursor: 'pointer',
           transition: 'background-color var(--duration-fast)',
-          height: '30px',
-          justifyContent: 'center',
+          height: profile === 'dean' ? '22px' : '26px',
+          borderRadius: profile === 'dean' ? 'var(--radius-control)' : 'var(--radius-round)',
         }}
       >
-        <span style={{ color: 'var(--color-text)', fontSize: 'var(--text-md)', fontFamily: 'var(--font-display)', lineHeight: 1.1 }}>
-          {timeStr}
-        </span>
-        <span style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)', lineHeight: 1.2 }}>
-          {dateStr}
+        <span style={{
+          color: 'var(--bar-fg)', whiteSpace: 'pre',
+          fontSize: profile === 'dean' ? 'var(--text-sm)' : 'var(--text-md)', fontWeight: profile === 'dean' ? 400 : 700,
+          fontFamily: profile === 'dean' ? 'var(--font-mono)' : 'var(--font-ui)',
+        }}>
+          {label}
         </span>
       </button>
 

@@ -102,7 +102,7 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
       onClick={e => e.stopPropagation()}
       onKeyDown={e => { if (e.key === 'Escape') onClose(true) }}
       style={{
-        position: 'absolute', bottom: 6, left: 6,
+        position: 'absolute', top: 6, left: 6,
         width: 540, height: menuH,
         backgroundColor: 'var(--color-surface)',
         border: '1px solid var(--color-raised)',

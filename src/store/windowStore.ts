@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { safeStorage } from '../lib/storage'
 import { appForWindow } from '../data/appRegistry'
+import { getWorkArea } from '../lib/workArea'
 
 export type WindowState = {
   id: string
@@ -45,7 +46,6 @@ type StoreType = {
   rememberWindow(id: string): void
 }
 
-const TASKBAR_H = 40
 
 const isTiled = (w: WindowState) => w.maximised || !!w.snapped
 
@@ -99,9 +99,10 @@ export const useWindowStore = create<StoreType>()(persist((set) => ({
       return update(state, id, { maximised: false, snapped: undefined, ...floating(w) })
     }
     const f = floating(w)
+    const { width, height, gap } = getWorkArea()
     return update(state, id, {
       maximised: true, snapped: undefined,
-      x: 0, y: 0, width: window.innerWidth, height: window.innerHeight - TASKBAR_H,
+      x: gap, y: gap, width: width - gap * 2, height: height - gap * 2,
       preMaxX: f.x, preMaxY: f.y, preMaxWidth: f.width, preMaxHeight: f.height,
     })
   }),
@@ -110,12 +111,14 @@ export const useWindowStore = create<StoreType>()(persist((set) => ({
     const w = state.windows[id]
     if (!w) return {}
     const f = floating(w)
-    const half = Math.floor(window.innerWidth / 2)
+    const { width, height, gap } = getWorkArea()
+    // Two halves with the tiling gap around and between them
+    const half = Math.floor((width - gap * 3) / 2)
     return update(state, id, {
       maximised: false, snapped: side,
-      x: side === 'left' ? 0 : half, y: 0,
-      width: side === 'left' ? half : window.innerWidth - half,
-      height: window.innerHeight - TASKBAR_H,
+      x: side === 'left' ? gap : gap * 2 + half, y: gap,
+      width: side === 'left' ? half : width - gap * 3 - half,
+      height: height - gap * 2,
       preMaxX: f.x, preMaxY: f.y, preMaxWidth: f.width, preMaxHeight: f.height,
     })
   }),

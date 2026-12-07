@@ -21,7 +21,7 @@ function WiFiPopover() {
       transition={{ duration: 0.15, ease: 'easeOut' }}
       onClick={e => e.stopPropagation()}
       style={{
-        position: 'absolute', bottom: '44px', right: 0, width: '224px',
+        position: 'absolute', top: 'calc(100% + 6px)', right: 0, width: '224px',
         backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
         fontFamily: 'var(--font-ui)',
@@ -74,10 +74,10 @@ export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => 
         style={{
           display: 'flex', alignItems: 'center', padding: '3px 7px', borderRadius: 'var(--radius-control)',
           cursor: 'pointer', height: '30px',
-          '--bg': open ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)', transition: 'background-color var(--duration-fast)',
+          '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <WiFiIcon />
+        <WiFiIcon color="var(--bar-fg)" />
       </button>
       <AnimatePresence>
         {open && <WiFiPopover />}

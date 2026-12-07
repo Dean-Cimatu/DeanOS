@@ -7,39 +7,62 @@ import { desktopFiles } from '../data/desktopFiles'
 import FileIcon from './FileIcon'
 import { useSystemStore } from '../store/systemStore'
 import { useSettingsStore } from '../store/settingsStore'
-import { ClockWidget } from './os/tray/ClockWidget'
-import { BatteryWidget } from './os/tray/BatteryWidget'
-import { WiFiWidget } from './os/tray/WiFiWidget'
-import { VolumeWidget } from './os/tray/VolumeWidget'
-import { NotificationBell } from './os/tray/NotificationBell'
-import { WeatherWidget } from './os/tray/WeatherWidget'
 import { NotificationCentre } from './os/NotificationCentre'
 import ToastContainer from './os/ToastContainer'
 import { ContextMenu } from './os/ContextMenu'
 import Screensaver from './os/Screensaver'
 import { useWallpaper } from '../lib/wallpaper'
-import { TaskbarWindows } from './os/TaskbarWindows'
 import { matchShortcut, isTyping } from '../lib/shortcuts'
 import { openApp } from '../lib/launch'
+import { GnomeTopBar } from './shell/GnomeTopBar'
+import { Waybar } from './shell/Waybar'
+import { Dock } from './shell/Dock'
+import type { TrayPanel } from './shell/TrayModules'
+import { useProfile } from '../hooks/useProfile'
+import { setWorkArea } from '../lib/workArea'
 
 export default function Desktop() {
   const windows = useWindowStore(s => s.windows)
   const wallpaper = useSettingsStore(s => s.wallpaper)
   const wallpaperStyle = useWallpaper(wallpaper)
+  const profile = useProfile()
+
+  // Publish the desktop's free space (between the bars and the dock) so
+  // maximise, snapping and edge detection fit it. Dean's tiling profile
+  // also leaves a gap around tiled windows.
+  const areaRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = areaRef.current
+    if (!el) return
+    const publish = () => {
+      const r = el.getBoundingClientRect()
+      const gap = parseFloat(getComputedStyle(el).getPropertyValue('--tiling-gap')) || 0
+      setWorkArea({ left: r.left, top: r.top, width: r.width, height: r.height, gap })
+    }
+    publish()
+    const ro = new ResizeObserver(publish)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [profile])
   const loggedIn = useSystemStore(s => s.loggedIn)
   const screensaver = useSystemStore(s => s.screensaver)
   const { addNotification, lock, logout, shutdown, restart } = useSystemStore()
 
-  type TrayPanel = 'notif' | 'weather' | 'wifi' | 'volume' | 'battery' | 'clock' | null
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeTray, setActiveTray] = useState<TrayPanel>(null)
-  const toggleTray = (key: Exclude<TrayPanel, null>) =>
+  const [activeTray, setActiveTray] = useState<TrayPanel | null>(null)
+  const toggleTray = (key: TrayPanel) =>
     setActiveTray(a => a === key ? null : key)
 
   const [desktopCtx, setDesktopCtx] = useState<{ x: number; y: number } | null>(null)
 
   const menuRef = useRef<HTMLDivElement>(null)
   const startBtnRef = useRef<HTMLButtonElement>(null)
+
+  const barProps = {
+    menuOpen, menuRef: startBtnRef,
+    onMenu: () => { setMenuOpen(o => !o); setActiveTray(null) },
+    active: activeTray, toggle: toggleTray,
+  }
 
   // Close start menu on any mousedown outside it (capture phase so stopPropagation
   // in child components doesn't interfere)
@@ -118,14 +141,19 @@ export default function Desktop() {
 
   return (
     <div
-      style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column' }}
+      style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', ...wallpaperStyle }}
       onMouseDown={() => setActiveTray(null)}
     >
-      {/* Desktop area */}
+      {/* Each profile has its own top bar */}
+      {profile === 'dean'
+        ? <Waybar {...barProps} />
+        : <GnomeTopBar {...barProps} />}
+
+      {/* Desktop area: the space windows can use */}
       <div
+        ref={areaRef}
         style={{
-          flex: 1, ...wallpaperStyle,
-          position: 'relative', overflow: 'hidden',
+          flex: 1, position: 'relative', overflow: 'hidden',
         }}
         onMouseDown={e => { if (e.target === e.currentTarget) setDesktopCtx(null) }}
         onContextMenu={e => {
@@ -137,7 +165,7 @@ export default function Desktop() {
         {/* Desktop Icons */}
         <div
           style={{
-            position: 'absolute', top: 0, left: 0, bottom: 40,
+            position: 'absolute', top: 0, left: 0, bottom: 0,
             display: 'grid',
             gridAutoFlow: 'column',
             gridTemplateRows: 'repeat(auto-fill, 100px)',
@@ -203,44 +231,8 @@ export default function Desktop() {
       {/* Toast notifications */}
       <ToastContainer />
 
-      {/* Taskbar */}
-      <div
-        style={{
-          height: '40px', backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-raised)',
-          display: 'flex', alignItems: 'center',
-          padding: '0 6px', zIndex: 1000, flexShrink: 0,
-        }}
-      >
-        {/* Left: Start button */}
-        <button
-          ref={startBtnRef}
-          aria-label="Start menu"
-          aria-expanded={menuOpen}
-          onMouseDown={e => e.stopPropagation()}
-          onClick={() => { setMenuOpen(o => !o); setActiveTray(null) }}
-          className="btn-reset hv-bg"
-          style={{
-            '--bg': menuOpen ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
-            boxShadow: menuOpen ? 'inset 0 -2px 0 var(--color-blue)' : 'none',
-            borderRadius: 'var(--radius-control)', padding: '0 12px', height: '30px',
-            fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-blue)',
-          }}
-        >
-          DeanOS
-        </button>
-
-        <TaskbarWindows />
-
-        {/* Right: System Tray */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flexShrink: 0 }}>
-          <NotificationBell open={activeTray === 'notif'} onToggle={() => toggleTray('notif')} />
-          <WeatherWidget open={activeTray === 'weather'} onToggle={() => toggleTray('weather')} />
-          <WiFiWidget open={activeTray === 'wifi'} onToggle={() => toggleTray('wifi')} />
-          <VolumeWidget open={activeTray === 'volume'} onToggle={() => toggleTray('volume')} />
-          <BatteryWidget open={activeTray === 'battery'} onToggle={() => toggleTray('battery')} />
-          <ClockWidget open={activeTray === 'clock'} onToggle={() => toggleTray('clock')} />
-        </div>
-      </div>
+      {/* Guest gets a dock along the bottom */}
+      {profile === 'guest' && <Dock />}
     </div>
   )
 }
