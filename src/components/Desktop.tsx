@@ -152,9 +152,10 @@ export default function Desktop() {
           {desktopFiles.map(file => <FileIcon key={file.id} file={file} />)}
         </div>
 
-        {/* Windows */}
+        {/* Windows. Minimised ones stay mounted (just hidden), so an app
+            keeps its state, like terminal history, until it's closed. */}
         {Object.entries(windows).map(([id, windowData]) =>
-          !windowData.minimised && <Window key={id} id={id} windowData={windowData} />
+          <Window key={id} id={id} windowData={windowData} />
         )}
 
         {/* Start Menu */}

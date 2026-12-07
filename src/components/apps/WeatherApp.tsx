@@ -10,7 +10,7 @@ export default function WeatherApp() {
     <div style={{
       height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
       flexDirection: 'column', gap: 12,
-      background: 'linear-gradient(160deg, var(--color-surface) 0%, var(--color-raised) 100%)',
+      background: 'var(--color-surface)', width: '100%',
     }}>
       <div style={{
         width: 120, height: 20, borderRadius: 'var(--radius-window)',
@@ -24,7 +24,7 @@ export default function WeatherApp() {
   if (error || !data) return (
     <div style={{
       height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'linear-gradient(160deg, var(--color-surface) 0%, var(--color-raised) 100%)',
+      background: 'var(--color-surface)', width: '100%',
       color: 'var(--color-muted)', fontSize: 'var(--text-md)', fontFamily: 'var(--font-ui)',
     }}>
       Unable to load weather
@@ -35,15 +35,16 @@ export default function WeatherApp() {
 
   return (
     <div style={{
-      height: '100%', overflowY: 'auto',
-      background: 'linear-gradient(160deg, var(--color-surface) 0%, var(--color-raised) 60%, var(--color-bg) 100%)',
+      // Fill the window: as a mobile screen it never had to say so
+      flex: 1, width: '100%', height: '100%', overflowY: 'auto',
+      background: 'var(--color-surface)',
       fontFamily: 'var(--font-ui)',
       display: 'flex', flexDirection: 'column',
     }}>
 
       {/* Current conditions hero */}
       <div style={{
-        padding: '40px 24px 32px',
+        padding: '28px 24px 24px',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         textAlign: 'center',
       }}>
@@ -73,9 +74,9 @@ export default function WeatherApp() {
       <div style={{
         display: 'flex', justifyContent: 'space-around',
         margin: '0 16px',
-        background: 'color-mix(in srgb, var(--color-text) 7%, transparent)',
+        background: 'var(--color-bg)',
         borderRadius: 'var(--radius-window)',
-        border: '1px solid color-mix(in srgb, var(--color-text) 10%, transparent)',
+        border: '1px solid var(--color-raised)',
         padding: '16px 8px',
       }}>
         {[
@@ -95,9 +96,9 @@ export default function WeatherApp() {
       {/* 3-day forecast */}
       <div style={{
         margin: '16px 16px 24px',
-        background: 'color-mix(in srgb, var(--color-text) 7%, transparent)',
+        background: 'var(--color-bg)',
         borderRadius: 'var(--radius-window)',
-        border: '1px solid color-mix(in srgb, var(--color-text) 10%, transparent)',
+        border: '1px solid var(--color-raised)',
         overflow: 'hidden',
       }}>
         {data.forecast.map((day, i) => {

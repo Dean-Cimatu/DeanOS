@@ -22,6 +22,7 @@ export function TaskbarWindows() {
         return (
           <button
             key={w.id}
+            data-window-id={w.id}
             type="button"
             aria-pressed={active}
             title={w.title}

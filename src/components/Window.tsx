@@ -6,6 +6,7 @@ import type { ResizeDirection } from './ResizeHandle'
 import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
 import { PixelIcon } from './os/PixelIcon'
+import { motion, useReducedMotion } from 'framer-motion'
 
 interface WindowProps {
   id: string
@@ -43,6 +44,17 @@ export default function Window({ id, windowData }: WindowProps) {
   const isActive = useWindowStore(s =>
     windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => !w.minimised).map(w => w.zIndex)))
   const app = appForWindow(id)
+  const reduceMotion = useReducedMotion()
+
+  /** Offset from the window's centre to its taskbar button's centre. */
+  const towardsTaskbar = () => {
+    const btn = document.querySelector(`[data-window-id="${CSS.escape(id)}"]`)?.getBoundingClientRect()
+    if (!btn) return { x: 0, y: window.innerHeight - windowData.y }
+    return {
+      x: btn.left + btn.width / 2 - (windowData.x + windowData.width / 2),
+      y: btn.top + btn.height / 2 - (windowData.y + windowData.height / 2),
+    }
+  }
   const iconId = app?.iconId ?? id.split('-')[0]
 
   const isDragging = useRef(false)
@@ -146,9 +158,18 @@ export default function Window({ id, windowData }: WindowProps) {
         borderRadius: 'var(--radius-window)', pointerEvents: 'none',
       }} />
     )}
-    <div
+    <motion.div
       onMouseDown={() => focusWindow(id)}
+      // Minimising shrinks the window into its taskbar button, then hides it
+      // (visibility: hidden also takes it out of the Tab order)
+      initial={false}
+      animate={windowData.minimised
+        ? { ...towardsTaskbar(), opacity: 0, scale: 0.2, transitionEnd: { visibility: 'hidden' } }
+        : { x: 0, y: 0, opacity: 1, scale: 1, visibility: 'visible' }}
+      transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+      aria-hidden={windowData.minimised || undefined}
       style={{
+        pointerEvents: windowData.minimised ? 'none' : undefined,
         position: 'absolute',
         left: windowData.x, top: windowData.y,
         width: windowData.width, height: windowData.height,
@@ -232,7 +253,7 @@ export default function Window({ id, windowData }: WindowProps) {
         {id.startsWith('help')          && <HelpApp />}
         </Suspense>
       </div>
-    </div>
+    </motion.div>
     </>
   )
 }
