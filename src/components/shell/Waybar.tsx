@@ -1,8 +1,16 @@
 import type { ReactNode, Ref } from 'react'
 import { useWindowStore } from '../../store/windowStore'
 import { appForWindow } from '../../data/appRegistry'
-import { AppIcon } from '../os/AppIcon'
+import { GlyphIcon } from '../os/Icon'
 import { Tray, type TrayProps } from './TrayModules'
+
+/**
+ * One tray widget in its own Gruvbox colour, like a waybar config where
+ * every module has its own colour. Overriding --bar-fg tints just this one.
+ */
+function Tinted({ color, children }: { color: string; children: ReactNode }) {
+  return <span style={{ display: 'contents', '--bar-fg': color, '--bar-muted': color }}>{children}</span>
+}
 
 /** A rounded module on the bar, waybar style. */
 function Module({ children, label }: { children: ReactNode; label?: string }) {
@@ -74,12 +82,12 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
                   className="btn-reset hv-bg"
                   style={{
                     '--bg': active ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)',
-                    padding: 3, borderRadius: 'var(--radius-control)',
+                    padding: '3px 5px', borderRadius: 'var(--radius-control)',
                     boxShadow: active ? 'inset 0 -2px 0 var(--color-blue)' : 'none',
                     opacity: w.minimised ? 0.5 : 1,
                   }}
                 >
-                  <AppIcon iconId={appForWindow(w.id)?.iconId ?? 'document'} size={18} />
+                  <GlyphIcon iconId={appForWindow(w.id)?.iconId ?? 'document'} size={16} />
                 </button>
               )
             })}
@@ -87,14 +95,22 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
         )}
       </div>
 
-      <div style={{ color: 'var(--bar-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '40vw' }}>
-        {focused ? focused.title.toLowerCase() : 'desktop'}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--bar-fg)', whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: '40vw' }}>
+        {focused && <GlyphIcon iconId={appForWindow(focused.id)?.iconId ?? 'document'} size={14} />}
+        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{focused ? focused.title.toLowerCase() : 'desktop'}</span>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 6 }}>
-        <Module><Tray {...tray} items={['weather']} /></Module>
-        <Module><Tray {...tray} items={['wifi', 'volume', 'battery']} /></Module>
-        <Module><Tray {...tray} items={['notif', 'clock']} /></Module>
+        <Module><Tinted color="var(--glyph-orange)"><Tray {...tray} items={['weather']} /></Tinted></Module>
+        <Module>
+          <Tinted color="var(--glyph-sky)"><Tray {...tray} items={['wifi']} /></Tinted>
+          <Tinted color="var(--glyph-purple)"><Tray {...tray} items={['volume']} /></Tinted>
+          <Tinted color="var(--glyph-green)"><Tray {...tray} items={['battery']} /></Tinted>
+        </Module>
+        <Module>
+          <Tinted color="var(--glyph-yellow)"><Tray {...tray} items={['notif']} /></Tinted>
+          <Tinted color="var(--glyph-blue)"><Tray {...tray} items={['clock']} /></Tinted>
+        </Module>
       </div>
     </header>
   )

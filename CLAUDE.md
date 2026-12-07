@@ -42,7 +42,8 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
 - **Paused here on 2026-12-07 at Dean's request.** Next (rest of Phase 5,
   slice 3): notifications and tray popovers on the kit, a closer pass on
   Music, Code Runner and Calculator, then lock screen styling per profile
-  (in the brief). After that: Phase 6 (facts/copy), Phase 7 (fun
+  (in the brief), plus Dean's 2026-12-07 notes in the brief (more colour
+  on his profile, a per-user login page, faster minimise). After that: Phase 6 (facts/copy), Phase 7 (fun
   features one at a time).
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).

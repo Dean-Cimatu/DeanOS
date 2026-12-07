@@ -29,7 +29,7 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
         backgroundColor: 'var(--color-surface)', borderLeft: '1px solid var(--color-raised)',
         boxShadow: 'var(--shadow-menu)', zIndex: 9998,
         display: 'flex', flexDirection: 'column',
-        fontFamily: 'var(--font-ui)',
+        fontFamily: 'var(--font-chrome)',
       }}
     >
       {/* Header */}
@@ -43,7 +43,7 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
           style={{
             '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
             background: 'none', border: 'none', fontSize: 'var(--text-sm)',
-            cursor: 'pointer', fontFamily: 'var(--font-ui)', padding: '2px 6px', borderRadius: 'var(--radius-control)',
+            cursor: 'pointer', fontFamily: 'var(--font-chrome)', padding: '2px 6px', borderRadius: 'var(--radius-control)',
           }}
         >
           Clear all

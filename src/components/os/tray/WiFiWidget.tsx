@@ -24,7 +24,7 @@ function WiFiPopover() {
         position: 'absolute', top: 'var(--pop-top, calc(100% + 6px))', bottom: 'var(--pop-bottom, auto)', right: 0, width: '224px',
         backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
-        fontFamily: 'var(--font-ui)',
+        fontFamily: 'var(--font-chrome)',
       }}
     >
       <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '12px' }}>Network</div>
@@ -51,7 +51,7 @@ function WiFiPopover() {
       {/* Forget */}
       <button className="hv-fg"
         style={{
-      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-red)', background: 'none', border: 'none', fontSize: 'var(--text-xs)', cursor: 'pointer', fontFamily: 'var(--font-ui)', padding: 0 }}
+      '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-red)', background: 'none', border: 'none', fontSize: 'var(--text-xs)', cursor: 'pointer', fontFamily: 'var(--font-chrome)', padding: 0 }}
       >
         Forget Network
       </button>

@@ -20,12 +20,14 @@ const err = (text: string): Line => [s(text, RED)]
 const dim = (text: string): Line => [s(text, DIM)]
 const EMPTY: Line = [s('')]
 
-const CYAN   = 'var(--color-blue)'
-const GREEN  = 'var(--color-green)'
+// Terminal colours are their own tokens, so a profile can give its
+// terminal a full ANSI-style palette without changing status colours
+const CYAN   = 'var(--term-cyan)'
+const GREEN  = 'var(--term-green)'
 const WHITE  = 'var(--color-text)'
 const DIM    = 'var(--color-muted)'
-const RED    = 'var(--color-red)'
-const YELLOW = 'var(--color-yellow)'
+const RED    = 'var(--term-red)'
+const YELLOW = 'var(--term-yellow)'
 
 // ── Virtual filesystem ─────────────────────────────────────────────────────
 

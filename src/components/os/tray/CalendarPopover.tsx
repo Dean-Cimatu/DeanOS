@@ -56,7 +56,7 @@ export function CalendarPopover({ date }: CalendarPopoverProps) {
         padding: '16px',
         boxShadow: 'var(--shadow-menu)',
         zIndex: 9999,
-        fontFamily: 'var(--font-ui)',
+        fontFamily: 'var(--font-chrome)',
       }}
     >
       {/* Digital clock */}
