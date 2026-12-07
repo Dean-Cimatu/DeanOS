@@ -67,15 +67,16 @@ Colour
 | muted          | #A3A0B3 | Secondary text, captions               |
 | red            | #E5484D | Errors, destructive actions, close     |
 | yellow         | #F5C542 | Warnings                               |
-| green          | #3FB37F | Success                                |
-| blue           | #4C8DF6 | Focus ring, selection, active window   |
+| green          | #00FF88 | Success (shared with the boot screen)  |
+| blue           | #00D4FF | Focus ring, selection, active window, logo (cyan, shared with boot) |
 
 The four status colours are the console's face buttons. Each has one job;
 use them for meaning, never as decoration.
 
-Exception: the boot screen has its own louder palette (boot-* tokens:
-black, cyan ASCII logo, neon green OK). Boot is the one scripted moment,
-and Dean preferred the original neon-terminal boot.
+The boot screen keeps the original neon-terminal look (black, cyan ASCII
+logo, neon green OK). Its cyan and green are the same values as blue and
+green above, so boot, login and desktop read as one system; the DeanOS
+logo is cyan everywhere.
 
 Type
 - Atkinson Hyperlegible Next: all UI text.

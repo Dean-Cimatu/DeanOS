@@ -17,8 +17,8 @@
   /* Status: the console's face buttons. One job each, never decoration */
   --color-red: #E5484D;     /* errors, destructive actions, close */
   --color-yellow: #F5C542;  /* warnings */
-  --color-green: #3FB37F;   /* success */
-  --color-blue: #4C8DF6;    /* focus ring, selection, active window */
+  --color-green: #00FF88;   /* success (the boot's neon green) */
+  --color-blue: #00D4FF;    /* focus ring, selection, active window, logo (the boot's cyan) */
 
   /* Darkest value, only used as the base for shadows and scrims */
   --color-shadow: #0E0D12;
@@ -36,11 +36,11 @@
      louder neon-terminal palette (Dean's call after comparing it with the
      old boot). Nothing outside Boot.tsx and MobileBootScreen.tsx uses these. */
   --boot-bg: #000000;
-  --boot-logo: #00D4FF;
+  --boot-logo: var(--color-blue);
   --boot-text: #C8D8E8;
   --boot-dim: #7A8FA8;
   --boot-rule: #1A2535;
-  --boot-ok: #00FF88;
+  --boot-ok: var(--color-green);
   --boot-warn: #FFD700;
   --boot-fail: #FF4444;
 

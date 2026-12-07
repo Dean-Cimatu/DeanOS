@@ -80,7 +80,7 @@ export const MobileSettings = () => {
         borderRadius: 'var(--radius-window)', border: '1px solid var(--color-raised)',
       }}>
         <div>
-          <div style={{ fontSize: 'var(--text-2xl)', fontFamily: 'var(--font-display)', color: 'var(--color-text)' }}>DeanOS</div>
+          <div style={{ fontSize: 'var(--text-2xl)', fontFamily: 'var(--font-display)', color: 'var(--color-blue)' }}>DeanOS</div>
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: 2 }}>v2.1.0 · Mobile</div>
         </div>
       </div>

@@ -142,7 +142,7 @@ export default function Login() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '0 20px',
       }}>
-        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-text)' }}>DeanOS</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-blue)' }}>DeanOS</span>
         <span style={{ fontSize: 'var(--text-md)', color: 'var(--color-muted)' }}>{timeStr}, {dateStr}</span>
       </div>
 

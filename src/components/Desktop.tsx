@@ -175,7 +175,7 @@ export default function Desktop() {
             '--bg': menuOpen ? 'var(--color-raised)' : 'transparent', '--bg-hover': 'var(--color-raised)',
             boxShadow: menuOpen ? 'inset 0 -2px 0 var(--color-blue)' : 'none',
             borderRadius: 'var(--radius-control)', padding: '0 12px', height: '30px',
-            fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-text)',
+            fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-blue)',
           }}
         >
           DeanOS

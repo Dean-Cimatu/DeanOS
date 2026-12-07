@@ -66,7 +66,7 @@ export default function LockScreen() {
         position: 'absolute', top: 0, left: 0, right: 0, height: '48px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px',
       }}>
-        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-text)' }}>DeanOS</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-blue)' }}>DeanOS</span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>
           <PixelIcon name="lock" /> Locked
         </span>

@@ -310,7 +310,7 @@ export default function Settings() {
               display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '24px',
             }}>
               <div>
-                <div style={{ fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-display)', color: 'var(--color-text)', marginBottom: '6px' }}>
+                <div style={{ fontSize: 'var(--text-3xl)', fontFamily: 'var(--font-display)', color: 'var(--color-blue)', marginBottom: '6px' }}>
                   DeanOS
                 </div>
                 <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>v2.1.0 — Kernel 6.1.0-deanos</div>
