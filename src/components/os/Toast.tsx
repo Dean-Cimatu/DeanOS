@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { statusColor } from '../../styles/color'
-import { PixelIcon } from './PixelIcon'
+import { Icon } from './Icon'
 
 interface ToastProps {
   id: string
@@ -53,7 +53,7 @@ export default function Toast({ type, title, message, onDismiss }: ToastProps) {
           display: 'flex', flexShrink: 0,
         }}
       >
-        <PixelIcon name="close" />
+        <Icon name="close" />
       </button>
 
       {/* Drain bar */}

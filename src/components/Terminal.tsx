@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { resolveToken } from '../styles/color'
 import { APP_REGISTRY, findApp } from '../data/appRegistry'
 import { openApp } from '../lib/launch'
+import { ProgramCanvas, type Program } from './terminal/ProgramCanvas'
+import { matrix } from './terminal/programs/matrix'
+import { pipes } from './terminal/programs/pipes'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -196,7 +198,7 @@ const PS_LINES: Line[] = [
 const ALL_CMDS = [
   'help','clear','whoami','date','pwd','ls','cd','echo',
   'neofetch','history','cat','open','projects','skills','contact',
-  'uname','uptime','ps','sudo','man','matrix','coffee',
+  'uname','uptime','ps','sudo','man','matrix','pipes','coffee',
 ]
 
 function getCmdDesc(cmd: string): string {
@@ -221,7 +223,8 @@ function getCmdDesc(cmd: string): string {
     sudo:     'superuser command',
     man:      'show command manual',
     history:  'command history',
-    matrix:   'enter the matrix',
+    matrix:   'digital rain, like cmatrix  (any key stops it)',
+    pipes:    'growing pipes, like pipes.sh  (any key stops it)',
     coffee:   'make coffee',
   }
   return m[cmd] ?? ''
@@ -332,8 +335,13 @@ function processCmd(
         ? historyList.map((h, i) => [s(`  ${String(i + 1).padStart(3)}  `, DIM), s(h)])
         : [dim('  (no history)')] }
 
+    case 'pipes':
+    case 'pipes.sh':
+      return { output: [dim('Press any key to stop.')], action: 'program:pipes' }
+
+    case 'cmatrix':
     case 'matrix':
-      return { output: [col('Entering the matrix...', GREEN)], action: 'matrix' }
+      return { output: [col('Wake up, Neo...', GREEN), dim('Press any key to stop.')], action: 'program:matrix' }
 
     case 'coffee':
       return { output: COFFEE_LINES }
@@ -352,65 +360,8 @@ function processCmd(
   }
 }
 
-// ── Matrix animation ───────────────────────────────────────────────────────
-
-const MATRIX_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*<>/\\|'
-
-function MatrixCanvas({ onDone }: { onDone: () => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')!
-    canvas.width = canvas.offsetWidth
-    canvas.height = canvas.offsetHeight
-
-    const cols = Math.floor(canvas.width / 14)
-    const drops = Array<number>(cols).fill(0).map(() => Math.random() * -50)
-
-    let frameId: number
-    const timeout = setTimeout(() => {
-      cancelAnimationFrame(frameId)
-      onDone()
-    }, 5000)
-
-    // Canvas cannot read var(), so look the tokens up once before drawing
-    const shadow = resolveToken('--color-shadow')
-    const head = resolveToken('--color-text')
-    const trail = resolveToken('--color-green')
-    const font = `13px ${resolveToken('--font-mono')}`
-
-    const draw = () => {
-      ctx.globalAlpha = 0.06
-      ctx.fillStyle = shadow
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.globalAlpha = 1
-      ctx.font = font
-
-      for (let i = 0; i < drops.length; i++) {
-        const char = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)]
-        const y = drops[i] * 14
-        ctx.fillStyle = drops[i] < 1 ? head : trail
-        ctx.fillText(char, i * 14, y)
-        if (y > canvas.height && Math.random() > 0.975) drops[i] = 0
-        drops[i] += 1
-      }
-      frameId = requestAnimationFrame(draw)
-    }
-
-    draw()
-    return () => { cancelAnimationFrame(frameId); clearTimeout(timeout) }
-  }, [])
-
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 10 }}
-      onClick={onDone}
-    />
-  )
-}
+// Full-screen programs the terminal can run
+const PROGRAMS: Record<string, Program> = { matrix, pipes }
 
 // ── Tab completion ─────────────────────────────────────────────────────────
 
@@ -454,14 +405,16 @@ export default function Terminal() {
   const [dir, setDir] = useState<Dir>('/home')
   const [historyList, setHistoryList] = useState<string[]>([])
   const [, setHistIdx] = useState(-1)
-  const [matrixActive, setMatrixActive] = useState(false)
+  // A full-screen program (matrix, pipes) running over the terminal
+  const [program, setProgram] = useState<Program | null>(null)
+  const stopProgram = useCallback(() => { setProgram(null); inputRef.current?.focus() }, [])
 
   const inputRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [lines, matrixActive])
+  }, [lines, program])
 
   const appendLines = useCallback((newLines: Line[]) => {
     setLines(prev => [...prev, ...newLines])
@@ -487,9 +440,9 @@ export default function Terminal() {
       return
     }
 
-    if (result.action === 'matrix') {
+    if (result.action?.startsWith('program:')) {
       appendLines([promptLine(dir, raw), ...result.output])
-      setMatrixActive(true)
+      setProgram(() => PROGRAMS[result.action!.slice(8)])
       return
     }
 
@@ -587,8 +540,8 @@ export default function Terminal() {
         }}
       />
 
-      {/* Matrix canvas overlay */}
-      {matrixActive && <MatrixCanvas onDone={() => setMatrixActive(false)} />}
+      {/* Full-screen program, until any key */}
+      {program && <ProgramCanvas program={program} onExit={stopProgram} />}
 
       <style>{`@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }`}</style>
     </div>

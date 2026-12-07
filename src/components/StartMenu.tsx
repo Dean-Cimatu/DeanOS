@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
-import { PixelIcon } from './os/PixelIcon'
+import { Icon } from './os/Icon'
 import { HOME_URL, GITHUB_URL } from '../config'
 import { APP_REGISTRY, type AppCategory } from '../data/appRegistry'
 import { desktopFiles, type DesktopFile } from '../data/desktopFiles'
@@ -132,7 +132,7 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
             backgroundColor: 'var(--color-bg)', border: '1px solid var(--color-raised)',
             borderRadius: 'var(--radius-window)', padding: '6px 12px', gap: '7px',
           }}>
-            <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="search" /></span>
+            <span style={{ color: 'var(--color-muted)', display: 'flex' }}><Icon name="search" /></span>
             <input
               ref={searchRef}
               value={query}
@@ -149,7 +149,7 @@ export default function StartMenu({ onClose }: { onClose: (returnFocus?: boolean
             {query && (
               <button type="button" aria-label="Clear search" onClick={() => setQuery('')} className="btn-reset hv-fg" style={{
                 '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', display: 'flex',
-              }}><PixelIcon name="close" /></button>
+              }}><Icon name="close" /></button>
             )}
           </div>
         </div>
@@ -258,7 +258,7 @@ function CatRow({ cat, active, onClick }: {
       fontFamily: 'var(--font-ui)', transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >
-      <PixelIcon name={cat.icon} />
+      <Icon name={cat.icon} />
       {cat.label}
     </button>
   )
@@ -301,7 +301,7 @@ function BottomBar({ onLaunch }: { onLaunch: (app: AppEntry) => void }) {
       transition: 'background var(--duration-fast), color var(--duration-fast)',
     }}
     >
-      <PixelIcon name={label} />
+      <Icon name={label} />
       {title}
     </button>
   )

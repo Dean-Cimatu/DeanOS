@@ -191,6 +191,27 @@ Run an accessibility pass (ui-ux-behaves:review or design:accessibility-review).
 Done when: every fact below is reflected, and the review findings are fixed
 or listed for Dean.
 
+### Browser: making it feel like real browsing
+Most sites refuse to be framed (X-Frame-Options / frame-ancestors), and a
+page cannot override that; only a server-side proxy or remote browser can,
+which is out of scope (cost, security, terms of service). So:
+1. Startpage: the Browser's home is a riced startpage (clock, search,
+   links), styled per profile.
+2. Default card: only hosts known to allow framing load in the window;
+   every other site gets a clear "open in new tab" card (with "Try
+   showing it here" for the curious), so visitors never see the
+   browser's own error page.
+3. Reader views: the Browser draws real content itself for sites with
+   open APIs (CORS checked 2026-12-07): Wikipedia (search and articles),
+   Hacker News, and Dean's GitHub (60 requests/hour per visitor). The
+   address bar shows the real URL; a small "Reader view" label keeps it
+   honest.
+4. Snapshots: full-page screenshots of key blocked pages (LinkedIn,
+   GitHub profile) stored in the repo, shown as a scrollable preview;
+   clicking opens the real page in a new tab. One command refreshes them.
+Never fake a login page or form: on a real domain that looks like
+phishing.
+
 ### Phase 7: fun features (one at a time, after the barebones)
 Ideas, each shipped on its own: workspaces, a rofi-style launcher, a fake
 package manager (`pacman -S snake` installs a game), neofetch with a

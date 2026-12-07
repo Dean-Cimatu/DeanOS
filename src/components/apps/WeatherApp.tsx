@@ -1,5 +1,5 @@
 import { useWeather, describeCode } from '../../hooks/useWeather'
-import { PixelIcon } from '../os/PixelIcon'
+import { Icon } from '../os/Icon'
 
 const DAY_LABELS = ['Today', 'Tomorrow', 'Day 3']
 
@@ -10,7 +10,7 @@ export default function WeatherApp() {
     <div style={{
       height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
       flexDirection: 'column', gap: 12,
-      background: 'linear-gradient(160deg, var(--color-surface) 0%, var(--color-raised) 100%)',
+      background: 'var(--color-surface)', width: '100%',
     }}>
       <div style={{
         width: 120, height: 20, borderRadius: 'var(--radius-window)',
@@ -24,7 +24,7 @@ export default function WeatherApp() {
   if (error || !data) return (
     <div style={{
       height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'linear-gradient(160deg, var(--color-surface) 0%, var(--color-raised) 100%)',
+      background: 'var(--color-surface)', width: '100%',
       color: 'var(--color-muted)', fontSize: 'var(--text-md)', fontFamily: 'var(--font-ui)',
     }}>
       Unable to load weather
@@ -35,19 +35,20 @@ export default function WeatherApp() {
 
   return (
     <div style={{
-      height: '100%', overflowY: 'auto',
-      background: 'linear-gradient(160deg, var(--color-surface) 0%, var(--color-raised) 60%, var(--color-bg) 100%)',
+      // Fill the window: as a mobile screen it never had to say so
+      flex: 1, width: '100%', height: '100%', overflowY: 'auto',
+      background: 'var(--color-surface)',
       fontFamily: 'var(--font-ui)',
       display: 'flex', flexDirection: 'column',
     }}>
 
       {/* Current conditions hero */}
       <div style={{
-        padding: '40px 24px 32px',
+        padding: '28px 24px 24px',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         textAlign: 'center',
       }}>
-        <PixelIcon name={icon} size={64} />
+        <Icon name={icon} size={64} />
 
         <div style={{
           fontSize: 'var(--text-5xl)', fontWeight: 200, color: 'var(--color-text)',
@@ -65,7 +66,7 @@ export default function WeatherApp() {
           marginTop: 8, letterSpacing: '0.05em',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
         }}>
-          <PixelIcon name="pin" /> London, UK
+          <Icon name="pin" /> London, UK
         </div>
       </div>
 
@@ -73,9 +74,9 @@ export default function WeatherApp() {
       <div style={{
         display: 'flex', justifyContent: 'space-around',
         margin: '0 16px',
-        background: 'color-mix(in srgb, var(--color-text) 7%, transparent)',
+        background: 'var(--color-bg)',
         borderRadius: 'var(--radius-window)',
-        border: '1px solid color-mix(in srgb, var(--color-text) 10%, transparent)',
+        border: '1px solid var(--color-raised)',
         padding: '16px 8px',
       }}>
         {[
@@ -85,7 +86,7 @@ export default function WeatherApp() {
           <div key={label} style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
           }}>
-            <PixelIcon name={icon} size={32} />
+            <Icon name={icon} size={32} />
             <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{value}</span>
             <span style={{ fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)' }}>{label}</span>
           </div>
@@ -95,9 +96,9 @@ export default function WeatherApp() {
       {/* 3-day forecast */}
       <div style={{
         margin: '16px 16px 24px',
-        background: 'color-mix(in srgb, var(--color-text) 7%, transparent)',
+        background: 'var(--color-bg)',
         borderRadius: 'var(--radius-window)',
-        border: '1px solid color-mix(in srgb, var(--color-text) 10%, transparent)',
+        border: '1px solid var(--color-raised)',
         overflow: 'hidden',
       }}>
         {data.forecast.map((day, i) => {
@@ -111,7 +112,7 @@ export default function WeatherApp() {
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 60%, transparent)', width: 72 }}>
                 {DAY_LABELS[i]}
               </span>
-              <span style={{ marginRight: 10 }}><PixelIcon name={fe} label={fl} /></span>
+              <span style={{ marginRight: 10 }}><Icon name={fe} label={fl} /></span>
               <span style={{ flex: 1, fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 50%, transparent)' }}>{fl}</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', fontWeight: 600 }}>{day.high}°</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', marginLeft: 8 }}>{day.low}°</span>

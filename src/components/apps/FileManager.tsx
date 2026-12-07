@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AppIcon } from '../os/AppIcon'
-import { PixelIcon } from '../os/PixelIcon'
+import { Icon } from '../os/Icon'
 import { openApp } from '../../lib/launch'
 
 type VDir = '/home' | '/home/projects' | '/home/about'
@@ -102,13 +102,13 @@ export default function FileManager() {
       }}>
         {/* Nav buttons */}
         <button className="hv-bg" style={btn(canBack)} onClick={goBack} aria-label="Back">
-          <PixelIcon name="back" />
+          <Icon name="back" />
         </button>
         <button className="hv-bg" style={btn(canFwd)} onClick={goFwd} aria-label="Forward">
-          <PixelIcon name="forward" />
+          <Icon name="forward" />
         </button>
         <button className="hv-bg" style={btn(dir !== '/home')} onClick={() => navigate('/home')} aria-label="Home">
-          <PixelIcon name="home" />
+          <Icon name="home" />
         </button>
 
         {/* Breadcrumb */}
@@ -134,7 +134,7 @@ export default function FileManager() {
               color: view === v ? 'var(--color-blue)' : 'var(--color-muted)',
               fontSize: 'var(--text-sm)', padding: '4px 8px',
             }}>
-              <PixelIcon name={v} label={v === 'grid' ? 'Grid view' : 'List view'} />
+              <Icon name={v} label={v === 'grid' ? 'Grid view' : 'List view'} />
             </button>
           ))}
         </div>

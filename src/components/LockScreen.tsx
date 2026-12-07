@@ -5,7 +5,7 @@ import { playErrorPing, playStartupChime } from '../lib/sounds'
 import { useWallpaper } from '../lib/wallpaper'
 import { useSettingsStore } from '../store/settingsStore'
 import { AppIcon } from './os/AppIcon'
-import { PixelIcon } from './os/PixelIcon'
+import { Icon } from './os/Icon'
 
 const PASSWORD = 'password'
 
@@ -70,7 +70,7 @@ export default function LockScreen() {
       }}>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-blue)' }}>DeanOS</span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-muted)', fontSize: 'var(--text-sm)' }}>
-          <PixelIcon name="lock" /> Locked
+          <Icon name="lock" /> Locked
         </span>
       </div>
 
@@ -126,7 +126,7 @@ export default function LockScreen() {
           marginBottom: '8px',
         }}>
           <span style={{ padding: '0 10px 0 12px', color: 'var(--color-muted)', display: 'flex' }}>
-            <PixelIcon name="lock" />
+            <Icon name="lock" />
           </span>
           <input
             type="password"
@@ -156,7 +156,7 @@ export default function LockScreen() {
               borderRadius: '0 var(--radius-control) var(--radius-control) 0',
             }}
           >
-            <PixelIcon name="arrowRight" />
+            <Icon name="arrowRight" />
           </button>
         </div>
 
@@ -187,8 +187,8 @@ export default function LockScreen() {
         borderTop: '1px solid var(--color-raised)',
         backgroundColor: 'var(--color-surface)',
       }}>
-        <BottomBtn label="Restart" onClick={restart}><PixelIcon name="refresh" /></BottomBtn>
-        <BottomBtn label="Shut down" danger onClick={shutdown}><PixelIcon name="power" /></BottomBtn>
+        <BottomBtn label="Restart" onClick={restart}><Icon name="refresh" /></BottomBtn>
+        <BottomBtn label="Shut down" danger onClick={shutdown}><Icon name="power" /></BottomBtn>
       </div>
     </div>
   )

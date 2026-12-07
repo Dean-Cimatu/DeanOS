@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
-import { PixelIcon } from '../PixelIcon'
+import { Icon } from '../Icon'
 
 function VolumeIcon({ volume, muted, color = 'var(--color-text)' }: { volume: number; muted: boolean; color?: string }) {
   return (
     <span style={{ color, display: 'flex' }}>
-      <PixelIcon name={muted || volume === 0 ? 'mute' : 'volume'} />
+      <Icon name={muted || volume === 0 ? 'mute' : 'volume'} />
     </span>
   )
 }

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { useClickOutside } from '../../hooks/useClickOutside'
 import { useSystemStore } from '../../store/systemStore'
 import { statusColor } from '../../styles/color'
-import { PixelIcon } from './PixelIcon'
+import { Icon } from './Icon'
 
 interface NotificationCentreProps {
   onClose: () => void
@@ -82,7 +82,7 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
                 padding: '2px', borderRadius: 'var(--radius-control)',
               }}
             >
-              <PixelIcon name="close" />
+              <Icon name="close" />
             </button>
           </div>
         ))}

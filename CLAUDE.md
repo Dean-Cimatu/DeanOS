@@ -6,8 +6,9 @@ phases and the codebase gotchas.
 ## Where we are (resume here)
 Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
 
-- **Live site** (deancimatu.com, from `main`): phases 0 to 4 (PR #1) plus
-  Phase 5 slice 1 (PR #2): user select, per-profile colours, no mobile.
+- **Live site** (deancimatu.com, from `main`): phases 0 to 4 (PR #1),
+  Phase 5 slice 1 (PR #2: user select, per-profile colours, no mobile)
+  and the fixes in PR #3 below.
 - **Branch for this work:** `redesign/profiles`, merged into `main`. Start
   the next slice on a new branch from `main`. It contains:
   - an abandoned colourful-themes experiment (Synthwave/Arcade). Dean
@@ -19,6 +20,13 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
     Guest and Dean profiles. `systemStore.profile` sets
     `data-theme="guest" | "dean"` on <html> (src/main.tsx); palettes
     are in tokens.css.
+- **Live since PR #3** (`redesign/fixes-icons`): pipes.sh + cmatrix in
+  the terminal (terminal/ProgramCanvas.tsx), minimise keeps windows
+  mounted and plays a genie animation into the taskbar, Weather layout
+  fix, rounded vector icons (os/Icon.tsx; pixel icons removed), and the
+  Browser startpage + "open in new tab" card. Next Browser steps are in
+  the brief (reader views, then snapshots). Games are placeholders until
+  Dean provides Pico-8 / Godot web exports.
 - **Phase 5 progress:** slice 1 done (user select + per-profile colours).
   Both profiles still share one layout (bottom taskbar, same window
   chrome, pixel icons).

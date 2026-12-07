@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useWeather, describeCode } from '../../../hooks/useWeather'
-import { PixelIcon } from '../PixelIcon'
+import { Icon } from '../Icon'
 
 function WeatherPopover() {
   const ref = useRef<HTMLDivElement>(null)
@@ -47,7 +47,7 @@ function WeatherPopover() {
         <>
           {/* Current conditions */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-            <PixelIcon name={describeCode(data.current.code).icon} size={32} />
+            <Icon name={describeCode(data.current.code).icon} size={32} />
             <div>
               <div style={{ fontSize: 'var(--text-3xl)', fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>
                 {data.current.temp}°C
@@ -61,10 +61,10 @@ function WeatherPopover() {
           {/* Humidity + wind */}
           <div style={{ display: 'flex', gap: '16px', marginBottom: '14px' }}>
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>
-              <PixelIcon name="droplet" label="Humidity" /> {data.current.humidity}%
+              <Icon name="droplet" label="Humidity" /> {data.current.humidity}%
             </div>
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>
-              <PixelIcon name="wind" label="Wind" /> {data.current.windSpeed} km/h
+              <Icon name="wind" label="Wind" /> {data.current.windSpeed} km/h
             </div>
           </div>
 
@@ -80,7 +80,7 @@ function WeatherPopover() {
                 <span style={{ fontSize: 'var(--text-sm)', color: i === 0 ? 'var(--color-text)' : 'var(--color-muted)', width: 72 }}>
                   {dayLabel(day.date, i)}
                 </span>
-                <PixelIcon name={describeCode(day.code).icon} label={describeCode(day.code).label} />
+                <Icon name={describeCode(day.code).icon} label={describeCode(day.code).label} />
                 <span style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)', textAlign: 'right' }}>
                   <span style={{ color: 'var(--color-text)', fontWeight: 600 }}>{day.high}°</span>
                   {' / '}
@@ -101,7 +101,7 @@ export function WeatherWidget({ open, onToggle }: { open: boolean; onToggle: () 
   const label = loading
     ? '…'
     : data
-      ? <><PixelIcon name={describeCode(data.current.code).icon} label={describeCode(data.current.code).label} />{data.current.temp}°C</>
+      ? <><Icon name={describeCode(data.current.code).icon} label={describeCode(data.current.code).label} />{data.current.temp}°C</>
       : '—'
 
   return (

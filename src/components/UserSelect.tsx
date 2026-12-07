@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore, type Profile } from '../store/systemStore'
 import { unlockAudio, playErrorPing, playStartupChime } from '../lib/sounds'
-import { PixelIcon } from './os/PixelIcon'
+import { Icon } from './os/Icon'
 
 const PASSWORD = 'password'
 
@@ -200,7 +200,7 @@ export default function UserSelect() {
                       <span style={{ display: 'block', fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{u.name}</span>
                       <span style={{ display: 'block', fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: 2 }}>{u.detail}</span>
                     </span>
-                    <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="forward" /></span>
+                    <span style={{ color: 'var(--color-muted)', display: 'flex' }}><Icon name="forward" /></span>
                   </button>
                 </li>
               ))}
@@ -220,7 +220,7 @@ export default function UserSelect() {
               borderRadius: 'var(--radius-control)', marginBottom: '10px',
             }}>
               <span style={{ padding: '0 10px 0 12px', color: 'var(--color-muted)', display: 'flex' }}>
-                <PixelIcon name="lock" />
+                <Icon name="lock" />
               </span>
               <input
                 type="password"
@@ -257,7 +257,7 @@ export default function UserSelect() {
                   borderRadius: '0 var(--radius-control) var(--radius-control) 0',
                 }}
               >
-                <PixelIcon name="arrowRight" />
+                <Icon name="arrowRight" />
               </button>
             </div>
 
@@ -277,7 +277,7 @@ export default function UserSelect() {
               className="btn-reset hv-fg hv-underline"
               style={{ '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', marginTop: '14px', fontSize: 'var(--text-md)', display: 'flex', alignItems: 'center', gap: 6 }}
             >
-              <PixelIcon name="back" /> Choose another user
+              <Icon name="back" /> Choose another user
             </button>
           </>
         )}
@@ -288,8 +288,8 @@ export default function UserSelect() {
         position: 'absolute', bottom: 0, left: 0, right: 0, height: '44px', zIndex: 10,
         display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '2px', padding: '0 12px',
       }}>
-        <BarBtn title="Restart" onClick={restart}><PixelIcon name="refresh" />Restart</BarBtn>
-        <BarBtn title="Shut down" danger onClick={shutdown}><PixelIcon name="power" />Shut down</BarBtn>
+        <BarBtn title="Restart" onClick={restart}><Icon name="refresh" />Restart</BarBtn>
+        <BarBtn title="Shut down" danger onClick={shutdown}><Icon name="power" />Shut down</BarBtn>
       </div>
     </div>
   )

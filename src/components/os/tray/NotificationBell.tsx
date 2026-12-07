@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSystemStore } from '../../../store/systemStore'
-import { PixelIcon } from '../PixelIcon'
+import { Icon } from '../Icon'
 
 interface NotificationBellProps {
   open: boolean
@@ -37,7 +37,7 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
         }}
       >
         <span style={{ color: 'var(--color-text)', display: 'flex' }}>
-          <PixelIcon name="bell" />
+          <Icon name="bell" />
         </span>
         {unreadCount > 0 && (
           <span key={pulseKey} style={{
