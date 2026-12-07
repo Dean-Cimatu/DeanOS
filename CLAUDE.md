@@ -44,3 +44,22 @@ How styling works now:
   Never mutate styles in onMouseEnter/onMouseLeave.
 - The 8 remaining lint warnings are run-once effects (boot, login); adding
   the deps would make them re-run.
+
+## Phase 2 result (skin)
+- Build and lint pass (0 errors, the same 8 run-once warnings).
+- Main JS chunk: 634 KB, same as the baseline (Phase 4 lazy-loading brings it under 500 KB).
+- 38 screens screenshotted at 1440x900 and 390x844. A scripted audit
+  finds nothing clickable that Tab cannot reach, except the old Browser
+  pages (deleted in Phase 3) and the screensaver (any key closes it).
+
+Conventions added in Phase 2:
+- Icons: every icon is pixel art in `src/components/os/pixelIcons.ts`
+  (one character per pixel), drawn by `PixelIcon` (UI, uses currentColor)
+  and `AppIcon` (glyph on a raised tile). No emoji, no vector icons.
+- Wallpapers: `src/lib/wallpaper.ts` paints dithered wallpapers from the
+  tokens on a canvas. Login, lock and mobile share the chosen one.
+- Anything clickable is a `<button>` (use `btn-reset` to strip its look).
+  Text fields that wrap an icon or button use the `field` class so the
+  focus ring goes round the whole field.
+- Status colours mean something: `statusColor(type)` for notifications;
+  never use red, yellow, green or blue as decoration.
