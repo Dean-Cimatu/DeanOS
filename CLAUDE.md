@@ -19,6 +19,13 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
     Guest and Dean profiles. `systemStore.profile` sets
     `data-theme="guest" | "dean"` on <html> (src/main.tsx); palettes
     are in tokens.css.
+- **Unpushed work** on `redesign/fixes-icons` (branched from main after
+  PR #2): pipes.sh + cmatrix in the terminal (terminal/ProgramCanvas.tsx),
+  minimise keeps windows mounted and animates to the taskbar, Weather
+  layout fix, rounded vector icons in os/Icon.tsx (pixel icons removed),
+  and the Browser startpage + "open in new tab" card. Next Browser steps
+  are in the brief (reader views for Wikipedia/Hacker News/GitHub, then
+  snapshots). Ask Dean before pushing or merging.
 - **Phase 5 progress:** slice 1 done (user select + per-profile colours).
   Both profiles still share one layout (bottom taskbar, same window
   chrome, pixel icons).
