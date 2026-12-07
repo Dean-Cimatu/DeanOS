@@ -50,10 +50,9 @@ Things the config and file tree will not tell you:
   keyboard users never see them. Replace with CSS :hover and :focus-visible.
 - 'Ubuntu' is referenced ~60 times but never loaded; index.html loads only
   Inter and JetBrains Mono. Most headings currently render in a system fallback.
-- Desktop and mobile are two separate trees. App.tsx renders either DesktopOS
-  or MobileOS, never both (mounting both broke iOS Safari). Mobile has its own
-  registry (src/mobile/data/mobileAppRegistry.ts) and store. Every visible
-  change needs doing on both sides, or deliberately skipped on mobile.
+- DeanOS is desktop only. Phones (narrow and touch-first, checked once at
+  load) are sent to deancimatu.com; while DeanOS still lives there, they
+  see a short note instead (PhoneNotice.tsx).
 - src/data/appRegistry.ts is the source of truth for desktop apps.
 - windowStore is not persisted; windows reset on reload.
 - Terminal commands live in one switch statement in Terminal.tsx.
@@ -215,8 +214,11 @@ small games.
   framing by https://os.deancimatu.com (no X-Frame-Options: DENY; any
   Content-Security-Policy frame-ancestors must include that origin).
 
-## Open questions for Dean
-- Icons: one icon set for both profiles (restyled per profile), or GNOME
-  symbolic icons for Guest and a Nerd-Font-style set for Dean?
-- Which photos to use as wallpapers, and how many to start with.
-- Mobile: does it get the profile picker, or default to Guest?
+## Decided in Phase 5 planning
+- Icons: one simple line-icon set for both profiles, recoloured by the
+  profile's tokens.
+- Wallpapers: Dean drops photos into `src/assets/wallpapers`; they appear
+  in Settings automatically. `npm run wallpapers` strips location data,
+  fixes rotation and resizes them before committing (the repo is public),
+  and `npm run lint` fails if a photo still has metadata.
+- Mobile: removed. Phones go to the personal site.

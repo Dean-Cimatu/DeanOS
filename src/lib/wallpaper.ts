@@ -12,13 +12,32 @@ import { useSettingsStore } from '../store/settingsStore'
  * `image-rendering: pixelated`, so each wallpaper pixel is a crisp block.
  */
 
-export type WallpaperId = 'dusk' | 'glow' | 'plain'
+type PaintedId = 'dusk' | 'glow' | 'plain'
+/** A painted wallpaper, or one of Dean's photos ("photo:<file name>") */
+export type WallpaperId = PaintedId | `photo:${string}`
 
-export const WALLPAPER_OPTIONS: { id: WallpaperId; label: string }[] = [
-  { id: 'dusk', label: 'Dusk' },
-  { id: 'glow', label: 'Glow' },
-  { id: 'plain', label: 'Plain' },
+// Dean's photos: every image in src/assets/wallpapers, found at build time.
+// Vite gives each file a hashed URL, so a new photo needs no code change.
+const photoFiles = import.meta.glob('../assets/wallpapers/*.{jpg,jpeg,png,JPG,JPEG,PNG}', {
+  eager: true, query: '?url', import: 'default',
+}) as Record<string, string>
+
+const PHOTOS = Object.entries(photoFiles).map(([file, url]) => {
+  const name = file.split('/').pop()!.replace(/\.[^.]+$/, '')
+  const label = name.replace(/[-_]+/g, ' ').replace(/^./, c => c.toUpperCase())
+  return { id: `photo:${name}` as WallpaperId, label, url }
+}).sort((a, b) => a.label.localeCompare(b.label))
+
+const photoUrl = (id: WallpaperId) => PHOTOS.find(p => p.id === id)?.url
+
+export const WALLPAPER_OPTIONS: { id: WallpaperId; label: string; preview: () => string }[] = [
+  ...PHOTOS.map(p => ({ id: p.id, label: p.label, preview: () => p.url })),
+  { id: 'dusk', label: 'Dusk', preview: () => renderWallpaper('dusk', 240, 160, 2) },
+  { id: 'glow', label: 'Glow', preview: () => renderWallpaper('glow', 240, 160, 2) },
+  { id: 'plain', label: 'Plain', preview: () => renderWallpaper('plain', 240, 160, 2) },
 ]
+
+export const isKnownWallpaper = (id: string) => WALLPAPER_OPTIONS.some(o => o.id === id)
 
 // Thresholds for a 4x4 ordered dither
 const BAYER = [
@@ -35,7 +54,7 @@ type Paint = { ramp: string[]; tone: (x: number, y: number) => number; dots?: st
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 
-const PAINTS: Record<WallpaperId, Paint> = {
+const PAINTS: Record<PaintedId, Paint> = {
   // Dark sky fading to a lighter horizon at the bottom
   dusk: {
     ramp: ['--wall-0', '--wall-1', '--wall-2', '--wall-3', '--wall-4'],
@@ -66,7 +85,7 @@ function rgb(token: string): [number, number, number] {
 const cache = new Map<string, string>()
 
 /** Paint a wallpaper for a viewport of `width` x `height` and return it as a data URL. */
-export function renderWallpaper(id: WallpaperId, width: number, height: number, pixel = PIXEL, theme = ''): string {
+export function renderWallpaper(id: PaintedId, width: number, height: number, pixel = PIXEL, theme = ''): string {
   const w = Math.max(1, Math.ceil(width / pixel))
   const h = Math.max(1, Math.ceil(height / pixel))
   const paint = PAINTS[id] ?? PAINTS.dusk
@@ -109,12 +128,16 @@ export function useWallpaper(id: WallpaperId): CSSProperties {
   const [size] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
   // Repaint when the theme changes, since the colours come from it
   const theme = useSettingsStore(s => s.theme)
-  const url = useMemo(() => renderWallpaper(id, size.w, size.h, PIXEL, theme), [id, size, theme])
+  const photo = photoUrl(id)
+  const url = useMemo(
+    () => photo ?? renderWallpaper(id as PaintedId, size.w, size.h, PIXEL, theme),
+    [photo, id, size, theme])
   return {
     backgroundColor: 'var(--color-bg)',
     backgroundImage: `url(${url})`,
     backgroundSize: 'cover',
-    backgroundPosition: 'center bottom',
-    imageRendering: 'pixelated',
+    // Photos are centred and smooth; painted pixel art stays crisp
+    backgroundPosition: photo ? 'center' : 'center bottom',
+    imageRendering: photo ? 'auto' : 'pixelated',
   }
 }

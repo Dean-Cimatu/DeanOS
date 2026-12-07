@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "lint": "eslint . && node scripts/clean-wallpapers.mjs --check",
+    "preview": "vite preview",
+    "wallpapers": "node scripts/clean-wallpapers.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

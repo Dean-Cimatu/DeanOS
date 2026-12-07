@@ -1,7 +1,7 @@
 import { useState, type ReactNode, type CSSProperties } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
-import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
+import { WALLPAPER_OPTIONS } from '../../lib/wallpaper'
 import { ThemePicker } from '../os/ThemePicker'
 
 type Section = 'display' | 'wallpaper' | 'system' | 'about'
@@ -228,7 +228,7 @@ export default function Settings() {
                       transition: 'border-color var(--duration-fast)',
                     }}
                   >
-                    <img src={renderWallpaper(w.id, 240, 160, 2)} alt="" width={120} height={80} style={{ display: 'block', imageRendering: 'pixelated' }} />
+                    <img src={w.preview()} alt="" width={120} height={80} style={{ display: 'block', objectFit: 'cover', imageRendering: w.id.startsWith('photo:') ? 'auto' : 'pixelated' }} />
                     <div style={{
                       backgroundColor: 'var(--color-raised)', padding: '8px 12px',
                       fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',

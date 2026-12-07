@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { safeStorage } from '../lib/storage'
-import type { WallpaperId } from '../lib/wallpaper'
+import { isKnownWallpaper, type WallpaperId } from '../lib/wallpaper'
 
 export type ThemeId = 'calm' | 'synthwave' | 'arcade'
 
@@ -45,6 +45,8 @@ export const useSettingsStore = create<SettingsState>()(persist((set) => ({
   merge: (saved, current) => {
     const merged = { ...current, ...(saved as Partial<SettingsState>) }
     if (!THEMES.some(t => t.id === merged.theme)) merged.theme = DEFAULTS.theme
+    // A photo that has since been removed from the folder falls back too
+    if (!isKnownWallpaper(merged.wallpaper)) merged.wallpaper = DEFAULTS.wallpaper
     return merged
   },
 }))
