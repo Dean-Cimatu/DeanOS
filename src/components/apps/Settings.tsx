@@ -1,7 +1,7 @@
 import { useState, type ReactNode, type CSSProperties } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
-import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
+import { WALLPAPER_OPTIONS } from '../../lib/wallpaper'
 
 type Section = 'display' | 'wallpaper' | 'system' | 'about'
 
@@ -44,14 +44,6 @@ const SECTIONS: { id: Section; label: string }[] = [
 
 // ── Data ───────────────────────────────────────────────────────────────────────
 
-// Accent choices come from the palette, so each value is a token reference
-const ACCENTS: { hex: string; name: string }[] = [
-  { hex: 'var(--color-blue)', name: 'Blue' },
-  { hex: 'var(--color-green)', name: 'Green' },
-  { hex: 'var(--color-yellow)', name: 'Yellow' },
-  { hex: 'var(--color-red)', name: 'Red' },
-]
-
 
 const FONT_SIZES: { id: 'small' | 'medium' | 'large'; label: string }[] = [
   { id: 'small',  label: 'Small' },
@@ -81,7 +73,6 @@ export default function Settings() {
   const [section, setSection] = useState<Section>('display')
 
   const {
-    accentColor, setAccentColor,
     wallpaper,    setWallpaper,
     fontSize,     setFontSize,
     reset,
@@ -146,31 +137,6 @@ export default function Settings() {
           <div>
             <div style={sectionTitle}>Display</div>
 
-            {/* Accent colour */}
-            <div style={{ marginBottom: '32px' }}>
-              <span style={fieldLabel}>Accent colour</span>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                {ACCENTS.map(({ hex, name }) => (
-                  <button type="button" className="btn-reset" aria-label={name} aria-pressed={accentColor === hex}
-                    key={hex}
-                    title={name}
-                    onClick={() => { setAccentColor(hex); notify('info', 'Accent updated', `Now using ${name}.`) }}
-                    style={{
-                      width: 32, height: 32, borderRadius: 'var(--radius-round)',
-                      backgroundColor: hex, cursor: 'pointer',
-                      boxShadow: accentColor === hex
-                        ? `0 0 0 2px var(--color-muted), 0 0 0 4px ${hex}`
-                        : '0 0 0 2px transparent',
-                      transition: 'box-shadow var(--duration-fast)',
-                    }}
-                  />
-                ))}
-              </div>
-              <div style={{ marginTop: '10px', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
-                Current: <span style={{ color: accentColor }}>{ACCENTS.find(a => a.hex === accentColor)?.name ?? 'Custom'}</span>
-              </div>
-            </div>
-
             {/* Font size */}
             <div style={{ marginBottom: '32px' }}>
               <span style={fieldLabel}>Text size</span>
@@ -183,9 +149,9 @@ export default function Settings() {
                       key={id}
                       onClick={() => { setFontSize(id); notify('info', 'Font size updated', `Size set to ${label}.`) }}
                       style={{
-                        padding: '7px 20px', border: `1px solid ${active ? accentColor : 'var(--color-muted)'}`,
+                        padding: '7px 20px', border: `1px solid ${active ? 'var(--color-blue)' : 'var(--color-muted)'}`,
                         background: active ? `color-mix(in srgb, var(--color-blue) 12%, transparent)` : 'var(--color-surface)',
-                        color: active ? accentColor : 'var(--color-muted)',
+                        color: active ? 'var(--color-blue)' : 'var(--color-muted)',
                         fontSize: 'var(--text-base)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
                         borderRadius: radius,
                         marginLeft: i === 0 ? 0 : '-1px',
@@ -221,7 +187,7 @@ export default function Settings() {
                       transition: 'border-color var(--duration-fast)',
                     }}
                   >
-                    <img src={renderWallpaper(w.id, 240, 160, 2)} alt="" width={120} height={80} style={{ display: 'block', imageRendering: 'pixelated' }} />
+                    <img src={w.preview()} alt="" width={120} height={80} style={{ display: 'block', objectFit: 'cover', imageRendering: w.id.startsWith('photo:') ? 'auto' : 'pixelated' }} />
                     <div style={{
                       backgroundColor: 'var(--color-raised)', padding: '8px 12px',
                       fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)',
@@ -267,8 +233,8 @@ export default function Settings() {
                   onClick={() => notify('success', 'Up to date', 'You are on the latest version (v2.1.0).')}
                   style={{
                     '--bg': `color-mix(in srgb, var(--color-blue) 8%, transparent)`, '--bg-hover': `color-mix(in srgb, var(--color-blue) 18%, transparent)`,
-                    padding: '7px 16px', borderRadius: 'var(--radius-window)', border: `1px solid ${accentColor}`,
-                    color: accentColor,
+                    padding: '7px 16px', borderRadius: 'var(--radius-window)', border: `1px solid ${'var(--color-blue)'}`,
+                    color: 'var(--color-blue)',
                     fontSize: 'var(--text-sm)', cursor: 'pointer', fontFamily: 'var(--font-ui)',
                     fontWeight: 500, whiteSpace: 'nowrap', flexShrink: 0, transition: 'background var(--duration-fast)',
                   }}
@@ -280,7 +246,7 @@ export default function Settings() {
               <div style={{ ...card, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', marginBottom: '2px' }}>Reset all settings</div>
-                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>Restore defaults: Dusk wallpaper, blue accent, medium font</div>
+                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>Restore defaults: Dusk wallpaper and medium text</div>
                 </div>
                 <button className="hv-bg"
                   onClick={() => { reset(); notify('warning', 'Settings reset', 'All settings restored to defaults.') }}
@@ -380,8 +346,8 @@ export default function Settings() {
                   rel="noopener noreferrer"
                   className="hv-bd hv-fg"
                   style={{
-                    '--bd': 'var(--color-raised)', '--bd-hover': accentColor,
-                    '--fg': 'var(--color-text)', '--fg-hover': accentColor,
+                    '--bd': 'var(--color-raised)', '--bd-hover': 'var(--color-blue)',
+                    '--fg': 'var(--color-text)', '--fg-hover': 'var(--color-blue)',
                     display: 'flex', alignItems: 'center', gap: '8px',
                     padding: '9px 16px', borderRadius: 'var(--radius-window)',
                     borderWidth: '1px', borderStyle: 'solid', backgroundColor: 'var(--color-surface)',

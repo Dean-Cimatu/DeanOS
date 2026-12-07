@@ -1,0 +1,296 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { motion, useAnimation } from 'framer-motion'
+import { useSystemStore, type Profile } from '../store/systemStore'
+import { unlockAudio, playErrorPing, playStartupChime } from '../lib/sounds'
+import { PixelIcon } from './os/PixelIcon'
+
+const PASSWORD = 'password'
+
+const USERS: { id: Profile; name: string; detail: string; initials: string }[] = [
+  { id: 'dean', name: 'Dean Cimatu', detail: 'Riced setup, password needed', initials: 'DC' },
+  { id: 'guest', name: 'Guest', detail: 'Just look around, no password', initials: 'G' },
+]
+
+function useClock() {
+  const [now, setNow] = useState(new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(id)
+  }, [])
+  return now
+}
+
+function BarBtn({ children, title, danger = false, onClick }: {
+  children: ReactNode
+  title: string
+  danger?: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      className="btn-reset hv-bg hv-fg"
+      title={title}
+      onClick={onClick}
+      style={{
+        '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+        '--fg': 'var(--color-muted)', '--fg-hover': danger ? 'var(--color-red)' : 'var(--color-text)',
+        display: 'flex', alignItems: 'center', gap: '6px',
+        padding: '6px 12px', borderRadius: 'var(--radius-control)',
+        fontSize: 'var(--text-sm)',
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
+function Avatar({ initials, size }: { initials: string; size: number }) {
+  return (
+    <span aria-hidden style={{
+      width: size, height: size, borderRadius: 'var(--radius-round)', flexShrink: 0,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'var(--color-raised)', color: 'var(--color-text)',
+      fontSize: size > 60 ? 'var(--text-2xl)' : 'var(--text-lg)', fontWeight: 600,
+    }}>
+      {initials}
+    </span>
+  )
+}
+
+// ── Component ──────────────────────────────────────────────────────────────────
+
+/**
+ * The login screen, GNOME-style: pick a user. Guest goes straight in;
+ * Dean asks for the password, with the hint always on show.
+ */
+export default function UserSelect() {
+  const { login, shutdown, restart } = useSystemStore()
+
+  const [picked, setPicked] = useState<Profile | null>(null)
+  const [password, setPassword] = useState('')
+  const [capsLock, setCapsLock] = useState(false)
+  const [attempts, setAttempts] = useState(0)
+  const [error, setError] = useState(false)
+  const [loggingIn, setLoggingIn] = useState(false)
+  const [autoTyping, setAutoTyping] = useState(false)
+  const autoTypingRef = useRef(false)
+  const deanRef = useRef<HTMLButtonElement>(null)
+
+  const now = useClock()
+  const formControls = useAnimation()
+
+  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
+  const dateStr = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })
+
+  useEffect(() => {
+    formControls.start({ opacity: 1, y: 0, transition: { type: 'spring', stiffness: 240, damping: 22, delay: 0.2 } })
+  }, [])
+
+  const enter = async (profile: Profile) => {
+    setLoggingIn(true)
+    playStartupChime()
+    await formControls.start({ opacity: 0, scale: 1.03, transition: { duration: 0.3 } })
+    login(profile)
+  }
+
+  const pick = (profile: Profile) => {
+    if (loggingIn) return
+    if (profile === 'guest') enter('guest')
+    else setPicked('dean')
+  }
+
+  const back = () => {
+    if (autoTypingRef.current) return
+    setPicked(null)
+    setPassword('')
+    setError(false)
+    // Return focus to the user the visitor came from
+    setTimeout(() => deanRef.current?.focus(), 0)
+  }
+
+  const startAutoType = () => {
+    autoTypingRef.current = true
+    setAutoTyping(true)
+    setError(false)
+    setPassword('')
+
+    let i = 0
+    const typeNext = () => {
+      if (i < PASSWORD.length) {
+        setPassword(PASSWORD.slice(0, i + 1))
+        i++
+        setTimeout(typeNext, 120)
+      } else {
+        setTimeout(() => enter('dean'), 400)
+      }
+    }
+    setTimeout(typeNext, 600)
+  }
+
+  const handleLogin = async () => {
+    if (loggingIn || autoTypingRef.current) return
+    if (password === PASSWORD) {
+      await enter('dean')
+    } else {
+      playErrorPing()
+      const newAttempts = attempts + 1
+      setAttempts(newAttempts)
+      setError(true)
+      await formControls.start({ x: [-10, 10, -6, 6, -2, 2, 0], transition: { duration: 0.4 } })
+      formControls.set({ x: 0 })
+      if (newAttempts >= 3) setTimeout(() => startAutoType(), 800)
+      else setTimeout(() => setError(false), 3500)
+    }
+  }
+
+  return (
+    <div
+      onMouseDown={unlockAudio}
+      onKeyDown={unlockAudio}
+      style={{
+        position: 'fixed', inset: 0,
+        background: 'var(--color-bg)',
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
+        fontFamily: 'var(--font-ui)', overflow: 'hidden', userSelect: 'none',
+      }}
+    >
+      {/* Top bar: logo and clock, like a login manager */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: '40px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px',
+        fontSize: 'var(--text-md)', color: 'var(--color-text)',
+      }}>
+        <span style={{ fontWeight: 700 }}>DeanOS</span>
+        <span>{timeStr}, {dateStr}</span>
+      </div>
+
+      <motion.div
+        animate={formControls}
+        initial={{ opacity: 0, y: 24 }}
+        style={{
+          display: 'flex', flexDirection: 'column', alignItems: 'center',
+          flex: 1, justifyContent: 'center', zIndex: 1,
+          width: '380px', maxWidth: 'calc(100vw - 32px)',
+        }}
+      >
+        {!picked ? (
+          <>
+            <h1 style={{ margin: '0 0 20px', fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--color-text)' }}>
+              Who's using DeanOS?
+            </h1>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, width: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {USERS.map((u, i) => (
+                <li key={u.id}>
+                  <button
+                    ref={u.id === 'dean' ? deanRef : undefined}
+                    type="button"
+                    autoFocus={i === 0}
+                    onClick={() => pick(u.id)}
+                    className="btn-reset hv-bg"
+                    style={{
+                      '--bg': 'var(--color-surface)', '--bg-hover': 'var(--color-raised)',
+                      width: '100%', display: 'flex', alignItems: 'center', gap: '14px',
+                      padding: '12px 16px', borderRadius: 'var(--radius-window)',
+                      border: '1px solid var(--color-raised)',
+                    }}
+                  >
+                    <Avatar initials={u.initials} size={44} />
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: 'block', fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{u.name}</span>
+                      <span style={{ display: 'block', fontSize: 'var(--text-sm)', color: 'var(--color-muted)', marginTop: 2 }}>{u.detail}</span>
+                    </span>
+                    <span style={{ color: 'var(--color-muted)', display: 'flex' }}><PixelIcon name="forward" /></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <Avatar initials="DC" size={88} />
+            <h1 style={{ margin: '14px 0 24px', fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--color-text)' }}>
+              Dean Cimatu
+            </h1>
+
+            <div className="field" style={{
+              width: '100%', display: 'flex', alignItems: 'center',
+              backgroundColor: 'var(--color-surface)',
+              border: `1px solid ${error ? 'var(--color-red)' : 'var(--color-raised)'}`,
+              borderRadius: 'var(--radius-control)', marginBottom: '10px',
+            }}>
+              <span style={{ padding: '0 10px 0 12px', color: 'var(--color-muted)', display: 'flex' }}>
+                <PixelIcon name="lock" />
+              </span>
+              <input
+                type="password"
+                placeholder="Password"
+                aria-label="Password for Dean Cimatu"
+                aria-describedby="login-hint"
+                aria-invalid={error}
+                autoFocus
+                readOnly={autoTyping}
+                value={password}
+                onChange={e => { if (!autoTyping) setPassword(e.target.value) }}
+                onKeyDown={e => {
+                  if (autoTyping) return
+                  setCapsLock(e.getModifierState('CapsLock'))
+                  if (e.key === 'Enter') handleLogin()
+                  if (e.key === 'Escape') back()
+                }}
+                style={{
+                  flex: 1, minWidth: 0, background: 'transparent', border: 'none',
+                  padding: '12px 0', color: 'var(--color-text)',
+                  fontSize: 'var(--text-lg)', fontFamily: 'var(--font-ui)',
+                  caretColor: 'var(--color-blue)', cursor: autoTyping ? 'default' : 'text',
+                }}
+              />
+              <button
+                type="button"
+                aria-label="Log in"
+                onClick={handleLogin}
+                className="btn-reset hv-bg hv-fg"
+                style={{
+                  '--bg': 'transparent', '--bg-hover': 'var(--color-raised)',
+                  '--fg': password.length > 0 ? 'var(--color-text)' : 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
+                  alignSelf: 'stretch', padding: '0 12px', display: 'flex', alignItems: 'center',
+                  borderRadius: '0 var(--radius-control) var(--radius-control) 0',
+                }}
+              >
+                <PixelIcon name="arrowRight" />
+              </button>
+            </div>
+
+            {/* The hint is always on show; errors and status appear on the line below */}
+            <div id="login-hint" style={{ width: '100%', fontSize: 'var(--text-sm)', color: 'var(--color-muted)' }}>
+              Hint: the password is <span style={{ color: 'var(--color-text)' }}>password</span>
+            </div>
+            <div role="status" style={{ width: '100%', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)' }}>
+              {!autoTyping && error && <span style={{ color: 'var(--color-red)' }}>Incorrect password.</span>}
+              {!autoTyping && !error && capsLock && <span style={{ color: 'var(--color-yellow)' }}>Caps Lock is on.</span>}
+              {autoTyping && <span style={{ color: 'var(--color-muted)' }}>Typing the password for you…</span>}
+            </div>
+
+            <button
+              type="button"
+              onClick={back}
+              className="btn-reset hv-fg hv-underline"
+              style={{ '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)', marginTop: '14px', fontSize: 'var(--text-md)', display: 'flex', alignItems: 'center', gap: 6 }}
+            >
+              <PixelIcon name="back" /> Choose another user
+            </button>
+          </>
+        )}
+      </motion.div>
+
+      {/* Bottom bar */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: '44px', zIndex: 10,
+        display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '2px', padding: '0 12px',
+      }}>
+        <BarBtn title="Restart" onClick={restart}><PixelIcon name="refresh" />Restart</BarBtn>
+        <BarBtn title="Shut down" danger onClick={shutdown}><PixelIcon name="power" />Shut down</BarBtn>
+      </div>
+    </div>
+  )
+}

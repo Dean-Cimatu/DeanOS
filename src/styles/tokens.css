@@ -4,6 +4,7 @@
  * hard-code a value. See docs/BRIEF.md for what each token is for.
  */
 
+/* The neutral base: boot and the user-select screen use it */
 :root {
   /* Surfaces: depth comes from stepping bg -> surface -> raised */
   --color-bg: #22212B;
@@ -20,8 +21,31 @@
   --color-green: #00FF88;   /* success (the boot's neon green) */
   --color-blue: #00D4FF;    /* focus ring, selection, active window, logo (the boot's cyan) */
 
+  /* Desktop icon labels sit on the wallpaper, so they stay white with a
+     shadow in every profile, like on real desktops */
+  --color-on-wallpaper: #FFFFFF;
+
   /* Darkest value, only used as the base for shadows and scrims */
   --color-shadow: #0E0D12;
+
+  /* App icon tiles: six colours, each with the ink drawn on top of it.
+     Calm keeps every tile neutral; the colourful themes below give each
+     app family its own colour. */
+  --tile-a: var(--color-raised); --tile-a-ink: var(--color-text);
+  --tile-b: var(--color-raised); --tile-b-ink: var(--color-text);
+  --tile-c: var(--color-raised); --tile-c-ink: var(--color-text);
+  --tile-d: var(--color-raised); --tile-d-ink: var(--color-text);
+  --tile-e: var(--color-raised); --tile-e-ink: var(--color-text);
+  --tile-f: var(--color-raised); --tile-f-ink: var(--color-text);
+  --folder: var(--color-muted);
+
+  /* Wallpaper ramp, darkest to lightest, plus the dot colour for Plain */
+  --wall-0: var(--color-shadow);
+  --wall-1: var(--color-bg);
+  --wall-2: var(--color-surface);
+  --wall-3: var(--color-raised);
+  --wall-4: var(--color-raised);
+  --wall-dot: var(--color-surface);
 
   /* Code highlighting, for the terminal and code views only */
   --syntax-comment: var(--color-muted);
@@ -34,7 +58,7 @@
 
   /* Boot screen only. Boot is the one scripted moment, so it gets a
      louder neon-terminal palette (Dean's call after comparing it with the
-     old boot). Nothing outside Boot.tsx and MobileBootScreen.tsx uses these. */
+     old boot). Nothing outside Boot.tsx uses these. */
   --boot-bg: #000000;
   --boot-logo: var(--color-blue);
   --boot-text: #C8D8E8;
@@ -78,6 +102,80 @@
   --duration-base: 200ms;
   --duration-slow: 400ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── Profiles ──────────────────────────────────────────────────────────
+   Picking a user sets data-theme on <html>. Before anyone is picked (boot
+   and the user-select screen) the neutral base above applies, like a real
+   login manager. Status colours keep their single jobs in both profiles;
+   --color-blue is the profile's accent. */
+
+/* Guest: GNOME, light and friendly. Values from GNOME's libadwaita
+   stylesheet (light), e.g. window #fafafb, accent blue_3 #3584e4. */
+[data-theme="guest"] {
+  --color-bg: #FAFAFB;
+  --color-surface: #FFFFFF;
+  --color-raised: #EBEBED;
+  --color-text: rgb(0 0 6 / 80%);
+  --color-muted: #77767B;
+  --color-red: #E01B24;
+  --color-yellow: #E5A50A;
+  --color-green: #2EC27E;
+  --color-blue: #3584E4;
+  --color-shadow: #1D1D20;
+
+  /* Light surfaces need softer shadows than the dark profiles */
+  --shadow-control: 0 1px 2px rgb(0 0 6 / 10%);
+  --shadow-menu: 0 1px 3px rgb(0 0 6 / 12%), 0 8px 24px rgb(0 0 6 / 12%);
+  --shadow-window: 0 2px 6px rgb(0 0 6 / 12%), 0 16px 40px rgb(0 0 6 / 14%);
+  --scrim: rgb(0 0 6 / 30%);
+
+  /* libadwaita palette: blue_3, yellow_4, purple_3, orange_3, green_4, dark_2 */
+  --tile-a: #3584E4; --tile-a-ink: #FFFFFF;
+  --tile-b: #F5C211; --tile-b-ink: #241F31;
+  --tile-c: #9141AC; --tile-c-ink: #FFFFFF;
+  --tile-d: #FF7800; --tile-d-ink: #FFFFFF;
+  --tile-e: #2EC27E; --tile-e-ink: #FFFFFF;
+  --tile-f: #5E5C64; --tile-f-ink: #FFFFFF;
+  --folder: #62A0EA;
+
+  --wall-0: #1A5FB4;
+  --wall-1: #3584E4;
+  --wall-2: #62A0EA;
+  --wall-3: #99C1F1;
+  --wall-4: #DEDDDA;
+  --wall-dot: #EBEBED;
+}
+
+/* Dean: a riced setup in Gruvbox. Values from morhetz/gruvbox (dark):
+   bg dark0_hard, surface dark0, raised dark1, accent bright_yellow. */
+[data-theme="dean"] {
+  --color-bg: #1D2021;
+  --color-surface: #282828;
+  --color-raised: #3C3836;
+  --color-text: #EBDBB2;
+  --color-muted: #A89984;
+  --color-red: #FB4934;
+  --color-yellow: #FE8019;
+  --color-green: #B8BB26;
+  --color-blue: #FABD2F;
+  --color-shadow: #0E0F0F;
+
+  /* Gruvbox brights, all with dark0_hard ink */
+  --tile-a: #83A598; --tile-a-ink: #1D2021;
+  --tile-b: #FABD2F; --tile-b-ink: #1D2021;
+  --tile-c: #D3869B; --tile-c-ink: #1D2021;
+  --tile-d: #FE8019; --tile-d-ink: #1D2021;
+  --tile-e: #B8BB26; --tile-e-ink: #1D2021;
+  --tile-f: #8EC07C; --tile-f-ink: #1D2021;
+  --folder: #FABD2F;
+
+  --wall-0: #141617;
+  --wall-1: #1D2021;
+  --wall-2: #282828;
+  --wall-3: #3C3836;
+  --wall-4: #504945;
+  --wall-dot: #3C3836;
 }
 
 @media (prefers-reduced-motion: reduce) {

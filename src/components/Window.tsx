@@ -27,7 +27,7 @@ const GameLibrary = lazy(() => import('./apps/GameLibrary'))
 const PicoRacer = lazy(() => import('./apps/PicoRacer'))
 const RogueSurvivor = lazy(() => import('./apps/RogueSurvivor'))
 const HelpApp = lazy(() => import('./apps/HelpApp'))
-const WeatherApp = lazy(() => import('../mobile/components/MobileWeather').then(m => ({ default: m.MobileWeather })))
+const WeatherApp = lazy(() => import('./apps/WeatherApp'))
 
 const MIN_W = 320
 const MIN_H = 240

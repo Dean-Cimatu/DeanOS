@@ -3,6 +3,51 @@
 Read `docs/BRIEF.md` before any change. It holds the design system, the
 phases and the codebase gotchas.
 
+## Where we are (resume here)
+Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
+
+- **Live site** (deancimatu.com, from `main`): phases 0 to 4 (PR #1) plus
+  Phase 5 slice 1 (PR #2): user select, per-profile colours, no mobile.
+- **Branch for this work:** `redesign/profiles`, merged into `main`. Start
+  the next slice on a new branch from `main`. It contains:
+  - an abandoned colourful-themes experiment (Synthwave/Arcade). Dean
+    found it tacky and AI-generated; it has since been removed again
+  - the rewritten brief (distro with two profiles)
+  - mobile removed (phones go to deancimatu.com; PhoneNotice.tsx)
+  - the wallpapers folder `src/assets/wallpapers` + `npm run wallpapers`
+  - the user-select screen (`src/components/UserSelect.tsx`) with
+    Guest and Dean profiles. `systemStore.profile` sets
+    `data-theme="guest" | "dean"` on <html> (src/main.tsx); palettes
+    are in tokens.css.
+- **Phase 5 progress:** slice 1 done (user select + per-profile colours).
+  Both profiles still share one layout (bottom taskbar, same window
+  chrome, pixel icons).
+- **Next step (Phase 5, slice 2):** build the shared component kit
+  (window chrome, bar, button, list row, popover, notification, field,
+  tabs, menu) plus one simple line-icon set used by both profiles. Then:
+  - Guest = GNOME Shell layout: top bar, centred header-bar titles,
+    rounded corners.
+  - Dean = riced tiling look: thin top bar with workspaces and focused
+    title, gaps, 2px yellow focus border, small radii, mono details.
+  Stop and show Dean screenshots of both before restyling every app.
+- **After that:** restyle every app on the kit, screenshot both profiles,
+  retire the pixel icons, then Phase 6 (facts/copy) and Phase 7 (fun
+  features one at a time).
+- **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
+  `npm run wallpapers` before committing them; the repo is public).
+- **Preview:** `npx vite --host` gives http://localhost:5173 (phones are
+  redirected away now, so test on desktop only).
+
+## How Dean likes to work
+- Explain the reason behind non-obvious changes; he is learning.
+- One commit per step. Show the local preview before pushing; push or
+  merge only when he says so. Never add Claude as author or co-author.
+- He dislikes looks that feel tacky, neon, immature or AI-generated. He
+  wants an authentic Linux-distro feel, with fun coming from features
+  and personal touches (his photos), not colour.
+- Barebones and cohesion before new features. Every app must match its
+  profile; nothing may keep its own look.
+
 ## Rules
 - Work on a branch, one phase at a time. Stop at the end of each phase and
   wait for Dean's go-ahead.

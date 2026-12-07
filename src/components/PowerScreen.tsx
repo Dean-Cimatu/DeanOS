@@ -4,7 +4,7 @@ import { useSystemStore } from '../store/systemStore'
 import { useWindowStore } from '../store/windowStore'
 
 const boot = () => useSystemStore.setState({
-  systemAction: null, loggedIn: false, locked: false,
+  systemAction: null, loggedIn: false, profile: null, locked: false,
   bootComplete: false, bootPhase: 0, bootProgress: 0,
   notifications: [], unreadCount: 0,
 })

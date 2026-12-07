@@ -1,24 +1,36 @@
 # DeanOS brief
 
 ## What DeanOS is
-DeanOS is a fun, explorable desktop in the browser: a custom-skinned Linux
-distro with a retro games-console flavour. It is a playground, not a portfolio.
-People boot it, log in, poke around, play games and find easter eggs.
+DeanOS is a fun, explorable desktop in the browser, presented as a Linux
+distro. It is a playground, not a portfolio. People boot it, pick a user,
+poke around, play games and find easter eggs.
+
+It has two profiles, chosen on a user-select screen after boot:
+- **Guest**: an unriced, GNOME-style desktop. Generic, light and friendly,
+  so any visitor feels at home straight away.
+- **Dean**: Dean's own riced setup. A tiling-window-manager look
+  (Hyprland/i3 style) in the Gruvbox palette, with Dean's photos as
+  wallpapers. Password-protected, with the password hint on show.
+
+Fun comes from what DeanOS does (features, easter eggs, games), not from
+colour. Personal touches come from Dean's real photos.
 
 Dean's real personal website is a separate project at https://deancimatu.com.
 DeanOS shows it inside its Browser app. DeanOS itself moves to
 https://os.deancimatu.com.
 
 ## Decisions already made
-- Same structure and flow as today: boot sequence, login, desktop, start menu,
-  windows, tray, apps. Restyle and extend; keep the shape.
+- Same overall flow as today: boot sequence, user select, desktop, start
+  menu (or launcher), windows, bar/tray, apps.
 - The boot sequence always plays in full. It is part of the experience.
-- Login keeps the password and its visible hint, and gains a
-  "Continue as guest" button beside it.
-- The retro console is a flavour inside a Linux-style desktop: colours,
-  icons, sounds, small touches. The desktop stays a desktop.
-- The built-in portfolio pages (src/components/apps/browser/*Page.tsx) are
-  retired once the Browser app loads the live personal site.
+- The login screen becomes a user-select screen: Guest (no password) and
+  Dean (password, with its hint visible).
+- Both profiles run the same apps. A profile restyles the whole system:
+  shell, bar, notifications and every app, cohesively. No app may keep a
+  look of its own.
+- Barebones first: a solid, cohesive foundation before new features.
+- The built-in portfolio pages are gone; the Browser app loads the live
+  personal site (done in Phase 3).
 
 ## Working with Dean
 - Dean is a final-year CS student learning to be a software engineer. Explain
@@ -38,10 +50,9 @@ Things the config and file tree will not tell you:
   keyboard users never see them. Replace with CSS :hover and :focus-visible.
 - 'Ubuntu' is referenced ~60 times but never loaded; index.html loads only
   Inter and JetBrains Mono. Most headings currently render in a system fallback.
-- Desktop and mobile are two separate trees. App.tsx renders either DesktopOS
-  or MobileOS, never both (mounting both broke iOS Safari). Mobile has its own
-  registry (src/mobile/data/mobileAppRegistry.ts) and store. Every visible
-  change needs doing on both sides, or deliberately skipped on mobile.
+- DeanOS is desktop only. Phones (narrow and touch-first, checked once at
+  load) are sent to deancimatu.com; while DeanOS still lives there, they
+  see a short note instead (PhoneNotice.tsx).
 - src/data/appRegistry.ts is the source of truth for desktop apps.
 - windowStore is not persisted; windows reset on reload.
 - Terminal commands live in one switch statement in Terminal.tsx.
@@ -55,47 +66,61 @@ Things the config and file tree will not tell you:
 
 ## Design system
 One token file (CSS custom properties) is the single source of truth. Every
-colour, font, size, radius, shadow and duration comes from it.
+colour, font, size, radius, shadow and duration comes from it. Each profile
+is a set of token values selected by `data-theme` (`guest` or `dean`), and
+every component is built from one shared component kit so a profile change
+restyles everything consistently.
 
-Colour
-| Token          | Hex     | Use                                    |
-|----------------|---------|----------------------------------------|
-| bg             | #22212B | Desktop and wallpaper base             |
-| surface        | #2D2C38 | Windows, panels, menus                 |
-| raised         | #3A3946 | Hover, title bars, raised controls     |
-| text           | #EDEBF2 | Primary text                           |
-| muted          | #A3A0B3 | Secondary text, captions               |
-| red            | #E5484D | Errors, destructive actions, close     |
-| yellow         | #F5C542 | Warnings                               |
-| green          | #00FF88 | Success (shared with the boot screen)  |
-| blue           | #00D4FF | Focus ring, selection, active window, logo (cyan, shared with boot) |
+Status colours keep one job each in both profiles: red for errors and
+destructive actions, yellow for warnings, green for success, and the
+accent for focus, selection and the active window.
 
-The four status colours are the console's face buttons. Each has one job;
-use them for meaning, never as decoration.
+### Guest: GNOME style (light, unriced)
+Values from GNOME's libadwaita stylesheet (light):
+| Token    | Value                  | Use                          |
+|----------|------------------------|------------------------------|
+| bg       | #FAFAFB                | Window background            |
+| surface  | #FFFFFF                | Views, cards, popovers       |
+| raised   | #EBEBED                | Sidebar, hover               |
+| text     | rgb(0 0 6 / 80%)       | Primary text                 |
+| accent   | #3584E4                | Focus, selection, active     |
+| red      | #E01B24                | Destructive, errors          |
+| yellow   | #E5A50A                | Warnings                     |
+| green    | #2EC27E                | Success                      |
+Shape: generous rounding, soft shadows, header bars with the title in
+the middle and window controls on the right, a top bar like GNOME Shell.
 
-The boot screen keeps the original neon-terminal look (black, cyan ASCII
-logo, neon green OK). Its cyan and green are the same values as blue and
-green above, so boot, login and desktop read as one system; the DeanOS
-logo is cyan everywhere.
+### Dean: riced tiling desktop in Gruvbox (dark)
+Values from the official Gruvbox palette (morhetz/gruvbox):
+| Token    | Value    | Gruvbox name      |
+|----------|----------|-------------------|
+| bg       | #1D2021  | dark0_hard        |
+| surface  | #282828  | dark0             |
+| raised   | #3C3836  | dark1             |
+| border   | #504945  | dark2             |
+| text     | #EBDBB2  | light1            |
+| muted    | #A89984  | light4            |
+| accent   | #FABD2F  | bright_yellow     |
+| red      | #FB4934  | bright_red        |
+| yellow   | #FE8019  | bright_orange     |
+| green    | #B8BB26  | bright_green      |
+| blue     | #83A598  | bright_blue       |
+| aqua     | #8EC07C  | bright_aqua       |
+| purple   | #D3869B  | bright_purple     |
+Shape: a thin top bar (workspaces, focused window title, clock, tray
+modules), gaps between windows, crisp 2px accent border on the focused
+window, small radii, monospace-forward details. Wallpapers are Dean's own
+photos (location data stripped before they go in the repo).
 
-Type
-- Atkinson Hyperlegible Next: all UI text.
-- Pixelify Sans: the DeanOS logo and the taskbar clock only. The desktop boot
-  keeps its cyan ASCII-art logo; the mobile boot uses the Pixelify logo in cyan.
-- JetBrains Mono: the terminal and code views only.
-- Sentence case everywhere. Headings sized from one scale.
-
-Shape and motion
-- Two radii: 8px for windows and menus, 4px for controls.
-- Motion answers a user action (open, close, minimise, snap). The boot
-  sequence is the one scripted moment. Honour prefers-reduced-motion.
-
-Look and feel
-- Clean, flat surfaces; depth comes from the bg/surface/raised steps.
-- One icon family: pixel-grid SVGs drawn on a 16px or 32px grid. Emoji are
-  replaced everywhere.
-- Wallpapers: dithered pixel-art gradients built from the palette.
-- Each piece of text earns its place: one heading per window, plain labels.
+### Shared
+- Fonts: Atkinson Hyperlegible Next for UI text, JetBrains Mono for the
+  terminal, code and riced details. (Pixelify Sans retires with the
+  retro-console look unless a use earns its place.)
+- Motion answers a user action. The boot is the one scripted moment.
+  Honour prefers-reduced-motion.
+- Sentence case everywhere. Each piece of text earns its place.
+- The boot screen is shared (it runs before a user is picked) and keeps
+  its own terminal look.
 
 ## Phases
 Each phase ends with `npm run build` and `npm run lint` passing.
@@ -143,15 +168,20 @@ imports the old pages.
 Done when: each feature works on desktop, mobile either supports it or
 deliberately hides it, and the main JS chunk is under 500 KB.
 
-### Phase 5: fun
-- Achievements as toasts (first terminal command, first game, found the
-  Konami code, opened every app), with an Achievements window listing them.
-- Konami code easter egg.
-- Gamepad API: move focus between icons and windows, A opens, B closes.
-- Startup chime after boot, respecting the volume setting.
-- Playful system notifications in place of the stale fact-based ones.
-- Ideas for later: game high scores, more small games, a themes picker.
-Done when: Dean has tried each one and signed off.
+### Phase 5: profiles and cohesion (the barebones)
+- User-select screen after boot: Guest and Dean (password plus hint).
+  The chosen profile sets `data-theme` and is remembered per session.
+- A shared component kit: window chrome, bar/panel, button, list row,
+  popover, notification, text field, tabs, menu. The shell, tray,
+  notifications and every app are rebuilt on it, so each profile looks
+  like one system.
+- Guest profile: GNOME look. Dean profile: riced Gruvbox look.
+- Dean's photos as selectable wallpapers (and in the Photos app, with
+  "Set as wallpaper"). Location data stripped, sizes optimised.
+- Retire the Synthwave, Arcade and Calm themes and the accent picker.
+Done when: every screen is screenshotted in both profiles at 1440x900
+and 390x844, nothing looks out of place in either, and every
+interactive element is reachable by Tab.
 
 ### Phase 6: content and checks
 Update anything that states facts: Terminal commands (projects, skills,
@@ -160,6 +190,13 @@ Rewrite copy plainly, then review it with the unslop or slop-stopper skill.
 Run an accessibility pass (ui-ux-behaves:review or design:accessibility-review).
 Done when: every fact below is reflected, and the review findings are fixed
 or listed for Dean.
+
+### Phase 7: fun features (one at a time, after the barebones)
+Ideas, each shipped on its own: workspaces, a rofi-style launcher, a fake
+package manager (`pacman -S snake` installs a game), neofetch with a
+DeanOS logo, a dotfiles window, a tiling-mode toggle, achievements, the
+Konami code, gamepad support, a startup chime, playful notifications,
+small games.
 
 ## Facts that must be correct
 - Dean Cimatu, final-year BSc Computer Science, Middlesex University London,
@@ -177,6 +214,11 @@ or listed for Dean.
   framing by https://os.deancimatu.com (no X-Frame-Options: DENY; any
   Content-Security-Policy frame-ancestors must include that origin).
 
-## Open questions for Dean
-- Which games, if any, to add in Phase 5.
-- Whether mobile keeps every feature or a lighter set.
+## Decided in Phase 5 planning
+- Icons: one simple line-icon set for both profiles, recoloured by the
+  profile's tokens.
+- Wallpapers: Dean drops photos into `src/assets/wallpapers`; they appear
+  in Settings automatically. `npm run wallpapers` strips location data,
+  fixes rotation and resizes them before committing (the repo is public),
+  and `npm run lint` fails if a photo still has metadata.
+- Mobile: removed. Phones go to the personal site.

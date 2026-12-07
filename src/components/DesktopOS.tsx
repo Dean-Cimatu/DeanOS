@@ -1,5 +1,5 @@
 import Boot from './Boot'
-import Login from './Login'
+import UserSelect from './UserSelect'
 import LockScreen from './LockScreen'
 import Desktop from './Desktop'
 import PowerScreen from './PowerScreen'
@@ -14,7 +14,7 @@ export const DesktopOS = () => {
   if (systemAction) return <PowerScreen />
 
   if (!bootComplete)  return <Boot />
-  if (!loggedIn)      return <Login />
+  if (!loggedIn)      return <UserSelect />
   if (locked)         return <LockScreen />
   return <Desktop />
 }
