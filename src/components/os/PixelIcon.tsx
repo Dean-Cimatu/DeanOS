@@ -44,6 +44,31 @@ function toLayers(grid: string[], offset: number, tone: (ch: string) => { fill: 
   return [...paths.values()]
 }
 
+// Which tile colour each app gets. Families share a colour: the web is a,
+// files and work are b, tools are c, media is d, play is e, connections f.
+const APP_TILE: Record<string, string> = {
+  browser: 'a', weather: 'a', info: 'a',
+  files: 'b', projects: 'b', resume: 'b',
+  settings: 'c', calculator: 'c', github: 'c', roguesurvivor: 'c',
+  music: 'd', about: 'd', photos: 'd',
+  games: 'e', code: 'e', picoracer: 'e',
+  linkedin: 'f', mail: 'f',
+}
+
+/** Tile tones for one app: tile colour, ink on top, and a softer ink. */
+function tileTones(iconId: string): Record<string, string> {
+  const t = APP_TILE[iconId]
+  if (!t) return TONES
+  const tile = `var(--tile-${t})`
+  const ink = `var(--tile-${t}-ink)`
+  return { ...TONES, r: tile, w: ink, m: `color-mix(in srgb, ${ink} 55%, ${tile})` }
+}
+
+// Files: folders take the folder colour; documents stay paper white
+const FILE_TONES: Record<string, Record<string, string>> = {
+  folder: { ...TONES, m: 'var(--folder)', w: 'color-mix(in srgb, var(--folder), var(--color-text) 45%)' },
+}
+
 const cache = new Map<string, Layer[]>()
 
 function layersFor(name: string, kind: 'app' | 'ui'): Layer[] | null {
@@ -52,7 +77,8 @@ function layersFor(name: string, kind: 'app' | 'ui'): Layer[] | null {
   if (hit) return hit
   let layers: Layer[] | null = null
   if (FILES[name]) {
-    layers = toLayers(FILES[name], 0, ch => (TONES[ch] ? { fill: TONES[ch] } : undefined))
+    const tones = FILE_TONES[name] ?? TONES
+    layers = toLayers(FILES[name], 0, ch => (tones[ch] ? { fill: tones[ch] } : undefined))
   } else if (GLYPHS[name] && kind === 'app') {
     // Stamp the glyph into the tile's 10x10 hole, then draw the whole tile
     const glyph = GLYPHS[name]
@@ -60,7 +86,8 @@ function layersFor(name: string, kind: 'app' | 'ui'): Layer[] | null {
       y >= 3 && y < 13
         ? row.slice(0, 3) + [...glyph[y - 3]].map(ch => (ch === '.' ? 'r' : ch)).join('') + row.slice(13)
         : row)
-    layers = toLayers(merged, 0, ch => (TONES[ch] ? { fill: TONES[ch] } : undefined))
+    const tones = tileTones(name)
+    layers = toLayers(merged, 0, ch => (tones[ch] ? { fill: tones[ch] } : undefined))
   } else if (GLYPHS[name]) {
     layers = toLayers(GLYPHS[name], 3, ch => UI_TONES[ch])
   }

@@ -3,20 +3,28 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import { safeStorage } from '../lib/storage'
 import type { WallpaperId } from '../lib/wallpaper'
 
+export type ThemeId = 'calm' | 'synthwave' | 'arcade'
+
+export const THEMES: { id: ThemeId; label: string }[] = [
+  { id: 'synthwave', label: 'Synthwave' },
+  { id: 'arcade', label: 'Arcade' },
+  { id: 'calm', label: 'Calm' },
+]
+
 const DEFAULTS = {
-  theme: 'dark' as const,
+  theme: 'synthwave' as ThemeId,
   accentColor: 'var(--color-blue)',
   wallpaper: 'dusk' as WallpaperId,
   fontSize: 'medium' as const,
 }
 
 interface SettingsState {
-  theme: 'dark' | 'light'
+  theme: ThemeId
   accentColor: string
   wallpaper: WallpaperId
   fontSize: 'small' | 'medium' | 'large'
   // Actions
-  setTheme: (theme: 'dark' | 'light') => void
+  setTheme: (theme: ThemeId) => void
   setAccentColor: (color: string) => void
   setWallpaper: (wallpaper: WallpaperId) => void
   setFontSize: (size: 'small' | 'medium' | 'large') => void
@@ -34,4 +42,9 @@ export const useSettingsStore = create<SettingsState>()(persist((set) => ({
 }), {
   name: 'deanos-settings',
   storage: createJSONStorage(() => safeStorage),
+  merge: (saved, current) => {
+    const merged = { ...current, ...(saved as Partial<SettingsState>) }
+    if (!THEMES.some(t => t.id === merged.theme)) merged.theme = DEFAULTS.theme
+    return merged
+  },
 }))

@@ -1,5 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { resolveToken } from '../styles/color'
+import { useSettingsStore } from '../store/settingsStore'
 
 /**
  * Dithered pixel-art wallpapers, painted from the palette tokens.
@@ -37,12 +38,12 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const PAINTS: Record<WallpaperId, Paint> = {
   // Dark sky fading to a lighter horizon at the bottom
   dusk: {
-    ramp: ['--color-shadow', '--color-bg', '--color-surface', '--color-raised'],
+    ramp: ['--wall-0', '--wall-1', '--wall-2', '--wall-3', '--wall-4'],
     tone: (_x, y) => Math.pow(y, 1.8) * 0.98,
   },
   // A soft pool of light rising from the bottom centre
   glow: {
-    ramp: ['--color-bg', '--color-surface', '--color-raised'],
+    ramp: ['--wall-1', '--wall-2', '--wall-3', '--wall-4'],
     tone: (x, y) => {
       const dx = (x - 0.5) * 1.4
       const dy = y - 1.1
@@ -51,9 +52,9 @@ const PAINTS: Record<WallpaperId, Paint> = {
   },
   // Flat background with a sparse grid of pixel dots
   plain: {
-    ramp: ['--color-bg'],
+    ramp: ['--wall-1'],
     tone: () => 0,
-    dots: '--color-surface',
+    dots: '--wall-dot',
   },
 }
 
@@ -65,16 +66,16 @@ function rgb(token: string): [number, number, number] {
 const cache = new Map<string, string>()
 
 /** Paint a wallpaper for a viewport of `width` x `height` and return it as a data URL. */
-export function renderWallpaper(id: WallpaperId, width: number, height: number, pixel = PIXEL): string {
+export function renderWallpaper(id: WallpaperId, width: number, height: number, pixel = PIXEL, theme = ''): string {
   const w = Math.max(1, Math.ceil(width / pixel))
   const h = Math.max(1, Math.ceil(height / pixel))
-  const key = `${id}:${w}x${h}`
-  const hit = cache.get(key)
-  if (hit) return hit
-
   const paint = PAINTS[id] ?? PAINTS.dusk
   const ramp = paint.ramp.map(rgb)
   const dot = paint.dots ? rgb(paint.dots) : null
+  // The colours are part of the key, so switching theme repaints
+  const key = `${theme}:${id}:${w}x${h}:${ramp.join('|')}:${dot}`
+  const hit = cache.get(key)
+  if (hit) return hit
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
@@ -106,7 +107,9 @@ export function renderWallpaper(id: WallpaperId, width: number, height: number, 
 export function useWallpaper(id: WallpaperId): CSSProperties {
   // Painted once for the viewport size at mount; `cover` handles later resizes
   const [size] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
-  const url = useMemo(() => renderWallpaper(id, size.w, size.h), [id, size])
+  // Repaint when the theme changes, since the colours come from it
+  const theme = useSettingsStore(s => s.theme)
+  const url = useMemo(() => renderWallpaper(id, size.w, size.h, PIXEL, theme), [id, size, theme])
   return {
     backgroundColor: 'var(--color-bg)',
     backgroundImage: `url(${url})`,

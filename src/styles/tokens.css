@@ -4,7 +4,9 @@
  * hard-code a value. See docs/BRIEF.md for what each token is for.
  */
 
-:root {
+/* Calm is the base; naming it lets a preview card show Calm inside another theme */
+:root,
+[data-theme="calm"] {
   /* Surfaces: depth comes from stepping bg -> surface -> raised */
   --color-bg: #22212B;
   --color-surface: #2D2C38;
@@ -22,6 +24,25 @@
 
   /* Darkest value, only used as the base for shadows and scrims */
   --color-shadow: #0E0D12;
+
+  /* App icon tiles: six colours, each with the ink drawn on top of it.
+     Calm keeps every tile neutral; the colourful themes below give each
+     app family its own colour. */
+  --tile-a: var(--color-raised); --tile-a-ink: var(--color-text);
+  --tile-b: var(--color-raised); --tile-b-ink: var(--color-text);
+  --tile-c: var(--color-raised); --tile-c-ink: var(--color-text);
+  --tile-d: var(--color-raised); --tile-d-ink: var(--color-text);
+  --tile-e: var(--color-raised); --tile-e-ink: var(--color-text);
+  --tile-f: var(--color-raised); --tile-f-ink: var(--color-text);
+  --folder: var(--color-muted);
+
+  /* Wallpaper ramp, darkest to lightest, plus the dot colour for Plain */
+  --wall-0: var(--color-shadow);
+  --wall-1: var(--color-bg);
+  --wall-2: var(--color-surface);
+  --wall-3: var(--color-raised);
+  --wall-4: var(--color-raised);
+  --wall-dot: var(--color-surface);
 
   /* Code highlighting, for the terminal and code views only */
   --syntax-comment: var(--color-muted);
@@ -78,6 +99,68 @@
   --duration-base: 200ms;
   --duration-slow: 400ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── Themes ────────────────────────────────────────────────────────────
+   Each theme only swaps values; every component already reads tokens.
+   Status colours keep their single jobs in every theme. */
+
+/* Synthwave: a purple night with a sunset horizon and neon tiles */
+[data-theme="synthwave"] {
+  --color-bg: #1B1030;
+  --color-surface: #261744;
+  --color-raised: #36225C;
+  --color-text: #F7F0FF;
+  --color-muted: #BBA9DD;
+  --color-red: #FF4D6D;
+  --color-yellow: #FFD23F;
+  --color-green: #3DFFA2;
+  --color-blue: #00E5FF;
+  --color-shadow: #0B0614;
+
+  --tile-a: #00B8D9; --tile-a-ink: #FFFFFF;
+  --tile-b: #FF9F1C; --tile-b-ink: #2A1200;
+  --tile-c: #8B5CF6; --tile-c-ink: #FFFFFF;
+  --tile-d: #FF3FA4; --tile-d-ink: #FFFFFF;
+  --tile-e: #2ED47A; --tile-e-ink: #062414;
+  --tile-f: #3B82F6; --tile-f-ink: #FFFFFF;
+  --folder: #FF9F1C;
+
+  --wall-0: #0B0614;
+  --wall-1: #2A0E52;
+  --wall-2: #6B1A7E;
+  --wall-3: #E0457B;
+  --wall-4: #FFB86B;
+  --wall-dot: #36225C;
+}
+
+/* Arcade: a midnight-blue cabinet with the console's four face-button colours */
+[data-theme="arcade"] {
+  --color-bg: #0E1220;
+  --color-surface: #171D33;
+  --color-raised: #242C4B;
+  --color-text: #F2F5FF;
+  --color-muted: #A6B0D3;
+  --color-red: #FF3B5C;
+  --color-yellow: #FFC800;
+  --color-green: #2BE07A;
+  --color-blue: #33C7FF;
+  --color-shadow: #05070E;
+
+  --tile-a: #2F6BFF; --tile-a-ink: #FFFFFF;
+  --tile-b: #FFC800; --tile-b-ink: #231A00;
+  --tile-c: #FF3B5C; --tile-c-ink: #FFFFFF;
+  --tile-d: #2BE07A; --tile-d-ink: #042214;
+  --tile-e: #A855F7; --tile-e-ink: #FFFFFF;
+  --tile-f: #FF8A00; --tile-f-ink: #241000;
+  --folder: #FFC800;
+
+  --wall-0: #05070E;
+  --wall-1: #0E1A3D;
+  --wall-2: #18337A;
+  --wall-3: #2F6BFF;
+  --wall-4: #7FD0FF;
+  --wall-dot: #242C4B;
 }
 
 @media (prefers-reduced-motion: reduce) {

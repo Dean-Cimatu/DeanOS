@@ -3,6 +3,7 @@ import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
 import { PixelIcon } from '../../components/os/PixelIcon'
 import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
+import { ThemePicker } from '../../components/os/ThemePicker'
 
 // Accent choices come from the palette, so each value is a token reference
 const ACCENTS = [
@@ -88,6 +89,12 @@ export const MobileSettings = () => {
       {/* ── APPEARANCE ── */}
       <div style={groupHeader}>Appearance</div>
       <div style={group}>
+
+        {/* Theme */}
+        <div style={{ ...row, flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+          <span style={rowLabel}>Theme</span>
+          <ThemePicker />
+        </div>
 
         {/* Accent colour */}
         <div style={{ ...row, flexDirection: 'column', alignItems: 'flex-start' }}>

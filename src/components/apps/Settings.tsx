@@ -2,6 +2,7 @@ import { useState, type ReactNode, type CSSProperties } from 'react'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useSystemStore } from '../../store/systemStore'
 import { WALLPAPER_OPTIONS, renderWallpaper } from '../../lib/wallpaper'
+import { ThemePicker } from '../os/ThemePicker'
 
 type Section = 'display' | 'wallpaper' | 'system' | 'about'
 
@@ -145,6 +146,12 @@ export default function Settings() {
         {section === 'display' && (
           <div>
             <div style={sectionTitle}>Display</div>
+
+            {/* Theme */}
+            <div style={{ marginBottom: '32px' }}>
+              <span style={fieldLabel}>Theme</span>
+              <ThemePicker />
+            </div>
 
             {/* Accent colour */}
             <div style={{ marginBottom: '32px' }}>
