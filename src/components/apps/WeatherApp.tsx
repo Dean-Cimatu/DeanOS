@@ -1,9 +1,9 @@
 import { useWeather, describeCode } from '../../hooks/useWeather'
-import { PixelIcon } from '../../components/os/PixelIcon'
+import { PixelIcon } from '../os/PixelIcon'
 
 const DAY_LABELS = ['Today', 'Tomorrow', 'Day 3']
 
-export const MobileWeather = () => {
+export default function WeatherApp() {
   const { data, loading, error } = useWeather()
 
   if (loading) return (

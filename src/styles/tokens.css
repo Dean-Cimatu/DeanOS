@@ -55,7 +55,7 @@
 
   /* Boot screen only. Boot is the one scripted moment, so it gets a
      louder neon-terminal palette (Dean's call after comparing it with the
-     old boot). Nothing outside Boot.tsx and MobileBootScreen.tsx uses these. */
+     old boot). Nothing outside Boot.tsx uses these. */
   --boot-bg: #000000;
   --boot-logo: var(--color-blue);
   --boot-text: #C8D8E8;

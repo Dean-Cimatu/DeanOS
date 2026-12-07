@@ -7,7 +7,7 @@ interface Notification {
   message: string
   timestamp: Date
   read: boolean
-  appId?: string   // which mobile app icon this badge belongs to
+  appId?: string   // which app this notification belongs to
 }
 
 interface SystemState {
