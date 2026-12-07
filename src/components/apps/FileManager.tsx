@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AppIcon } from '../os/AppIcon'
 import { Icon } from '../os/Icon'
 import { openApp } from '../../lib/launch'
+import { useUserName } from '../../hooks/useProfile'
 
 type VDir = '/home' | '/home/projects' | '/home/about'
 
@@ -41,6 +42,7 @@ function dirAlias(d: VDir) {
 
 export default function FileManager() {
   const [dir, setDir]       = useState<VDir>('/home')
+  const user = useUserName()
   const [history, setHistory] = useState<VDir[]>(['/home'])
   const [histIdx, setHistIdx] = useState(0)
   const [view, setView]     = useState<'grid' | 'list'>('grid')
@@ -122,7 +124,7 @@ export default function FileManager() {
             acc.push(<span key={`sep-${i}`} style={{ color: 'var(--color-muted)' }}>/</span>)
             acc.push(<span key={part} style={{ color: 'var(--color-blue)' }}>{part}</span>)
             return acc
-          }, [<span key="root" style={{ color: 'var(--color-muted)' }}>dean</span>])}
+          }, [<span key="root" style={{ color: 'var(--color-muted)' }}>{user}</span>])}
         </div>
 
         {/* View toggles */}
@@ -261,7 +263,7 @@ export default function FileManager() {
           {selected && `, ${selected} selected`}
         </span>
         <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)', fontFamily: 'var(--font-ui)' }}>
-          dean@deanos:{dirAlias(dir)}
+          {user}@deanos:{dirAlias(dir)}
         </span>
       </div>
     </div>

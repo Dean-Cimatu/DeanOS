@@ -6,8 +6,9 @@ distro. It is a playground, not a portfolio. People boot it, pick a user,
 poke around, play games and find easter eggs.
 
 It has two profiles, chosen on a user-select screen after boot:
-- **Guest**: an unriced, GNOME-style desktop. Generic, light and friendly,
-  so any visitor feels at home straight away.
+- **Guest**: an unriced, default-looking desktop. Generic, light and
+  friendly, so any visitor feels at home straight away: one plain panel
+  along the bottom, GNOME-style windows and app tiles.
 - **Dean**: Dean's own riced setup. A tiling-window-manager look
   (Hyprland/i3 style) in the Gruvbox palette, with Dean's photos as
   wallpapers. Password-protected; the hint appears after a wrong attempt.
@@ -89,7 +90,9 @@ Values from GNOME's libadwaita stylesheet (light):
 | yellow   | #E5A50A                | Warnings                     |
 | green    | #2EC27E                | Success                      |
 Shape: generous rounding, soft shadows, header bars with the title in
-the middle and window controls on the right, a top bar like GNOME Shell.
+the middle and window controls on the right. One light panel along the
+bottom (Apps menu, pinned and running apps, status and clock); no top
+bar, which read as riced. Desktop icons are the shaded app tiles.
 
 ### Dean: riced tiling desktop in Gruvbox (dark)
 Values from the official Gruvbox palette (morhetz/gruvbox):
@@ -176,7 +179,17 @@ deliberately hides it, and the main JS chunk is under 500 KB.
   popover, notification, text field, tabs, menu. The shell, tray,
   notifications and every app are rebuilt on it, so each profile looks
   like one system.
-- Guest profile: GNOME look. Dean profile: riced Gruvbox look.
+- Guest profile: plain default look (bottom panel, GNOME windows, tiles).
+  Dean profile: riced Gruvbox look (waybar, tiling gaps, bare glyph
+  desktop icons with mono labels).
+- The logged-in user shows everywhere it appears (prompt, whoami, start
+  menu, Files, welcome toast): `guest` or `dean`.
+- Wallpapers are smooth gradients from the profile's --wall-* tokens
+  until Dean's photos arrive (no more dithered pixel art).
+- Lock screen styling: give each profile's lock screen its own character
+  (Guest: calm, big clock over a blurred wallpaper; Dean: riced, e.g. a
+  hyprlock/swaylock-style layout in Gruvbox with mono type). Do this
+  after the apps are restyled.
 - Dean's photos as selectable wallpapers (and in the Photos app, with
   "Set as wallpaper"). Location data stripped, sizes optimised.
 - Retire the Synthwave, Arcade and Calm themes and the accent picker.

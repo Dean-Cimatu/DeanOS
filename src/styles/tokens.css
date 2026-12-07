@@ -60,6 +60,9 @@
   --bar-muted: var(--color-muted);
   --bar-hover: var(--color-raised);
   --bar-height: 36px;
+  --bar-border: transparent;
+  --menu-top: 6px;
+  --menu-bottom: auto;
   --win-radius: var(--radius-window);
   --win-border: var(--color-raised);
   --win-border-active: var(--color-blue);
@@ -79,6 +82,13 @@
   --wall-3: var(--color-raised);
   --wall-4: var(--color-raised);
   --wall-dot: var(--color-surface);
+
+  /* Glyph colours for riced (tile-less) icons, one per icon hue */
+  --glyph-blue: var(--color-text); --glyph-sky: var(--color-text);
+  --glyph-green: var(--color-text); --glyph-yellow: var(--color-text);
+  --glyph-orange: var(--color-text); --glyph-red: var(--color-text);
+  --glyph-purple: var(--color-text); --glyph-brown: var(--color-text);
+  --glyph-paper: var(--color-text); --glyph-slate: var(--color-muted);
 
   /* Code highlighting, for the terminal and code views only */
   --syntax-comment: var(--color-muted);
@@ -174,11 +184,15 @@
 
   /* GNOME Shell: a black top bar, header bars the colour of the window,
      generous rounding, depth from shadow rather than borders */
-  --bar-bg: #000000;
-  --bar-fg: #FFFFFF;
-  --bar-muted: #C0BFBC;
-  --bar-hover: rgb(255 255 255 / 17%);
-  --bar-height: 32px;
+  /* A plain light panel along the bottom */
+  --bar-bg: rgb(250 250 251 / 88%);
+  --bar-fg: #1E1E1E;
+  --bar-muted: #77767B;
+  --bar-hover: rgb(0 0 6 / 7%);
+  --bar-border: rgb(0 0 6 / 10%);
+  --bar-height: 52px;
+  --menu-top: auto;
+  --menu-bottom: 6px;
   --win-radius: 12px;
   --win-border: transparent;
   --win-border-active: transparent;
@@ -246,6 +260,12 @@
   --wall-3: #3C3836;
   --wall-4: #504945;
   --wall-dot: #3C3836;
+  /* Gruvbox bright accents for tile-less desktop icons */
+  --glyph-blue: #83A598; --glyph-sky: #8EC07C;
+  --glyph-green: #B8BB26; --glyph-yellow: #FABD2F;
+  --glyph-orange: #FE8019; --glyph-red: #FB4934;
+  --glyph-purple: #D3869B; --glyph-brown: #D65D0E;
+  --glyph-paper: #EBDBB2; --glyph-slate: #A89984;
 }
 
 @media (prefers-reduced-motion: reduce) {

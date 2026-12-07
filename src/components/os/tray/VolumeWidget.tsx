@@ -27,7 +27,7 @@ function VolumePopover() {
       transition={{ duration: 0.15, ease: 'easeOut' }}
       onClick={e => e.stopPropagation()}
       style={{
-        position: 'absolute', top: 'calc(100% + 6px)', right: 0, width: '200px',
+        position: 'absolute', top: 'var(--pop-top, calc(100% + 6px))', bottom: 'var(--pop-bottom, auto)', right: 0, width: '200px',
         backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
         fontFamily: 'var(--font-ui)',

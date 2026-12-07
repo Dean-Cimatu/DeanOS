@@ -168,3 +168,16 @@ export function AppIcon({ iconId, size = 48 }: { iconId: string; size?: number }
     </svg>
   )
 }
+
+/**
+ * The riced take on an app or file icon: just the line glyph, no tile, in
+ * the profile's --glyph-* colour for that app's hue.
+ */
+export function GlyphIcon({ iconId, size = 28 }: { iconId: string; size?: number }) {
+  const hue = APP_HUE[iconId] ?? 'paper'
+  return (
+    <span aria-hidden style={{ display: 'flex', color: `var(--glyph-${hue})` }}>
+      <Icon name={symbol(iconId) ? iconId : 'document'} size={size} />
+    </span>
+  )
+}

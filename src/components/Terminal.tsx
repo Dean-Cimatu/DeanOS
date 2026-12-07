@@ -4,6 +4,7 @@ import { openApp } from '../lib/launch'
 import { ProgramCanvas, type Program } from './terminal/ProgramCanvas'
 import { matrix } from './terminal/programs/matrix'
 import { pipes } from './terminal/programs/pipes'
+import { currentUserName } from '../hooks/useProfile'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -49,7 +50,7 @@ const WELCOME: Line[] = [
 const GRASS = 'var(--color-green)'
 const DIRT  = 'var(--color-muted)'
 
-const NEOFETCH_LINES: Line[] = [
+const neofetchLines = (): Line[] => [
   // Grass — solid top row
   [s('  ███████████████████████', GRASS)],
   // Grass — texture row (▓ spots for patchy variation)
@@ -64,7 +65,7 @@ const NEOFETCH_LINES: Line[] = [
   [s('  ▒▒░░▒░▒▒░░▒░▒░▒░▒▒░░▒░▒', DIRT)],
   EMPTY,
   // System info
-  [s('  '), s('dean', GREEN), s('@', WHITE), s('deanos', GREEN)],
+  [s('  '), s(currentUserName(), GREEN), s('@', WHITE), s('deanos', GREEN)],
   [s('  ─────────────────────────', DIM)],
   [s('  OS:     ', CYAN), s('DeanOS Linux x86_64')],
   [s('  Kernel: ', CYAN), s('6.1.0-deanos')],
@@ -248,7 +249,7 @@ function processCmd(
       ]}
 
     case 'whoami':
-      return { output: [plain('dean')] }
+      return { output: [plain(currentUserName())] }
 
     case 'date':
       return { output: [plain(new Date().toString())] }
@@ -285,7 +286,7 @@ function processCmd(
     }
 
     case 'neofetch':
-      return { output: NEOFETCH_LINES }
+      return { output: neofetchLines() }
 
     case 'projects':
       return { output: PROJECTS_LINES }
@@ -309,7 +310,7 @@ function processCmd(
 
     case 'sudo':
       return { output: [
-        col('dean is not in the sudoers file.', RED),
+        col(`${currentUserName()} is not in the sudoers file.`, RED),
         col('This incident will be reported.', DIM),
       ]}
 
@@ -388,7 +389,7 @@ function tabComplete(input: string, dir: Dir): string {
 
 function promptSegs(dir: string): Line {
   return [
-    s('dean', GREEN), s('@deanos', GREEN), s(':', WHITE),
+    s(currentUserName(), GREEN), s('@deanos', GREEN), s(':', WHITE),
     s(dirAlias(dir), CYAN), s('$ ', WHITE),
   ]
 }
