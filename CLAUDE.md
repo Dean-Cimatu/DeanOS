@@ -27,6 +27,10 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   Browser startpage + "open in new tab" card. Next Browser steps are in
   the brief (reader views, then snapshots). Games are placeholders until
   Dean provides Pico-8 / Godot web exports.
+- **Unpushed, on `redesign/layouts`:** Phase 5 slice 2. Guest = GNOME
+  Shell layout (top bar, dock, header bars); Dean = riced waybar + tiling
+  gaps + yellow focus border. Shell parts in components/shell, free space
+  in lib/workArea.ts. Waiting for Dean's feedback before slice 3.
 - **Phase 5 progress:** slice 1 done (user select + per-profile colours).
   Both profiles still share one layout (bottom taskbar, same window
   chrome, pixel icons).
