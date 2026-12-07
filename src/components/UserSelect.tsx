@@ -115,15 +115,23 @@ export default function UserSelect() {
    * without the API, or visitors who prefer reduced motion, get an
    * instant switch.
    */
+  // The look we're heading to. State lags until the transition's callback
+  // runs, so this stops one hover from starting the same switch twice.
+  const target = useRef<Profile>('guest')
   const preview = (next: Profile) => {
-    if (next === theme || loggingIn) return
+    if (next === target.current || loggingIn) return
+    target.current = next
     const swap = () => {
       flushSync(() => setTheme(next))
       document.documentElement.dataset.theme = next
     }
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (still || !document.startViewTransition) swap()
-    else document.startViewTransition(swap)
+    if (still || !document.startViewTransition) { swap(); return }
+    // Moving quickly between users cuts the previous pour short; the
+    // browser reports that as a rejected promise, which is expected here
+    const t = document.startViewTransition(swap)
+    t.ready.catch(() => {})
+    t.finished.catch(() => {})
   }
 
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
@@ -239,22 +247,35 @@ export default function UserSelect() {
                     ref={u.id === 'dean' ? deanRef : undefined}
                     type="button"
                     autoFocus={i === 0}
-                    onMouseEnter={() => preview(u.id)}
+                    // Hover also takes focus, like a menu, so the focus ring and
+                    // the highlight never sit on different users
+                    onMouseEnter={e => { e.currentTarget.focus({ preventScroll: true }); preview(u.id) }}
                     onFocus={() => { if (ready.current) preview(u.id) }}
                     onClick={() => pick(u.id)}
+                    aria-current={theme === u.id || undefined}
                     className="btn-reset hv-bg"
                     style={{
-                      '--bg': 'var(--color-surface)', '--bg-hover': 'var(--color-raised)',
+                      // The user on show (the last one hovered or tabbed to) is
+                      // framed in the accent and tinted; the other steps back
+                      '--bg': theme === u.id ? 'color-mix(in srgb, var(--color-blue) 12%, var(--color-surface))' : 'var(--color-surface)',
+                      '--bg-hover': theme === u.id ? 'color-mix(in srgb, var(--color-blue) 16%, var(--color-surface))' : 'var(--color-raised)',
                       width: '100%', display: 'flex', alignItems: 'center', gap: '14px',
                       padding: '12px 16px', borderRadius: 'var(--radius-window)',
                       border: '1px solid var(--color-raised)',
+                      boxShadow: theme === u.id ? 'inset 0 0 0 2px var(--color-blue)' : 'none',
+                      opacity: theme === u.id ? 1 : 0.7,
+                      transition: 'background-color var(--duration-fast), box-shadow var(--duration-fast), opacity var(--duration-fast)',
                     }}
                   >
                     <Avatar initials={u.initials} size={44} riced={riced} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'block', fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{u.name}</span>
                     </span>
-                    <span style={{ color: 'var(--color-muted)', display: 'flex' }}><Icon name="forward" /></span>
+                    <span style={{
+                      color: theme === u.id ? 'var(--color-blue)' : 'var(--color-muted)', display: 'flex',
+                      transform: theme === u.id ? 'translateX(3px)' : 'none',
+                      transition: 'transform var(--duration-fast), color var(--duration-fast)',
+                    }}><Icon name="forward" /></span>
                   </button>
                 </li>
               ))}

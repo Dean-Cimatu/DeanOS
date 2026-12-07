@@ -201,6 +201,11 @@ deliberately hides it, and the main JS chunk is under 500 KB.
     shows a light, friendly greeter; picking Dean switches to a riced
     Gruvbox greeter (mono type, his wallpaper), so the two feel distinct.
   - Minimising is a little too slow. Speed up the genie animation.
+  - Dean dislikes the resulting black-and-gold look (near-black Gruvbox
+    with the yellow accent everywhere). The yellow accent was our choice,
+    not his. Show him a few accent options (for example Gruvbox aqua or
+    blue, or less accent overall) with screenshots, and let him pick
+    before changing it.
 Done when: every screen is screenshotted in both profiles at 1440x900
 and 390x844, nothing looks out of place in either, and every
 interactive element is reachable by Tab.
