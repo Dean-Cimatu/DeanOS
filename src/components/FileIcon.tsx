@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { DesktopFile } from '../data/desktopFiles'
+import type { DesktopFile } from '../data/desktopFiles'
 import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
 import { ContextMenu } from './os/ContextMenu'

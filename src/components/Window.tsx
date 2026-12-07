@@ -1,30 +1,33 @@
 import { useWindowStore } from "../store/windowStore"
 import type { WindowState } from "../store/windowStore"
-import { useRef, useEffect, useState } from 'react'
-import Terminal from './Terminal'
-import BrowserApp from './apps/BrowserApp'
-import Settings from './apps/Settings'
-import FileManager from './apps/FileManager'
-import FileViewer from './apps/FileViewer'
-import MusicPlayer from './apps/MusicPlayer'
-import PhotoViewer from './apps/PhotoViewer'
-import CodeRunner from './apps/CodeRunner'
-import Calculator from './apps/Calculator'
-import GameLibrary from './apps/GameLibrary'
-import PicoRacer from './apps/PicoRacer'
-import RogueSurvivor from './apps/RogueSurvivor'
-import { MobileWeather as WeatherApp } from '../mobile/components/MobileWeather'
+import { useRef, useEffect, useState, lazy, Suspense } from 'react'
 import ResizeHandle from './ResizeHandle'
 import type { ResizeDirection } from './ResizeHandle'
 import { appForWindow } from '../data/appRegistry'
 import { AppIcon } from './os/AppIcon'
 import { PixelIcon } from './os/PixelIcon'
-import HelpApp from './apps/HelpApp'
 
 interface WindowProps {
   id: string
   windowData: WindowState
 }
+
+// Apps load the first time one of their windows opens, which keeps the
+// first download small
+const Terminal = lazy(() => import('./Terminal'))
+const BrowserApp = lazy(() => import('./apps/BrowserApp'))
+const Settings = lazy(() => import('./apps/Settings'))
+const FileManager = lazy(() => import('./apps/FileManager'))
+const FileViewer = lazy(() => import('./apps/FileViewer'))
+const MusicPlayer = lazy(() => import('./apps/MusicPlayer'))
+const PhotoViewer = lazy(() => import('./apps/PhotoViewer'))
+const CodeRunner = lazy(() => import('./apps/CodeRunner'))
+const Calculator = lazy(() => import('./apps/Calculator'))
+const GameLibrary = lazy(() => import('./apps/GameLibrary'))
+const PicoRacer = lazy(() => import('./apps/PicoRacer'))
+const RogueSurvivor = lazy(() => import('./apps/RogueSurvivor'))
+const HelpApp = lazy(() => import('./apps/HelpApp'))
+const WeatherApp = lazy(() => import('../mobile/components/MobileWeather').then(m => ({ default: m.MobileWeather })))
 
 const MIN_W = 320
 const MIN_H = 240
@@ -212,6 +215,7 @@ export default function Window({ id, windowData }: WindowProps) {
           'var(--color-surface)',
         display: 'flex',
       }}>
+        <Suspense fallback={<AppLoading />}>
         {id.startsWith('terminal')    && <Terminal />}
         {id.startsWith('browser')     && <BrowserApp initialUrl={windowData.initialPage} />}
         {id.startsWith('settings')    && <Settings />}
@@ -226,6 +230,7 @@ export default function Window({ id, windowData }: WindowProps) {
         {id.startsWith('picoracer')     && <PicoRacer />}
         {id.startsWith('roguesurvivor') && <RogueSurvivor />}
         {id.startsWith('help')          && <HelpApp />}
+        </Suspense>
       </div>
     </div>
     </>
@@ -251,5 +256,13 @@ function WindowButton({ label, icon, danger = false, onClick }: {
     >
       <PixelIcon name={icon} />
     </button>
+  )
+}
+
+function AppLoading() {
+  return (
+    <div role="status" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-muted)', fontSize: 'var(--text-md)' }}>
+      Loading…
+    </div>
   )
 }
