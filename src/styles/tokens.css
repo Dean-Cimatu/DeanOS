@@ -83,6 +83,10 @@
   --wall-4: var(--color-raised);
   --wall-dot: var(--color-surface);
 
+  /* Terminal text colours */
+  --term-cyan: var(--color-blue); --term-green: var(--color-green);
+  --term-red: var(--color-red); --term-yellow: var(--color-yellow);
+
   /* Glyph colours for riced (tile-less) icons, one per icon hue */
   --glyph-blue: var(--color-text); --glyph-sky: var(--color-text);
   --glyph-green: var(--color-text); --glyph-yellow: var(--color-text);
@@ -260,6 +264,9 @@
   --wall-3: #3C3836;
   --wall-4: #504945;
   --wall-dot: #3C3836;
+  /* Gruvbox ANSI colours in the terminal */
+  --term-cyan: #8EC07C; --term-green: #B8BB26;
+  --term-red: #FB4934; --term-yellow: #FABD2F;
   /* Gruvbox bright accents for tile-less desktop icons */
   --glyph-blue: #83A598; --glyph-sky: #8EC07C;
   --glyph-green: #B8BB26; --glyph-yellow: #FABD2F;

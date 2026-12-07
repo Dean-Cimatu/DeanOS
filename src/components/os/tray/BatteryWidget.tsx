@@ -37,7 +37,7 @@ function BatteryPopover({ level }: { level: number }) {
         position: 'absolute', top: 'var(--pop-top, calc(100% + 6px))', bottom: 'var(--pop-bottom, auto)', right: 0, width: '224px',
         backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
-        fontFamily: 'var(--font-ui)',
+        fontFamily: 'var(--font-chrome)',
       }}
     >
       <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '12px' }}>Battery</div>
@@ -75,7 +75,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>
           <BatteryIcon level={batteryLevel} color={color} />
         </div>
-        <span style={{ color: 'var(--bar-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)' }}>
+        <span style={{ color: 'var(--bar-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-chrome)' }}>
           {batteryLevel}%
         </span>
       </button>

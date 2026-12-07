@@ -33,14 +33,14 @@ export default function Toast({ type, title, message, onDismiss }: ToastProps) {
       alignItems: 'flex-start',
       boxShadow: 'var(--shadow-menu)',
       overflow: 'hidden',
-      fontFamily: 'var(--font-ui)',
+      fontFamily: 'var(--font-chrome)',
     }}>
       {/* Text */}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600, margin: 0, fontFamily: 'var(--font-ui)' }}>
+        <p style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600, margin: 0, fontFamily: 'var(--font-chrome)' }}>
           {title}
         </p>
-        <p style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', margin: '3px 0 0', fontFamily: 'var(--font-ui)' }}>
+        <p style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', margin: '3px 0 0', fontFamily: 'var(--font-chrome)' }}>
           {message}
         </p>
       </div>

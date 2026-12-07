@@ -30,7 +30,7 @@ function VolumePopover() {
         position: 'absolute', top: 'var(--pop-top, calc(100% + 6px))', bottom: 'var(--pop-bottom, auto)', right: 0, width: '200px',
         backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-window)',
         padding: '16px', boxShadow: 'var(--shadow-menu)', zIndex: 9999,
-        fontFamily: 'var(--font-ui)',
+        fontFamily: 'var(--font-chrome)',
       }}
     >
       <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 700, marginBottom: '14px' }}>Volume</div>
@@ -57,7 +57,7 @@ function VolumePopover() {
           width: '100%', padding: '6px', borderRadius: 'var(--radius-window)', borderWidth: '1px', borderStyle: 'solid',
           backgroundColor: isMuted ? 'color-mix(in srgb, var(--color-blue) 13%, transparent)' : 'transparent',
           color: isMuted ? 'var(--color-blue)' : 'var(--color-muted)', fontSize: 'var(--text-xs)', cursor: 'pointer',
-          fontFamily: 'var(--font-ui)', transition: 'all var(--duration-fast)',
+          fontFamily: 'var(--font-chrome)', transition: 'all var(--duration-fast)',
         }}
       >
         {isMuted ? 'Unmute' : 'Mute'}

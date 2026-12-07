@@ -3,6 +3,8 @@ import { motion, useAnimation } from 'framer-motion'
 import { useSystemStore, type Profile } from '../store/systemStore'
 import { unlockAudio, playErrorPing, playStartupChime } from '../lib/sounds'
 import { Icon } from './os/Icon'
+import { useWallpaper } from '../lib/wallpaper'
+import { useSettingsStore } from '../store/settingsStore'
 
 const PASSWORD = 'password'
 
@@ -45,12 +47,15 @@ function BarBtn({ children, title, danger = false, onClick }: {
   )
 }
 
-function Avatar({ initials, size }: { initials: string; size: number }) {
+function Avatar({ initials, size, riced = false }: { initials: string; size: number; riced?: boolean }) {
   return (
     <span aria-hidden style={{
-      width: size, height: size, borderRadius: 'var(--radius-round)', flexShrink: 0,
+      // Round and soft for Guest; squared with an accent frame on the rice
+      width: size, height: size, borderRadius: riced ? 'var(--radius-window)' : 'var(--radius-round)', flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'var(--color-raised)', color: 'var(--color-text)',
+      background: riced ? 'var(--color-raised)' : 'color-mix(in srgb, var(--color-blue) 14%, var(--color-surface))',
+      color: riced ? 'var(--win-border-active)' : 'var(--color-blue)',
+      border: riced ? '2px solid var(--win-border-active)' : 'none',
       fontSize: size > 60 ? 'var(--text-2xl)' : 'var(--text-lg)', fontWeight: 600,
     }}>
       {initials}
@@ -79,6 +84,20 @@ export default function UserSelect() {
 
   const now = useClock()
   const formControls = useAnimation()
+  const wallpaperStyle = useWallpaper(useSettingsStore(s => s.wallpaper))
+  const riced = picked === 'dean'
+
+  // The greeter wears the look of whoever is picked: Guest's light GNOME
+  // style for the list, Dean's Gruvbox rice once he's chosen. Afterwards
+  // the logged-in profile (or none) takes over again.
+  useEffect(() => {
+    document.documentElement.dataset.theme = riced ? 'dean' : 'guest'
+    return () => {
+      const p = useSystemStore.getState().profile
+      if (p) document.documentElement.dataset.theme = p
+      else delete document.documentElement.dataset.theme
+    }
+  }, [riced])
 
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
   const dateStr = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })
@@ -150,19 +169,20 @@ export default function UserSelect() {
       onKeyDown={unlockAudio}
       style={{
         position: 'fixed', inset: 0,
-        background: 'var(--color-bg)',
+        ...wallpaperStyle,
         display: 'flex', flexDirection: 'column', alignItems: 'center',
-        fontFamily: 'var(--font-ui)', overflow: 'hidden', userSelect: 'none',
+        fontFamily: 'var(--font-chrome)', overflow: 'hidden', userSelect: 'none',
       }}
     >
       {/* Top bar: logo and clock, like a login manager */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: '40px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px',
-        fontSize: 'var(--text-md)', color: 'var(--color-text)',
+        fontSize: 'var(--text-md)', color: 'var(--color-on-wallpaper)',
+        textShadow: '0 1px 3px color-mix(in srgb, var(--color-shadow) 60%, transparent)',
       }}>
-        <span style={{ fontWeight: 700 }}>DeanOS</span>
-        <span>{timeStr}, {dateStr}</span>
+        <span style={{ fontWeight: 700 }}>{riced ? 'deanos' : 'DeanOS'}</span>
+        <span>{riced ? `${now.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' }).toLowerCase().replace(',', '')}  ${timeStr}` : `${timeStr}, ${dateStr}`}</span>
       </div>
 
       <motion.div
@@ -170,8 +190,13 @@ export default function UserSelect() {
         initial={{ opacity: 0, y: 24 }}
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center',
-          flex: 1, justifyContent: 'center', zIndex: 1,
-          width: '380px', maxWidth: 'calc(100vw - 32px)',
+          justifyContent: 'center', zIndex: 1, margin: 'auto 0',
+          width: '420px', maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box',
+          // A card on the wallpaper: soft and round for Guest, a framed tile on the rice
+          padding: '28px 24px 20px',
+          background: 'var(--color-surface)', boxShadow: 'var(--shadow-window)',
+          borderRadius: 'var(--win-radius)',
+          border: riced ? 'var(--win-border-width) solid var(--win-border-active)' : 'none',
         }}
       >
         {!picked ? (
@@ -207,9 +232,9 @@ export default function UserSelect() {
           </>
         ) : (
           <>
-            <Avatar initials="DC" size={88} />
-            <h1 style={{ margin: '14px 0 24px', fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--color-text)' }}>
-              Dean Cimatu
+            <Avatar initials="DC" size={88} riced />
+            <h1 style={{ margin: '14px 0 24px', fontSize: 'var(--text-xl)', fontWeight: 500, color: 'var(--color-muted)' }}>
+              <span style={{ color: 'var(--term-green)' }}>dean</span>@<span style={{ color: 'var(--term-cyan)' }}>deanos</span>
             </h1>
 
             <div className="field" style={{
@@ -285,6 +310,7 @@ export default function UserSelect() {
       {/* Bottom bar */}
       <div style={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: '44px', zIndex: 10,
+        '--color-muted': 'var(--color-on-wallpaper)',
         display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '2px', padding: '0 12px',
       }}>
         <BarBtn title="Restart" onClick={restart}><Icon name="refresh" />Restart</BarBtn>

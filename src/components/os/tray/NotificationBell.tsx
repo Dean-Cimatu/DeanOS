@@ -45,7 +45,7 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
             width: '14px', height: '14px', borderRadius: 'var(--radius-round)',
             backgroundColor: 'var(--color-red)', fontSize: 'var(--text-xs)', color: 'var(--bar-fg)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 700, fontFamily: 'var(--font-ui)',
+            fontWeight: 700, fontFamily: 'var(--font-chrome)',
             animation: pulseKey > 0 ? 'bellPulse var(--duration-slow) var(--ease-out)' : 'none',
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}

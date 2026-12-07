@@ -4,8 +4,7 @@ import { useRef, useEffect, useState, lazy, Suspense } from 'react'
 import ResizeHandle from './ResizeHandle'
 import type { ResizeDirection } from './ResizeHandle'
 import { appForWindow } from '../data/appRegistry'
-import { AppIcon } from './os/AppIcon'
-import { Icon } from './os/Icon'
+import { GlyphIcon, Icon } from './os/Icon'
 import { motion, useReducedMotion, type TargetAndTransition } from 'framer-motion'
 import { getWorkArea } from '../lib/workArea'
 import { useProfile } from '../hooks/useProfile'
@@ -223,7 +222,7 @@ export default function Window({ id, windowData }: WindowProps) {
       initial={false}
       animate={anim}
       transition={{
-        duration: reduceMotion ? 0 : 0.42,
+        duration: reduceMotion ? 0 : 0.28,
         times: [0, 0.45, 1],
         ease: windowData.minimised ? 'easeIn' : 'easeOut',
       }}
@@ -263,7 +262,7 @@ export default function Window({ id, windowData }: WindowProps) {
           padding: profile === 'guest' ? '0 8px' : '0 4px 0 10px', userSelect: 'none', cursor: 'default',
         }}
       >
-        {profile === 'guest' ? <span /> : <AppIcon iconId={iconId} size={14} />}
+        {profile === 'guest' ? <span /> : <GlyphIcon iconId={iconId} size={14} />}
         <h2 style={{
           minWidth: 0, margin: 0, textAlign: profile === 'guest' ? 'center' : 'left',
           color: isActive ? 'var(--color-text)' : 'var(--color-muted)',

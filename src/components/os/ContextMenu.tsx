@@ -73,7 +73,7 @@ export function ContextMenu({ items, position, onClose }: ContextMenuProps) {
               padding: '7px 12px', fontSize: 'var(--text-base)',
               color: item.danger ? 'var(--color-red)' : 'var(--color-text)',
               cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px',
-              fontFamily: 'var(--font-ui)', transition: 'background-color var(--duration-fast)',
+              fontFamily: 'var(--font-chrome)', transition: 'background-color var(--duration-fast)',
             }}
           >
             {item.icon && (
