@@ -46,14 +46,13 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
 - **Merged as PR #8** (`redesign/login-flush`): login previews each
   user's look on hover with a top-down pour (View Transitions), and the
   hovered user is highlighted.
-- **On `redesign/nerd-glyphs` (local, not pushed), 2026-12-12:** Dean
+- **Merged as PR #9** (`redesign/nerd-glyphs`, 2026-12-12): Dean
   picked Nerd Font glyphs for his profile (os/nerdGlyphs.ts, font in
   src/assets/fonts). Then Phase 6: one welcome notification, facts
   (résumé, bio, projects, DeanOS.md, neofetch), copy pass, and an
   accessibility pass (axe-core: 0 violations on 16 screens per
-  profile, nothing unreachable by Tab). Waiting for Dean's review.
-- **Open questions for Dean:** which email is real (terminal says
-  dean@, Mail app hello@, résumé his Gmail); whether the old freelance
+  profile, nothing unreachable by Tab).
+- **Open questions for Dean:** whether the old freelance
   and intern jobs were real (removed, not in the facts); his current
   skills list; the accent colour (black and gold); deleting the unused
   copies in src/assets/documents and the `experiment/icons` stash.

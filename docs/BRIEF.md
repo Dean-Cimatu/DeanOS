@@ -268,6 +268,8 @@ small games.
 - Founder and President of the MDX CS Academic Society; Course Ambassador.
 - Formula Student AI: logistics and management role.
 - Links: deancimatu.com, github.com/Dean-Cimatu, linkedin.com/in/dean-cimatu.
+- Email: deancimatu@gmail.com. No other address exists (no dean@ or hello@
+  on deancimatu.com).
 - Offline projects (mention as past work only, no live links):
   StudyBuddy, EasyHire car hire. The car hire site
   (carhire.deancimatu.com) is down for good because hosting cost too

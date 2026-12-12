@@ -42,7 +42,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   { id: 'fileviewer',    name: 'File viewer',    iconId: 'document',      category: 'accessories', description: 'Read text files',             size: { width: 600, height: 500 }, hidden: true },
   { id: 'linkedin',      name: 'LinkedIn',       iconId: 'linkedin',      category: 'social',      description: 'linkedin.com/in/dean-cimatu', size: { width: 0, height: 0 }, externalUrl: 'https://www.linkedin.com/in/dean-cimatu' },
   { id: 'github',        name: 'GitHub',         iconId: 'github',        category: 'social',      description: 'github.com/Dean-Cimatu',      size: { width: 0, height: 0 }, externalUrl: 'https://github.com/Dean-Cimatu' },
-  { id: 'mail',          name: 'Mail',           iconId: 'mail',          category: 'social',      description: 'hello@deancimatu.com',        size: { width: 0, height: 0 }, externalUrl: 'mailto:hello@deancimatu.com' },
+  { id: 'mail',          name: 'Mail',           iconId: 'mail',          category: 'social',      description: 'deancimatu@gmail.com',       size: { width: 0, height: 0 }, externalUrl: 'mailto:deancimatu@gmail.com' },
 ]
 
 /** The app a window belongs to, from its id ("terminal-1712..." -> terminal). */

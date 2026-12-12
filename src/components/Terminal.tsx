@@ -113,7 +113,7 @@ const CONTACT_LINES: Line[] = [
   col('─────────────────────────────────', DIM),
   EMPTY,
   [s('GitHub    ', YELLOW), s('github.com/Dean-Cimatu',     CYAN)],
-  [s('Email     ', YELLOW), s('dean@deancimatu.com',        CYAN)],
+  [s('Email     ', YELLOW), s('deancimatu@gmail.com',       CYAN)],
   [s('Website   ', YELLOW), s('deancimatu.com',             CYAN)],
   [s('LinkedIn  ', YELLOW), s('linkedin.com/in/dean-cimatu', CYAN)],
   EMPTY,
