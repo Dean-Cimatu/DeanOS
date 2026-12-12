@@ -80,7 +80,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
       >
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>
           {riced
-            ? <span style={{ display: 'flex', color: batteryLevel > 20 ? 'var(--bar-fg)' : color }}><NerdGlyph codepoint={glyph} /></span>
+            ? <span style={{ display: 'flex', color: batteryLevel > 20 ? 'var(--bar-icon, var(--bar-fg))' : color }}><NerdGlyph codepoint={glyph} /></span>
             : <BatteryIcon level={batteryLevel} color={color} />}
         </div>
         <span style={{ color: 'var(--bar-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-chrome)' }}>

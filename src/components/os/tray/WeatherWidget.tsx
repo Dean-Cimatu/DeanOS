@@ -101,7 +101,7 @@ export function WeatherWidget({ open, onToggle }: { open: boolean; onToggle: () 
   const label = loading
     ? '…'
     : data
-      ? <><Icon name={describeCode(data.current.code).icon} label={describeCode(data.current.code).label} />{data.current.temp}°C</>
+      ? <><span style={{ display: 'flex', color: 'var(--bar-icon, var(--bar-fg))' }}><Icon name={describeCode(data.current.code).icon} label={describeCode(data.current.code).label} /></span>{data.current.temp}°C</>
       : '—'
 
   return (

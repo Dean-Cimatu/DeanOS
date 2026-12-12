@@ -77,7 +77,7 @@ export function WiFiWidget({ open, onToggle }: { open: boolean; onToggle: () => 
           '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <WiFiIcon color="var(--bar-fg)" />
+        <WiFiIcon color="var(--bar-icon, var(--bar-fg))" />
       </button>
       <AnimatePresence>
         {open && <WiFiPopover />}

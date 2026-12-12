@@ -203,10 +203,10 @@ export function NerdGlyph({ codepoint, size = 16, label }: { codepoint: number; 
  * The riced take on an app or file icon: the app's Nerd Font glyph, no
  * tile, in the profile's --glyph-* colour for that app's hue.
  */
-export function GlyphIcon({ iconId, size = 28 }: { iconId: string; size?: number }) {
+export function GlyphIcon({ iconId, size = 28, color }: { iconId: string; size?: number; color?: string }) {
   const hue = APP_HUE[iconId] ?? 'paper'
   return (
-    <span aria-hidden style={{ display: 'flex', color: `var(--glyph-${hue})` }}>
+    <span aria-hidden style={{ display: 'flex', color: color ?? `var(--glyph-${hue})` }}>
       <NerdGlyph codepoint={NERD_GLYPHS[iconId] ?? NERD_GLYPHS.document} size={size} />
     </span>
   )

@@ -36,7 +36,7 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
           '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <span style={{ color: 'var(--bar-fg)', display: 'flex' }}>
+        <span style={{ color: 'var(--bar-icon, var(--bar-fg))', display: 'flex' }}>
           <Icon name="bell" />
         </span>
         {unreadCount > 0 && (
