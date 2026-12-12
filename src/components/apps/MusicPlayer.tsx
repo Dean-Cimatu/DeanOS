@@ -39,6 +39,7 @@ export default function MusicPlayer() {
         background: 'var(--color-bg)',
       }}>
         <iframe
+          title="Spotify playlist"
           src={`https://open.spotify.com/embed/playlist/${PLAYLIST_ID}?utm_source=generator&theme=0`}
           width="100%"
           height="100%"

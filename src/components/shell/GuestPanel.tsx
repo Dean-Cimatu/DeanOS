@@ -48,9 +48,7 @@ export function GuestPanel({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
       <button
         ref={menuRef}
         type="button"
-        aria-label="Start menu"
         aria-expanded={menuOpen}
-        title="Apps"
         onMouseDown={e => e.stopPropagation()}
         onClick={onMenu}
         className="btn-reset hv-bg"

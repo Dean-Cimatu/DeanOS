@@ -53,13 +53,12 @@ export default function FileIcon({ file }: Props) {
           transition: 'background-color var(--duration-fast), border-color var(--duration-fast)',
         }}
       >
-        {/* Guest gets friendly tiles; Dean gets bare glyphs in a boxed slot */}
+        {/* Guest gets friendly tiles; Dean gets bare Nerd Font glyphs */}
         {riced
           ? <span style={{
-              width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: 'color-mix(in srgb, var(--color-bg) 80%, transparent)',
-              border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-control)',
-            }}><GlyphIcon iconId={file.iconId} size={24} /></span>
+              height: 48, display: 'flex', alignItems: 'center',
+              filter: 'drop-shadow(0 1px 3px color-mix(in srgb, var(--color-shadow) 85%, transparent))',
+            }}><GlyphIcon iconId={file.iconId} size={36} /></span>
           : <AppIcon iconId={file.iconId} size={48} />}
         <span style={{
           fontSize: 'var(--text-xs)', color: 'var(--color-on-wallpaper)', textAlign: 'center',

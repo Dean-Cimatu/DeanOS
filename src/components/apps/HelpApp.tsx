@@ -3,7 +3,8 @@ import { SHORTCUTS } from '../../lib/shortcuts'
 // Lists every keyboard shortcut, from the same list the key handler uses
 export default function HelpApp() {
   return (
-    <div style={{ height: '100%', overflowY: 'auto', padding: '20px 24px', background: 'var(--color-surface)', fontFamily: 'var(--font-ui)' }}>
+    // Focusable so keyboard users can scroll the list; it has no links or buttons
+    <div tabIndex={0} role="region" aria-label="Keyboard shortcuts" style={{ height: '100%', overflowY: 'auto', padding: '20px 24px', background: 'var(--color-surface)', fontFamily: 'var(--font-ui)' }}>
       <p style={{ margin: '0 0 16px', fontSize: 'var(--text-md)', color: 'var(--color-muted)' }}>
         Shortcuts don't fire while you're typing in a text field.
       </p>

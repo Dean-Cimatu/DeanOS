@@ -345,7 +345,7 @@ function WindowButton({ label, icon, danger = false, round = false, onClick }: {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      <Icon name={icon} size={round ? 14 : 16} />
+      <Icon name={icon} size={14} />
     </button>
   )
 }

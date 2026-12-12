@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from 'react'
+import { useProfile } from '../../hooks/useProfile'
+import { NERD_GLYPHS } from './nerdGlyphs'
 
 /**
  * DeanOS icons, all vector.
@@ -10,6 +12,9 @@ import { useId, type ReactNode } from 'react'
  *   symbol in white (or dark on pale tiles).
  *
  * Every symbol is drawn on a 24x24 grid with round line ends.
+ *
+ * Dean's profile swaps all of these for Nerd Font glyphs (nerdGlyphs.ts),
+ * the icon font real riced setups use. Guest keeps the drawings.
  */
 
 /** An 8-tooth gear outline around (12, 12), for the Settings symbol. */
@@ -99,6 +104,9 @@ const symbol = (name: string) => SYMBOLS[ALIASES[name] ?? name]
  * when the icon carries meaning on its own.
  */
 export function Icon({ name, size = 16, label }: { name: string; size?: number; label?: string }) {
+  const riced = useProfile() === 'dean'
+  const glyph = NERD_GLYPHS[name]
+  if (riced && glyph) return <NerdGlyph codepoint={glyph} size={size} label={label} />
   const s = symbol(name)
   if (!s) return null
   const filled = name === 'play'
@@ -132,6 +140,9 @@ const DARK_INK = new Set<Hue>(['paper', 'yellow'])
  */
 export function AppIcon({ iconId, size = 48 }: { iconId: string; size?: number }) {
   const id = useId().replace(/:/g, '')
+  // Dean's apps have no tiles, just the coloured glyph
+  const riced = useProfile() === 'dean'
+  if (riced) return <GlyphIcon iconId={iconId} size={Math.round(size * 0.75)} />
   const hue = APP_HUE[iconId] ?? 'paper'
   const s = symbol(iconId) ?? symbol('document')
   const light = `var(--icon-${hue}-light)`
@@ -170,14 +181,33 @@ export function AppIcon({ iconId, size = 48 }: { iconId: string; size?: number }
 }
 
 /**
- * The riced take on an app or file icon: just the line glyph, no tile, in
- * the profile's --glyph-* colour for that app's hue.
+ * One Nerd Font glyph, `size` pixels square, in the surrounding text colour.
+ * Pass `label` only when the icon carries meaning on its own.
+ */
+export function NerdGlyph({ codepoint, size = 16, label }: { codepoint: number; size?: number; label?: string }) {
+  return (
+    <span
+      role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
+      style={{
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+        width: size, height: size, fontFamily: 'var(--font-glyph)', fontSize: size, lineHeight: 1,
+        fontStyle: 'normal', fontWeight: 400,
+      }}
+    >
+      {String.fromCodePoint(codepoint)}
+    </span>
+  )
+}
+
+/**
+ * The riced take on an app or file icon: the app's Nerd Font glyph, no
+ * tile, in the profile's --glyph-* colour for that app's hue.
  */
 export function GlyphIcon({ iconId, size = 28 }: { iconId: string; size?: number }) {
   const hue = APP_HUE[iconId] ?? 'paper'
   return (
     <span aria-hidden style={{ display: 'flex', color: `var(--glyph-${hue})` }}>
-      <Icon name={symbol(iconId) ? iconId : 'document'} size={size} />
+      <NerdGlyph codepoint={NERD_GLYPHS[iconId] ?? NERD_GLYPHS.document} size={size} />
     </span>
   )
 }

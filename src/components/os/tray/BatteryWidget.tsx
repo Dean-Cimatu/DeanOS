@@ -1,6 +1,9 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSystemStore } from '../../../store/systemStore'
+import { useProfile } from '../../../hooks/useProfile'
+import { NerdGlyph } from '../Icon'
+import { BATTERY_GLYPHS } from '../nerdGlyphs'
 
 
 // Colour only when it means something: yellow is a warning, red is critical
@@ -44,7 +47,7 @@ function BatteryPopover({ level }: { level: number }) {
       <div style={{ height: '8px', borderRadius: 'var(--radius-control)', backgroundColor: 'var(--color-bg)', overflow: 'hidden', marginBottom: '10px' }}>
         <div style={{ height: '100%', width: `${level}%`, borderRadius: 'var(--radius-control)', backgroundColor: color, transition: 'width var(--duration-base) ease' }} />
       </div>
-      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', marginBottom: '4px' }}>{level}% — Plugged in</div>
+      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', marginBottom: '4px' }}>{level}%, plugged in</div>
       <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)' }}>About 6 hours remaining</div>
     </motion.div>
   )
@@ -54,6 +57,9 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
   const batteryLevel = useSystemStore(s => s.batteryLevel)
   const color = batteryColor(batteryLevel)
   const critical = batteryLevel <= 10
+  const riced = useProfile() === 'dean'
+  // Dean's bar shows the Nerd Font battery for the nearest 10%
+  const glyph = BATTERY_GLYPHS[Math.round(Math.max(0, Math.min(100, batteryLevel)) / 10)]
 
   return (
     <div
@@ -62,7 +68,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
     >
       <button
         type="button"
-        aria-label="Battery"
+        aria-label={`Battery ${batteryLevel}%`}
         aria-expanded={open}
         onClick={e => { e.stopPropagation(); onToggle() }}
         className="btn-reset hv-bg"
@@ -73,7 +79,9 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
         }}
       >
         <div style={critical ? { animation: 'battPulse 1s ease-in-out infinite' } : undefined}>
-          <BatteryIcon level={batteryLevel} color={color} />
+          {riced
+            ? <span style={{ display: 'flex', color: batteryLevel > 20 ? 'var(--bar-fg)' : color }}><NerdGlyph codepoint={glyph} /></span>
+            : <BatteryIcon level={batteryLevel} color={color} />}
         </div>
         <span style={{ color: 'var(--bar-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-chrome)' }}>
           {batteryLevel}%

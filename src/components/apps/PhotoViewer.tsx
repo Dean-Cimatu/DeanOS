@@ -139,8 +139,8 @@ export default function PhotoViewer() {
               }}>
                 <div style={{
                   position: 'absolute', bottom: '8px', left: '10px',
-                  fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 60%, transparent)',
-                  background: 'color-mix(in srgb, var(--color-shadow) 45%, transparent)', borderRadius: 'var(--radius-control)',
+                  fontSize: 'var(--text-xs)', color: 'var(--color-on-wallpaper)',
+                  background: 'color-mix(in srgb, var(--color-shadow) 60%, transparent)', borderRadius: 'var(--radius-control)',
                   padding: '2px 6px',
                 }}>
                   {photo.date}

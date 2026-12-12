@@ -21,9 +21,10 @@ const FS: Record<VDir, VFile[]> = {
     { name: 'resume.txt',  isDir: false, size: '1.8 KB', modified: 'Today' },
   ],
   '/home/projects': [
-    { name: 'DeanOS',    isDir: true, modified: 'Today' },
-    { name: 'carhire',   isDir: true, modified: 'Today' },
-    { name: 'portfolio', isDir: true, modified: 'Today' },
+    { name: 'DeanOS',           isDir: true, modified: 'Today' },
+    { name: 'StudyBuddy',       isDir: true, modified: 'Today' },
+    { name: 'EasyHire',         isDir: true, modified: 'Today' },
+    { name: 'DesignPatternCLI', isDir: true, modified: 'Today' },
   ],
   '/home/about': [
     { name: 'coming_soon.txt', isDir: false, size: '0.1 KB', modified: 'Today' },

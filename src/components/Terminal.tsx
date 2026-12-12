@@ -5,6 +5,7 @@ import { ProgramCanvas, type Program } from './terminal/ProgramCanvas'
 import { matrix } from './terminal/programs/matrix'
 import { pipes } from './terminal/programs/pipes'
 import { currentUserName } from '../hooks/useProfile'
+import { FILE_CONTENTS } from '../data/fileContents'
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -35,7 +36,7 @@ type Dir = '/home' | '/home/projects' | '/home/about'
 
 const FS: Record<Dir, string[]> = {
   '/home':          ['about/', 'projects/', 'DeanOS.md', 'resume.txt'],
-  '/home/projects': ['DeanOS/', 'carhire/', 'portfolio/'],
+  '/home/projects': ['DeanOS/', 'StudyBuddy/', 'EasyHire/', 'DesignPatternCLI/'],
   '/home/about':    ['bio.txt', 'skills.txt'],
 }
 
@@ -76,19 +77,22 @@ const neofetchLines = (): Line[] => [
   [s('  Shell:  ', CYAN), s('deanos-terminal')],
   [s('  WM:     ', CYAN), s('dean-compositor')],
   [s('  Uptime: ', CYAN), s('2h 14m')],
-  [s('  Theme:  ', CYAN), s('Aurora Dark')],
+  ...(currentUserName() === 'dean'
+    ? [[s('  Theme:  ', CYAN), s('Gruvbox Dark')], [s('  Icons:  ', CYAN), s('Nerd Fonts')]]
+    : [[s('  Theme:  ', CYAN), s('Adwaita')], [s('  Icons:  ', CYAN), s('Adwaita')]]),
   EMPTY,
 ]
 
 const PROJECTS_LINES: Line[] = [
-  col('Portfolio Projects', CYAN),
+  col('Projects', CYAN),
   col('─────────────────────────────────────────────────────', DIM),
   EMPTY,
-  [s('DeanOS          ', GREEN), s('Browser-based desktop environment (React/TS)')],
-  [s('Car Hire System ', GREEN), s('Rental management web app — live at carhire.deancimatu.com')],
-  [s('Portfolio       ', GREEN), s('Personal portfolio site with project showcase')],
+  [s('DeanOS            ', GREEN), s('A Linux-style desktop in the browser (React, TypeScript)')],
+  [s('StudyBuddy        ', GREEN), s('AI study planner with XP and a leaderboard'), s(' (offline now)', DIM)],
+  [s('EasyHire          ', GREEN), s('Car hire booking site'), s(' (offline now)', DIM)],
+  [s('DesignPatternCLI  ', GREEN), s('Six Gang of Four design patterns as a Java CLI')],
   EMPTY,
-  [s('  Run ', DIM), s('open browser', CYAN), s(' to browse all projects', DIM)],
+  [s('  Run ', DIM), s('open browser', CYAN), s(' for deancimatu.com', DIM)],
   EMPTY,
 ]
 
@@ -111,66 +115,25 @@ const CONTACT_LINES: Line[] = [
   [s('GitHub    ', YELLOW), s('github.com/Dean-Cimatu',     CYAN)],
   [s('Email     ', YELLOW), s('dean@deancimatu.com',        CYAN)],
   [s('Website   ', YELLOW), s('deancimatu.com',             CYAN)],
-  [s('LinkedIn  ', YELLOW), s('linkedin.com/in/deancimatu', CYAN)],
+  [s('LinkedIn  ', YELLOW), s('linkedin.com/in/dean-cimatu', CYAN)],
   EMPTY,
 ]
 
 const BIO_LINES: Line[] = [
-  plain('Dean Cimatu — Software Engineer'),
+  plain("I'm Dean Cimatu, a final-year Computer Science student at Middlesex"),
+  plain('University London, graduating in June 2027.'),
   EMPTY,
-  plain('Passionate about building clean, interactive web experiences.'),
-  plain('Focused on React, TypeScript, and modern UI/UX patterns.'),
-  plain('Currently working on DeanOS as a portfolio showcase project.'),
+  plain('I founded and run the MDX CS Academic Society, and I am a Course'),
+  plain('Ambassador. On the Formula Student AI team I handle logistics and'),
+  plain('management.'),
   EMPTY,
-]
-
-const RESUME_LINES: Line[] = [
-  col('Dean Cimatu — Software Engineer', CYAN),
-  col('────────────────────────────────────────────────────────────', DIM),
-  EMPTY,
-  col('EXPERIENCE', YELLOW),
-  EMPTY,
-  [s('Software Engineer — Personal Projects                ', WHITE), s('2023 - Present', DIM)],
-  dim('  Built DeanOS: browser-based OS environment in React/TypeScript'),
-  dim('  Developed interactive web apps focused on UX & component architecture'),
-  EMPTY,
-  [s('Junior Frontend Developer — Freelance               ', WHITE), s('2022 - 2023', DIM)],
-  dim('  Delivered responsive interfaces for clients using React + Tailwind'),
-  dim('  Maintained Git workflows, worked with REST APIs'),
-  EMPTY,
-  [s('Web Development Intern                              ', WHITE), s('2021 - 2022', DIM)],
-  dim('  Built internal tools with HTML, CSS, vanilla JavaScript'),
-  EMPTY,
-  col('EDUCATION', YELLOW),
-  EMPTY,
-  plain('  BSc Computer Science  (2018 – 2022)'),
-  EMPTY,
-  col('SKILLS', YELLOW),
-  EMPTY,
-  plain('  TypeScript · JavaScript · React · Tailwind · Node.js · Git'),
+  plain('DeanOS is my playground. Poke around.'),
   EMPTY,
 ]
 
-const DEANOS_LINES: Line[] = [
-  col('DeanOS', CYAN),
-  col('─────────────────────────────────', DIM),
-  EMPTY,
-  plain('Browser-based desktop environment built as a portfolio project.'),
-  plain('Simulates a full OS experience — boot, login, desktop, apps.'),
-  EMPTY,
-  col('Stack:', YELLOW),
-  plain('  React 18 + TypeScript · Tailwind CSS · Vite · Zustand · Framer Motion'),
-  EMPTY,
-  col('Features:', YELLOW),
-  [s('  • '), s('Cinematic boot sequence',    GREEN), s(' with POST scrolling and progress bar')],
-  [s('  • '), s('Login screen',               GREEN), s(' with password auth and shake animation')],
-  [s('  • '), s('Draggable + resizable windows', GREEN), s(' with minimise/maximise')],
-  [s('  • '), s('System tray',                GREEN), s(' — clock, calendar, battery, wifi, volume, notifications')],
-  [s('  • '), s('Terminal',                   GREEN), s(' with 22 commands and matrix animation')],
-  [s('  • '), s('Browser app',                GREEN), s(' with portfolio project pages')],
-  [s('  • '), s('Toast notifications',        GREEN), s(' with auto-dismiss')],
-  EMPTY,
-]
+// resume.txt and DeanOS.md read from the same text the File viewer shows,
+// so the facts live in one place (data/fileContents.ts)
+const fileLines = (name: string): Line[] => [...FILE_CONTENTS[name].split('\n').map(plain), EMPTY]
 
 const COFFEE_LINES: Line[] = [
   col('      )  (         ', YELLOW),
@@ -217,7 +180,7 @@ function getCmdDesc(cmd: string): string {
     cat:      'read a file',
     open:     'open any app, e.g. open music  (open on its own lists them)',
     neofetch: 'system information',
-    projects: 'list portfolio projects',
+    projects: 'list projects',
     skills:   'list technical skills',
     contact:  'contact information',
     uname:    'print system information',
@@ -280,8 +243,7 @@ function processCmd(
     case 'cat': {
       if (!args[0]) return { output: [err('cat: missing operand')] }
       const f = args[0]
-      if (f === 'resume.txt') return { output: RESUME_LINES }
-      if (f === 'DeanOS.md')  return { output: DEANOS_LINES }
+      if (f === 'resume.txt' || f === 'DeanOS.md') return { output: fileLines(f) }
       if (f === 'bio.txt')    return { output: BIO_LINES }
       if (f === 'skills.txt') return { output: SKILLS_LINES }
       return { output: [err(`cat: ${f}: No such file or directory`)] }
@@ -322,7 +284,7 @@ function processCmd(
       if (!ALL_CMDS.includes(c)) return { output: [err(`No manual entry for ${c}`)] }
       return { output: [
         [s('NAME', YELLOW)],
-        [s(`  ${c}`, CYAN), s(` — ${getCmdDesc(c)}`)],
+        [s(`  ${c}`, CYAN), s(` - ${getCmdDesc(c)}`)],
         EMPTY,
         [s('SYNOPSIS', YELLOW)],
         [s(`  ${c}`, CYAN), s(' [arguments]')],
