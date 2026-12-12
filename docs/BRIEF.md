@@ -56,8 +56,10 @@ Things the config and file tree will not tell you:
 - src/data/appRegistry.ts is the source of truth for desktop apps.
 - windowStore is not persisted; windows reset on reload.
 - Terminal commands live in one switch statement in Terminal.tsx.
-- Fake boot (POST) lines are in Boot.tsx; timed welcome notifications are in a
-  useEffect in Desktop.tsx and contain stale facts.
+- Fake boot (POST) lines are in Boot.tsx; the one welcome notification is in
+  a useEffect in Desktop.tsx.
+- Facts in text files live once, in data/fileContents.ts; the terminal's
+  `cat` and the File viewer both read it.
 - Deployed on AWS Amplify. SPA rewrites are in amplify.yml and
   public/_redirects. amplify.yml sets Cache-Control: no-cache on every file,
   including hashed assets.

@@ -46,16 +46,20 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
 - **Merged as PR #8** (`redesign/login-flush`): login previews each
   user's look on hover with a top-down pour (View Transitions), and the
   hovered user is highlighted.
-- **Experiment, not merged:** `experiment/icons` (mockup hooks are in a
-  git stash). Dean found the look "AI-esque" from icons, layout and
-  shapes, not the colours. Mockups compared Nerd Font glyphs, Papirus
-  and a minimal desktop with a conky block; waiting for his pick. Both
-  icon sets are new assets, so ask first and check licences (Papirus is
-  GPL-3.0).
-- **Next:** Phase 5 wrap-up (the brief's stale bits, Photos "Set as
-  wallpaper" once photos exist), then Phase 6: fewer first-login
-  notifications, remove outdated ones (CV is live, car hire), facts and
-  copy, accessibility pass. Then Phase 7 fun features.
+- **On `redesign/nerd-glyphs` (local, not pushed), 2026-12-12:** Dean
+  picked Nerd Font glyphs for his profile (os/nerdGlyphs.ts, font in
+  src/assets/fonts). Then Phase 6: one welcome notification, facts
+  (résumé, bio, projects, DeanOS.md, neofetch), copy pass, and an
+  accessibility pass (axe-core: 0 violations on 16 screens per
+  profile, nothing unreachable by Tab). Waiting for Dean's review.
+- **Open questions for Dean:** which email is real (terminal says
+  dean@, Mail app hello@, résumé his Gmail); whether the old freelance
+  and intern jobs were real (removed, not in the facts); his current
+  skills list; the accent colour (black and gold); deleting the unused
+  copies in src/assets/documents and the `experiment/icons` stash.
+- **Next:** after Dean's review, Phase 7 fun features (a rofi-style
+  launcher first, if the start menu still feels templated). Photos "Set
+  as wallpaper" once his photos exist.
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).
 - **Preview:** `npx vite --host` gives http://localhost:5173 (phones are
