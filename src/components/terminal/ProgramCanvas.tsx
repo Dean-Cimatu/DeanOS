@@ -14,17 +14,28 @@ export interface ProgramContext {
   color: (token: string) => string
 }
 
+/** A program that reads keys, like a game. `key` returns false to quit. */
+export interface Interactive {
+  frame: (time: number) => void
+  key: (e: KeyboardEvent) => boolean
+}
+
 /**
- * A program draws until it's stopped. `start` sets things up and returns a
- * function that draws one frame; the canvas calls it every animation frame.
+ * A program draws until it's stopped. Calling it sets things up and returns
+ * a function that draws one frame (the canvas calls it every animation
+ * frame), or, for programs that read keys, a frame function and a key
+ * handler. Plain programs stop on any key; interactive ones decide.
  */
-export type Program = (p: ProgramContext) => (time: number) => void
+export type Program = (p: ProgramContext) => ((time: number) => void) | Interactive
 
 /**
  * Runs a program over the whole terminal, like cmatrix or pipes.sh: any
- * key or a click stops it and hands the prompt back.
+ * key or a click stops it and hands the prompt back. Games pass
+ * `interactive`, so clicks don't end them, and a label saying how to play.
  */
-export function ProgramCanvas({ program, onExit }: { program: Program; onExit: () => void }) {
+export function ProgramCanvas({ program, onExit, interactive = false, label = 'Terminal animation. Press any key to stop.' }: {
+  program: Program; onExit: () => void; interactive?: boolean; label?: string
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -46,22 +57,29 @@ export function ProgramCanvas({ program, onExit }: { program: Program; onExit: (
     ctx.fillStyle = resolveToken('--color-bg')
     ctx.fillRect(0, 0, width, height)
 
-    const frame = program({ ctx, width, height, cellW, cellH, font, color: resolveToken })
+    const made = program({ ctx, width, height, cellW, cellH, font, color: resolveToken })
+    const frame = typeof made === 'function' ? made : made.frame
     let id = requestAnimationFrame(function loop(t) { frame(t); id = requestAnimationFrame(loop) })
 
-    // Any key stops the program. Capture phase, so the prompt never sees it.
-    const stop = (e: KeyboardEvent) => { e.preventDefault(); e.stopPropagation(); onExit() }
-    window.addEventListener('keydown', stop, true)
-    return () => { cancelAnimationFrame(id); window.removeEventListener('keydown', stop, true) }
+    // Keys go to the program, not the prompt or the desktop shortcuts
+    // (capture phase, so nothing else sees them). Plain programs stop on
+    // any key; interactive ones stop when their handler says so.
+    const onKey = (e: KeyboardEvent) => {
+      e.preventDefault(); e.stopPropagation()
+      if (typeof made === 'function' || !made.key(e)) onExit()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => { cancelAnimationFrame(id); window.removeEventListener('keydown', onKey, true) }
   }, [program, onExit])
 
   return (
     <canvas
       ref={ref}
       role="img"
-      aria-label="Terminal animation. Press any key to stop."
-      onClick={onExit}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 10, cursor: 'pointer' }}
+      aria-label={label}
+      // Plain programs also stop on a click; games ignore clicks
+      onClick={() => { if (!interactive) onExit() }}
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 10, cursor: interactive ? 'default' : 'pointer' }}
     />
   )
 }
