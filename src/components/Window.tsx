@@ -1,4 +1,4 @@
-import { useWindowStore } from "../store/windowStore"
+import { useWindowStore, onScreen } from "../store/windowStore"
 import type { WindowState } from "../store/windowStore"
 import { useRef, useEffect, useState, lazy, Suspense } from 'react'
 import ResizeHandle from './ResizeHandle'
@@ -54,7 +54,10 @@ export default function Window({ id, windowData }: WindowProps) {
 
   // The focused window is the one on top. It gets the blue edge.
   const isActive = useWindowStore(s =>
-    windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => !w.minimised).map(w => w.zIndex)))
+    windowData.zIndex === Math.max(...Object.values(s.windows).filter(w => onScreen(w, s.activeWorkspace)).map(w => w.zIndex)))
+  // On another workspace: kept mounted (so music keeps playing and the
+  // terminal keeps its history) but taken out of view and the Tab order
+  const elsewhere = useWindowStore(s => windowData.workspace !== s.activeWorkspace)
   const app = appForWindow(id)
   const profile = useProfile()
   const reduceMotion = useReducedMotion()
@@ -205,7 +208,7 @@ export default function Window({ id, windowData }: WindowProps) {
   }
 
   return (
-    <>
+    <div style={{ display: elsewhere ? 'none' : 'contents' }}>
     {snapPreview && (
       <div aria-hidden style={{
         position: 'fixed', zIndex: windowData.zIndex,
@@ -319,7 +322,7 @@ export default function Window({ id, windowData }: WindowProps) {
         </Suspense>
       </div>
     </motion.div>
-    </>
+    </div>
   )
 }
 

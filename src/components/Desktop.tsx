@@ -13,7 +13,7 @@ import ToastContainer from './os/ToastContainer'
 import { ContextMenu } from './os/ContextMenu'
 import Screensaver from './os/Screensaver'
 import { useWallpaper } from '../lib/wallpaper'
-import { matchShortcut, isTyping } from '../lib/shortcuts'
+import { matchShortcut, matchWorkspaceKey, isTyping } from '../lib/shortcuts'
 import { openApp } from '../lib/launch'
 import { GuestPanel } from './shell/GuestPanel'
 import { Waybar } from './shell/Waybar'
@@ -79,6 +79,9 @@ export default function Desktop() {
     return () => document.removeEventListener('mousedown', handler, true)
   }, [menuOpen])
 
+  // Each login starts on workspace 1
+  useEffect(() => { useWindowStore.getState().switchWorkspace(1) }, [])
+
   // Desktop keyboard shortcuts (the list lives in lib/shortcuts.ts)
   useEffect(() => {
     let superAlone = false
@@ -86,18 +89,29 @@ export default function Desktop() {
       // Super/Cmd pressed and released on its own toggles the start menu
       superAlone = e.key === 'Meta' || e.key === 'OS'
       if (isTyping(e.target)) return
+      const ws = useWindowStore.getState()
+      // The windows on this workspace, front to back
+      const here = Object.values(ws.windows).filter(w => w.workspace === ws.activeWorkspace)
+      const open = here.filter(w => !w.minimised).sort((a, b) => b.zIndex - a.zIndex)
+
+      const wsKey = useSystemStore.getState().profile === 'dean' ? matchWorkspaceKey(e) : null
+      if (wsKey) {
+        e.preventDefault()
+        if (!wsKey.move) ws.switchWorkspace(wsKey.n)
+        else if (open[0]) ws.moveToWorkspace(open[0].id, wsKey.n)
+        return
+      }
+
       const action = matchShortcut(e)
       if (!action) return
       e.preventDefault()
-      const ws = useWindowStore.getState()
-      const open = Object.values(ws.windows).filter(w => !w.minimised).sort((a, b) => b.zIndex - a.zIndex)
       const top = open[0]
       if (action === 'startMenu') { setMenuOpen(o => !o); setActiveTray(null) }
       else if (action === 'help') openApp('help')
       else if (action === 'nextWindow') {
         // Bring the window at the back to the front, so repeated presses
-        // cycle through every window (minimised ones included)
-        const back = Object.values(ws.windows).sort((a, b) => a.zIndex - b.zIndex)[0]
+        // cycle through every window on this workspace (minimised ones included)
+        const back = [...here].sort((a, b) => a.zIndex - b.zIndex)[0]
         if (back) ws.focusWindow(back.id)
       }
       else if (!top) return
