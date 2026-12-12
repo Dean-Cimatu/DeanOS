@@ -268,8 +268,14 @@ small games.
 ## Facts that must be correct
 - Dean Cimatu, final-year BSc Computer Science, Middlesex University London,
   graduating June 2027.
-- Founder and President of the MDX CS Academic Society; Course Ambassador.
-- Formula Student AI: logistics and management role.
+- Founder and President of the MDX CS Academic Society (since Sep 2025);
+  Course Ambassador.
+- Formula Student AI: logistics and management role (since Jul 2025).
+- Student Developer, Middlesex University Students' Union (Aug 2026 to
+  present); Digital Learning Project Intern, CAPE (Jun to Aug 2026).
+- Source for experience, projects and skills: Dean's CV
+  (~/Downloads/Dean_CV.pdf, Nov 2026). Nothing else: the freelance and
+  intern jobs that used to be in resume.txt were never real.
 - Links: deancimatu.com, github.com/Dean-Cimatu, linkedin.com/in/dean-cimatu.
 - Email: deancimatu@gmail.com. No other address exists (no dean@ or hello@
   on deancimatu.com).

@@ -1,33 +1,69 @@
 export const FILE_CONTENTS: Record<string, string> = {
   'resume.txt': `Dean Cimatu
-Computer Science student, Middlesex University London
-deancimatu@gmail.com  |  github.com/Dean-Cimatu  |  linkedin.com/in/dean-cimatu  |  deancimatu.com
+London  |  deancimatu@gmail.com  |  linkedin.com/in/dean-cimatu  |  github.com/Dean-Cimatu
 ────────────────────────────────────────────────────────────────
+
+Final-year Computer Science student who ships constantly. I build
+software with large language model integrations, run my own
+self-hosted infrastructure, and take projects from requirements
+through to deployment with real users.
 
 Education
 ─────────
-BSc Computer Science, Middlesex University London    Graduating June 2027
+BSc (Hons) Computer Science, Middlesex University London
+                                       Jan 2025 to Jun 2027 (expected)
+  Modules: Full Stack Development, Software Development and
+  Management, Business Intelligence, Systems Architecture,
+  Object-Oriented Programming, Web Applications and Databases,
+  Operating Systems and Networks
 
-Leadership
+Experience
 ──────────
-Founder and President, MDX CS Academic Society
-Course Ambassador
-Formula Student AI: logistics and management
+Student Developer, Middlesex University Students' Union
+                                                 Aug 2026 to present
+  • Replacing the Union's paper student feedback process with a
+    digital tool built on Microsoft Forms and SharePoint Lists
+  • Shipped a v0.1 pilot questionnaire; now analysing the responses
+    and reviewing how the full tool should scale
+  • Learning Power Automate to automate its workflows
+
+Digital Learning Project Intern, CAPE, Middlesex University
+                                              Jun 2026 to Aug 2026
+  • Designed an eight-module self-paced staff course on building
+    clear, accessible MyLearning pages, plus an audit tool to score
+    existing pages
 
 Projects
 ────────
-DeanOS             A Linux-style desktop in the browser (React, TypeScript)
-StudyBuddy         AI study planner with XP and a leaderboard (offline now)
-EasyHire           Car hire booking site (offline now)
+StudyBuddy         AI study platform: Claude turns assignment briefs
+                   into task lists (React, TypeScript, Express,
+                   MongoDB). Offline now
+MCPanel            Discord bot and web panel for four game servers on
+                   a Raspberry Pi 5 and a PC, monitored with
+                   Prometheus and Grafana
+EasyHire           Car hire platform with Stripe payments, Google
+                   sign-in and a Claude support chatbot (C#). Offline now
+DeanOS             This desktop, in the browser (React, TypeScript)
 DesignPatternCLI   Six Gang of Four design patterns as a Java CLI
+
+Leadership
+──────────
+Founder and President, MDX Computer Science Academic Society
+                                                 Sep 2025 to present
+  • Built a society of around 30 students from scratch; runs
+    workshops, open forums and events
+Course Ambassador, Middlesex University
+Member, Formula Student AI Team, Middlesex University
+                                                 Jul 2025 to present
+  • Logistics and team management for the autonomous racing team
 
 Skills
 ──────
-Languages    TypeScript · JavaScript · HTML · CSS · Python
-Frameworks   React · Tailwind CSS · Node.js · Vite · Framer Motion
-State        Zustand · Redux · Context API
-Tools        Git · GitHub · Vite · VS Code · Figma · AWS Amplify
-Other        REST APIs · Responsive Design · Component Architecture`,
+Languages       Python · Java · JavaScript · C# · SQL · C
+Frameworks      Node.js · Express · React · Phaser 3
+AI              Claude API · LLM integration · prompt design
+Infrastructure  Linux · Docker · Git · AWS (Amplify, Route 53) ·
+                Prometheus · Grafana · Tailscale · Microsoft 365`,
 
   'DeanOS.md': `# DeanOS
 
@@ -61,7 +97,8 @@ and \`settingsStore\`. Every app is listed once in \`appRegistry.ts\`.`,
   'StudyBuddy.md': `# StudyBuddy
 
 A study companion web app that uses AI to help you plan, track and
-stay motivated, from revision to deadlines.
+stay motivated, from revision to deadlines. It started as a Middlesex
+hackathon project and was rebuilt from the ground up as StudyBuddy v2.
 
 ## Overview
 
@@ -76,10 +113,12 @@ and compete with others on the leaderboard.
 
 ## Tech Stack
 
-- **Frontend**: React + TypeScript + Tailwind CSS
-- **Backend**: Node.js + Express + MongoDB
-- **AI**: Claude API (Anthropic) + OpenAI GPT API
-- **Auth**: JWT + bcrypt
+- **Frontend**: React + TypeScript
+- **Backend**: Express + MongoDB
+- **AI**: Claude API
+- **Auth**: JWT with bcrypt and httpOnly cookies
+- **Tests**: Vitest and Supertest
+- **Deploy**: Docker and GitHub Actions to Render
 
 ## Features
 
@@ -91,6 +130,8 @@ and compete with others on the leaderboard.
 - **Video digest**: upload a lecture or tutorial and get notes from it
 - **Calendar**: tasks laid out across days and times
 - **History**: every finished task, with the XP it earned
+- **Support**: notices stressed messages and replies with support and
+  Middlesex wellbeing links
 - **Wellbeing hub**: links for mental health, focus and study help
 
 ## Status
