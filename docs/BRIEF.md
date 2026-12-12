@@ -246,14 +246,14 @@ which is out of scope (cost, security, terms of service). So:
    every other site gets a clear "open in new tab" card (with "Try
    showing it here" for the curious), so visitors never see the
    browser's own error page.
-3. Reader views: the Browser draws real content itself for sites with
+3. Done 2026-12-12. Reader views: the Browser draws real content itself for sites with
    open APIs (CORS checked 2026-12-07): Wikipedia (search and articles),
    Hacker News, and Dean's GitHub (60 requests/hour per visitor). The
    address bar shows the real URL; a small "Reader view" label keeps it
    honest.
-4. Snapshots: full-page screenshots of key blocked pages (LinkedIn,
-   GitHub profile) stored in the repo, shown as a scrollable preview;
-   clicking opens the real page in a new tab. One command refreshes them.
+4. Dropped 2026-12-12: snapshots of blocked pages. Dean removed the
+   LinkedIn and MDN links from the Browser instead; every link left in
+   the Browser either loads or has a reader view.
 Never fake a login page or form: on a real domain that looks like
 phishing.
 

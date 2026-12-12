@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { START_URL, BOOKMARKS, FRAMEABLE_HOSTS } from '../../config'
 import StartPage from './browser/StartPage'
+import ReaderView from './browser/reader/ReaderView'
+import { readerFor } from './browser/reader/routes'
+import { clearReaderCache } from './browser/reader/api'
 import { toUrl } from '../../lib/url'
 import { Icon } from '../os/Icon'
 
@@ -35,7 +38,10 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
 
   const url = history[index]
   const isStart = url === START_URL
-  const blocked = !isStart && !isFrameable(url) && !forced.includes(url)
+  // Wikipedia, Hacker News and GitHub pages are drawn by the Browser itself
+  const reader = isStart ? null : readerFor(url)
+  const inFrame = !isStart && !reader
+  const blocked = inFrame && !isFrameable(url) && !forced.includes(url)
   // Each load attempt has its own key, so a reload starts fresh
   const attempt = `${url}#${reloadKey}`
   const status: Status = blocked ? 'blocked'
@@ -45,10 +51,10 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
 
   // A timer catches pages that never finish loading
   useEffect(() => {
-    if (blocked || isStart) return
+    if (blocked || !inFrame) return
     const t = setTimeout(() => setTimedOut(attempt), LOAD_TIMEOUT_MS)
     return () => clearTimeout(t)
-  }, [attempt, blocked, isStart])
+  }, [attempt, blocked, inFrame])
 
   const go = (i: number) => { setIndex(i); setAddress(history[i]); setAddressError(false) }
 
@@ -74,7 +80,7 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
       <div style={{ display: 'flex', alignItems: 'center', gap: '2px', padding: '6px 8px', borderBottom: '1px solid var(--color-raised)', flexShrink: 0 }}>
         <ToolButton label="Back" icon="back" disabled={index === 0} onClick={() => go(index - 1)} />
         <ToolButton label="Forward" icon="forward" disabled={index >= history.length - 1} onClick={() => go(index + 1)} />
-        <ToolButton label="Reload" icon="refresh" onClick={() => setReloadKey(k => k + 1)} />
+        <ToolButton label="Reload" icon="refresh" onClick={() => { clearReaderCache(); setReloadKey(k => k + 1) }} />
         <ToolButton label="Home" icon="home" onClick={() => open(START_URL)} />
 
         <form
@@ -102,6 +108,19 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
               color: 'var(--color-text)', fontSize: 'var(--text-base)', fontFamily: 'var(--font-ui)',
             }}
           />
+          {/* Says plainly that this isn't the real page, which the site won't allow in a window */}
+          {reader && (
+            <span
+              title={`DeanOS draws this ${reader} page itself from ${reader}'s public API. Use "Open in new tab" for the real page.`}
+              style={{
+                flexShrink: 0, marginLeft: 8, padding: '1px 8px', whiteSpace: 'nowrap',
+                fontFamily: 'var(--font-chrome)', fontSize: 'var(--text-xs)', color: 'var(--color-muted)',
+                border: '1px solid var(--color-raised)', borderRadius: 'var(--radius-control)',
+              }}
+            >
+              Reader view
+            </span>
+          )}
         </form>
 
         {!isStart && <a
@@ -150,13 +169,14 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
       {/* Page */}
       <div style={{ flex: 1, position: 'relative', background: 'var(--color-bg)' }}>
         {isStart && <StartPage onOpen={open} />}
-        {!isStart && status === 'loading' && (
+        {reader && <ReaderView key={attempt} url={url} onOpen={open} />}
+        {inFrame && status === 'loading' && (
           <div role="status" aria-label={`Loading ${hostOf(url)}`} style={{
             position: 'absolute', top: 0, left: 0, height: 2, width: '60%', zIndex: 1,
             background: 'var(--color-blue)',
           }} />
         )}
-        {!isStart && showFrame && (
+        {inFrame && showFrame && (
           <iframe
             key={attempt}
             src={url}
@@ -167,7 +187,7 @@ export default function BrowserApp({ initialUrl = START_URL }: { initialUrl?: st
             style={{ border: 0, width: '100%', height: '100%', display: 'block', background: 'var(--color-bg)' }}
           />
         )}
-        {!isStart && !showFrame && (
+        {inFrame && !showFrame && (
           <Fallback
             host={hostOf(url)} url={url} reason={status}
             onRetry={() => setReloadKey(k => k + 1)}
