@@ -36,7 +36,7 @@ type Dir = '/home' | '/home/projects' | '/home/about'
 
 const FS: Record<Dir, string[]> = {
   '/home':          ['about/', 'projects/', 'DeanOS.md', 'resume.txt'],
-  '/home/projects': ['DeanOS/', 'StudyBuddy/', 'EasyHire/', 'DesignPatternCLI/'],
+  '/home/projects': ['StudyBuddy/', 'MCPanel/', 'EasyHire/', 'DeanOS/', 'DesignPatternCLI/'],
   '/home/about':    ['bio.txt', 'skills.txt'],
 }
 
@@ -50,8 +50,8 @@ const WELCOME: Line[] = [
   EMPTY,
 ]
 
-const GRASS = 'var(--color-green)'
-const DIRT  = 'var(--color-muted)'
+const GRASS = 'var(--grass-top)'
+const DIRT  = 'var(--dirt)'
 
 const neofetchLines = (): Line[] => [
   // Grass — solid top row
@@ -87,9 +87,10 @@ const PROJECTS_LINES: Line[] = [
   col('Projects', CYAN),
   col('─────────────────────────────────────────────────────', DIM),
   EMPTY,
-  [s('DeanOS            ', GREEN), s('A Linux-style desktop in the browser (React, TypeScript)')],
-  [s('StudyBuddy        ', GREEN), s('AI study planner with XP and a leaderboard'), s(' (offline now)', DIM)],
-  [s('EasyHire          ', GREEN), s('Car hire booking site'), s(' (offline now)', DIM)],
+  [s('StudyBuddy        ', GREEN), s('AI study platform: Claude turns briefs into task lists'), s(' (offline now)', DIM)],
+  [s('MCPanel           ', GREEN), s('Discord bot and panel for four self-hosted game servers')],
+  [s('EasyHire          ', GREEN), s('Car hire platform with Stripe, Google sign-in, Claude chat'), s(' (offline now)', DIM)],
+  [s('DeanOS            ', GREEN), s('This desktop, in the browser (React, TypeScript)')],
   [s('DesignPatternCLI  ', GREEN), s('Six Gang of Four design patterns as a Java CLI')],
   EMPTY,
   [s('  Run ', DIM), s('open browser', CYAN), s(' for deancimatu.com', DIM)],
@@ -100,11 +101,11 @@ const SKILLS_LINES: Line[] = [
   col('Technical Skills', CYAN),
   col('─────────────────────────────────', DIM),
   EMPTY,
-  [s('Languages   ', YELLOW), s('TypeScript  JavaScript  HTML  CSS  Python')],
-  [s('Frameworks  ', YELLOW), s('React  Tailwind CSS  Node.js  Vite')],
-  [s('Tools       ', YELLOW), s('Git  GitHub  VS Code  Figma')],
-  [s('Concepts    ', YELLOW), s('Component architecture  REST APIs  Responsive design')],
-  [s('Databases   ', YELLOW), s('PostgreSQL  MySQL  SQLite')],
+  [s('Languages       ', YELLOW), s('Python  Java  JavaScript  C#  SQL  C')],
+  [s('Frameworks      ', YELLOW), s('Node.js  Express  React  Phaser 3')],
+  [s('AI              ', YELLOW), s('Claude API  LLM integration  Prompt design')],
+  [s('Infrastructure  ', YELLOW), s('Linux  Docker  Git  AWS (Amplify, Route 53)')],
+  [s('                '), s('Prometheus  Grafana  Tailscale  Microsoft 365')],
   EMPTY,
 ]
 
@@ -113,7 +114,7 @@ const CONTACT_LINES: Line[] = [
   col('─────────────────────────────────', DIM),
   EMPTY,
   [s('GitHub    ', YELLOW), s('github.com/Dean-Cimatu',     CYAN)],
-  [s('Email     ', YELLOW), s('dean@deancimatu.com',        CYAN)],
+  [s('Email     ', YELLOW), s('deancimatu@gmail.com',       CYAN)],
   [s('Website   ', YELLOW), s('deancimatu.com',             CYAN)],
   [s('LinkedIn  ', YELLOW), s('linkedin.com/in/dean-cimatu', CYAN)],
   EMPTY,
@@ -123,9 +124,13 @@ const BIO_LINES: Line[] = [
   plain("I'm Dean Cimatu, a final-year Computer Science student at Middlesex"),
   plain('University London, graduating in June 2027.'),
   EMPTY,
-  plain('I founded and run the MDX CS Academic Society, and I am a Course'),
-  plain('Ambassador. On the Formula Student AI team I handle logistics and'),
-  plain('management.'),
+  plain("I'm a Student Developer at the Students' Union, turning its paper"),
+  plain('feedback process into a digital tool. Before that I interned at CAPE,'),
+  plain('designing a staff course on accessible MyLearning pages.'),
+  EMPTY,
+  plain('I founded and run the MDX CS Academic Society, I am a Course'),
+  plain('Ambassador, and I handle logistics and team management on the'),
+  plain('Formula Student AI team.'),
   EMPTY,
   plain('DeanOS is my playground. Poke around.'),
   EMPTY,

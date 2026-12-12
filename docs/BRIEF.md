@@ -104,7 +104,7 @@ Values from the official Gruvbox palette (morhetz/gruvbox):
 | border   | #504945  | dark2             |
 | text     | #EBDBB2  | light1            |
 | muted    | #A89984  | light4            |
-| accent   | #FABD2F  | bright_yellow (under review, see Dean's notes) |
+| accent   | #8EC07C  | bright_aqua (Dean asked for green, 2026-12-12) |
 | red      | #FB4934  | bright_red        |
 | yellow   | #FE8019  | bright_orange     |
 | green    | #B8BB26  | bright_green      |
@@ -213,6 +213,8 @@ deliberately hides it, and the main JS chunk is under 500 KB.
     not his. Show him a few accent options (for example Gruvbox aqua or
     blue, or less accent overall) with screenshots, and let him pick
     before changing it.
+    Done: he asked for green on 2026-12-12. bright_green (#B8BB26)
+    still read yellow, so the accent is bright_aqua (#8EC07C).
 - Layout follow-ups, if the look still feels templated after the glyphs:
   a rofi-style launcher instead of the two-column start menu (also in
   Phase 7), and fewer uniform rounded cards. Ask Dean first.
@@ -256,7 +258,8 @@ Never fake a login page or form: on a real domain that looks like
 phishing.
 
 ### Phase 7: fun features (one at a time, after the barebones)
-Ideas, each shipped on its own: workspaces, a rofi-style launcher, a fake
+Done: a rofi-style launcher on Dean's profile (2026-12-12).
+Ideas, each shipped on its own: workspaces, a fake
 package manager (`pacman -S snake` installs a game), neofetch with a
 DeanOS logo, a dotfiles window, a tiling-mode toggle, achievements, the
 Konami code, gamepad support, a startup chime, playful notifications,
@@ -265,9 +268,17 @@ small games.
 ## Facts that must be correct
 - Dean Cimatu, final-year BSc Computer Science, Middlesex University London,
   graduating June 2027.
-- Founder and President of the MDX CS Academic Society; Course Ambassador.
-- Formula Student AI: logistics and management role.
+- Founder and President of the MDX CS Academic Society (since Sep 2025);
+  Course Ambassador.
+- Formula Student AI: logistics and management role (since Jul 2025).
+- Student Developer, Middlesex University Students' Union (Aug 2026 to
+  present); Digital Learning Project Intern, CAPE (Jun to Aug 2026).
+- Source for experience, projects and skills: Dean's CV
+  (~/Downloads/Dean_CV.pdf, Nov 2026). Nothing else: the freelance and
+  intern jobs that used to be in resume.txt were never real.
 - Links: deancimatu.com, github.com/Dean-Cimatu, linkedin.com/in/dean-cimatu.
+- Email: deancimatu@gmail.com. No other address exists (no dean@ or hello@
+  on deancimatu.com).
 - Offline projects (mention as past work only, no live links):
   StudyBuddy, EasyHire car hire. The car hire site
   (carhire.deancimatu.com) is down for good because hosting cost too

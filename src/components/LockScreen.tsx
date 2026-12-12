@@ -78,7 +78,7 @@ export default function LockScreen() {
       {/* Clock */}
       <div style={{ textAlign: 'center', marginTop: riced ? '14vh' : '18vh', zIndex: 1 }}>
         {riced && (
-          <div style={{ fontSize: 'var(--text-md)', color: 'var(--glyph-yellow)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <div style={{ fontSize: 'var(--text-md)', color: 'var(--win-border-active)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
             <Icon name="lock" /> locked
           </div>
         )}
@@ -178,7 +178,7 @@ export default function LockScreen() {
         </div>
 
         {attempts > 0 && <div id="lock-hint" style={{ width: '100%', textAlign: 'center', fontSize: 'var(--text-sm)', opacity: 0.85 }}>
-          hint: the password is <span style={{ color: 'var(--glyph-yellow)' }}>password</span>
+          hint: the password is <span style={{ color: 'var(--win-border-active)' }}>password</span>
         </div>}
         <div role="status" style={{ width: '100%', textAlign: 'center', minHeight: '20px', marginTop: '6px', fontSize: 'var(--text-sm)', color: 'var(--color-red)' }}>
           {error && 'Incorrect password.'}

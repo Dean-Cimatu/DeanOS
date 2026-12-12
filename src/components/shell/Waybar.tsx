@@ -1,17 +1,9 @@
 import type { ReactNode, Ref } from 'react'
 import { useWindowStore } from '../../store/windowStore'
 import { appForWindow } from '../../data/appRegistry'
-import { GlyphIcon, NerdGlyph } from '../os/Icon'
-import { NERD_GLYPHS } from '../os/nerdGlyphs'
+import { GlyphIcon } from '../os/Icon'
+import { GrassBlock } from '../os/GrassBlock'
 import { Tray, type TrayProps } from './TrayModules'
-
-/**
- * One tray widget in its own Gruvbox colour, like a waybar config where
- * every module has its own colour. Overriding --bar-fg tints just this one.
- */
-function Tinted({ color, children }: { color: string; children: ReactNode }) {
-  return <span style={{ display: 'contents', '--bar-fg': color, '--bar-muted': color }}>{children}</span>
-}
 
 /** A rounded module on the bar, waybar style. */
 function Module({ children, label }: { children: ReactNode; label?: string }) {
@@ -66,8 +58,8 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
               display: 'flex', alignItems: 'center',
             }}
           >
-            {/* The launcher is Tux, like a waybar custom/launcher module */}
-            <NerdGlyph codepoint={NERD_GLYPHS.tux} size={16} />
+            {/* The launcher is a grass block, the same block as the neofetch logo */}
+            <GrassBlock size={16} />
           </button>
         </Module>
         {list.length > 0 && (
@@ -91,7 +83,8 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
                     opacity: w.minimised ? 0.5 : 1,
                   }}
                 >
-                  <GlyphIcon iconId={appForWindow(w.id)?.iconId ?? 'document'} size={16} />
+                  {/* Green for the focused window, grey for the rest */}
+                  <GlyphIcon iconId={appForWindow(w.id)?.iconId ?? 'document'} size={16} color={active ? 'var(--color-blue)' : 'var(--bar-muted)'} />
                 </button>
               )
             })}
@@ -100,21 +93,15 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--bar-fg)', whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: '40vw' }}>
-        {focused && <GlyphIcon iconId={appForWindow(focused.id)?.iconId ?? 'document'} size={14} />}
+        {focused && <GlyphIcon iconId={appForWindow(focused.id)?.iconId ?? 'document'} size={14} color="var(--color-blue)" />}
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{focused ? focused.title.toLowerCase() : 'desktop'}</span>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 6 }}>
-        <Module><Tinted color="var(--glyph-orange)"><Tray {...tray} items={['weather']} /></Tinted></Module>
-        <Module>
-          <Tinted color="var(--glyph-sky)"><Tray {...tray} items={['wifi']} /></Tinted>
-          <Tinted color="var(--glyph-purple)"><Tray {...tray} items={['volume']} /></Tinted>
-          <Tinted color="var(--glyph-green)"><Tray {...tray} items={['battery']} /></Tinted>
-        </Module>
-        <Module>
-          <Tinted color="var(--glyph-yellow)"><Tray {...tray} items={['notif']} /></Tinted>
-          <Tinted color="var(--glyph-blue)"><Tray {...tray} items={['clock']} /></Tinted>
-        </Module>
+      {/* Tray glyphs take the theme's green; their text stays in the bar colour */}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 6, '--bar-icon': 'var(--color-blue)' }}>
+        <Module><Tray {...tray} items={['weather']} /></Module>
+        <Module><Tray {...tray} items={['wifi', 'volume', 'battery']} /></Module>
+        <Module><Tray {...tray} items={['notif', 'clock']} /></Module>
       </div>
     </header>
   )

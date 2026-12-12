@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion'
 import { useWindowStore } from '../store/windowStore'
 import Window from './Window'
 import StartMenu from './StartMenu'
+import Launcher from './shell/Launcher'
 import { desktopFiles } from '../data/desktopFiles'
 import FileIcon from './FileIcon'
 import { useSystemStore } from '../store/systemStore'
@@ -48,6 +49,8 @@ export default function Desktop() {
   const { addNotification, lock, logout, shutdown, restart } = useSystemStore()
 
   const [menuOpen, setMenuOpen] = useState(false)
+  // Cancelling (Escape) puts focus back on the button that opened the menu
+  const closeMenu = (returnFocus?: boolean) => { setMenuOpen(false); if (returnFocus) startBtnRef.current?.focus() }
   const [activeTray, setActiveTray] = useState<TrayPanel | null>(null)
   const toggleTray = (key: TrayPanel) =>
     setActiveTray(a => a === key ? null : key)
@@ -183,10 +186,12 @@ export default function Desktop() {
           <Window key={id} id={id} windowData={windowData} />
         )}
 
-        {/* Start Menu */}
+        {/* Guest's start menu, or Dean's rofi-style launcher */}
         {menuOpen && (
           <div ref={menuRef} onClick={e => e.stopPropagation()}>
-            <StartMenu onClose={returnFocus => { setMenuOpen(false); if (returnFocus) startBtnRef.current?.focus() }} />
+            {profile === 'dean'
+              ? <Launcher onClose={closeMenu} />
+              : <StartMenu onClose={closeMenu} />}
           </div>
         )}
 

@@ -95,7 +95,7 @@ export function VolumeWidget({ open, onToggle }: { open: boolean; onToggle: () =
           '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <VolumeIcon volume={volume} muted={isMuted} color="var(--bar-fg)" />
+        <VolumeIcon volume={volume} muted={isMuted} color="var(--bar-icon, var(--bar-fg))" />
       </button>
       <AnimatePresence>
         {open && <VolumePopover />}

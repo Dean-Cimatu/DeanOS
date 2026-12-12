@@ -2,37 +2,11 @@ import { useState, useMemo, useRef, useEffect } from 'react'
 import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
 import { Icon } from './os/Icon'
-import { HOME_URL, GITHUB_URL } from '../config'
-import { APP_REGISTRY, type AppCategory } from '../data/appRegistry'
-import { desktopFiles, type DesktopFile } from '../data/desktopFiles'
+import { GITHUB_URL } from '../config'
+import { ALL_APPS, FILE_ENTRIES, type AppEntry } from '../data/menuEntries'
+import { type DesktopFile } from '../data/desktopFiles'
 import { openApp, openDesktopFile } from '../lib/launch'
 import { useUserName } from '../hooks/useProfile'
-
-// ── App catalogue ─────────────────────────────────────────────────────────
-
-interface AppEntry {
-  id: string
-  name: string
-  iconId: string
-  /** Registry id of the app that opens this entry */
-  appId: string
-  category: AppCategory
-  description: string
-  initialPage?: string
-}
-
-// Every listed app from the registry, plus two portfolio shortcuts that
-// open the Browser at a page
-const ALL_APPS: AppEntry[] = [
-  ...APP_REGISTRY.filter(a => !a.hidden).map(a => ({
-    id: a.id, name: a.name, iconId: a.iconId, appId: a.id, category: a.category, description: a.description,
-  })),
-  { id: 'about',    name: 'About me', iconId: 'about',    appId: 'browser', category: 'portfolio', description: 'Dean\'s personal site', initialPage: HOME_URL },
-  { id: 'projects', name: 'Projects', iconId: 'projects', appId: 'browser', category: 'portfolio', description: 'Dean\'s code on GitHub', initialPage: GITHUB_URL },
-]
-
-// Desktop files show up in search too
-const FILE_ENTRIES = desktopFiles.filter(f => f.type === 'file')
 
 const FAVOURITES = ['browser', 'terminal', 'files', 'music']
 

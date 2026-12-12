@@ -46,19 +46,26 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
 - **Merged as PR #8** (`redesign/login-flush`): login previews each
   user's look on hover with a top-down pour (View Transitions), and the
   hovered user is highlighted.
-- **On `redesign/nerd-glyphs` (local, not pushed), 2026-12-12:** Dean
+- **Merged as PR #9** (`redesign/nerd-glyphs`, 2026-12-12): Dean
   picked Nerd Font glyphs for his profile (os/nerdGlyphs.ts, font in
   src/assets/fonts). Then Phase 6: one welcome notification, facts
   (résumé, bio, projects, DeanOS.md, neofetch), copy pass, and an
   accessibility pass (axe-core: 0 violations on 16 screens per
-  profile, nothing unreachable by Tab). Waiting for Dean's review.
-- **Open questions for Dean:** which email is real (terminal says
-  dean@, Mail app hello@, résumé his Gmail); whether the old freelance
-  and intern jobs were real (removed, not in the facts); his current
-  skills list; the accent colour (black and gold); deleting the unused
-  copies in src/assets/documents and the `experiment/icons` stash.
-- **Next:** after Dean's review, Phase 7 fun features (a rofi-style
-  launcher first, if the start menu still feels templated). Photos "Set
+  profile, nothing unreachable by Tab).
+- **On `redesign/green-launcher` (local, not pushed):** login hover
+  bug fixed (a pour hid the pointer landing on the other user), one
+  email everywhere (deancimatu@gmail.com), green accent (bright_aqua),
+  a grass block launcher button, and Phase 7's first feature: a
+  rofi-style launcher on Dean's profile (shell/Launcher.tsx). Waiting
+  for Dean's review.
+- **Experience:** résumé, bio, skills and projects come from Dean's CV
+  (~/Downloads/Dean_CV.pdf, Nov 2026), committed on
+  redesign/green-launcher. The freelance and intern jobs from commits
+  80880e8 and c5264d5 (April 2026) were never real; never bring them back.
+- **Open questions for Dean:** deleting the unused copies in
+  src/assets/documents and the `experiment/icons` stash.
+- **Next in Phase 7:** workspaces on Dean's bar, then the fake package
+  manager (`pacman -S snake`). Photos "Set
   as wallpaper" once his photos exist.
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).

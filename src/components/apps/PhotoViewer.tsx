@@ -37,7 +37,7 @@ const PHOTOS: Photo[] = [
   {
     id: 'carhire',
     title: 'Car Hire System Launch',
-    subtitle: 'Shipped the car hire platform: C#, ASP.NET, Azure',
+    subtitle: 'Shipped the car hire platform: C#, Stripe, Claude',
     date: 'Apr 2026',
     gradient: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-raised) 50%, var(--color-raised) 100%)',
     tags: ['Full-stack', 'Solo', 'Live'],
