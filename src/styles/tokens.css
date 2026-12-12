@@ -4,6 +4,13 @@
  * hard-code a value. See docs/BRIEF.md for what each token is for.
  */
 
+/* Dean's icon font: only the glyphs in components/os/nerdGlyphs.ts */
+@font-face {
+  font-family: 'Symbols Nerd Font Mono';
+  src: url('../assets/fonts/symbols-nerd-font-mono.woff2') format('woff2');
+  font-display: block;
+}
+
 /* The neutral base: boot and the user-select screen use it */
 :root {
   /* Surfaces: depth comes from stepping bg -> surface -> raised */
@@ -122,6 +129,7 @@
   --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --font-display: var(--font-chrome);
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-glyph: 'Symbols Nerd Font Mono';
 
   /* One type scale. Nothing smaller than 11px */
   --text-xs: 11px;

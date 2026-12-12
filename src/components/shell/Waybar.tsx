@@ -1,7 +1,8 @@
 import type { ReactNode, Ref } from 'react'
 import { useWindowStore } from '../../store/windowStore'
 import { appForWindow } from '../../data/appRegistry'
-import { GlyphIcon } from '../os/Icon'
+import { GlyphIcon, NerdGlyph } from '../os/Icon'
+import { NERD_GLYPHS } from '../os/nerdGlyphs'
 import { Tray, type TrayProps } from './TrayModules'
 
 /**
@@ -55,15 +56,18 @@ export function Waybar({ menuOpen, onMenu, menuRef, ...tray }: TrayProps & {
             type="button"
             aria-label="Start menu"
             aria-expanded={menuOpen}
+            title="deanos"
             onMouseDown={e => e.stopPropagation()}
             onClick={onMenu}
             className="btn-reset hv-bg"
             style={{
               '--bg': menuOpen ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)',
-              color: 'var(--color-blue)', padding: '2px 8px', borderRadius: 'var(--radius-control)', fontWeight: 700,
+              color: 'var(--color-blue)', padding: '2px 8px', borderRadius: 'var(--radius-control)',
+              display: 'flex', alignItems: 'center',
             }}
           >
-            deanos
+            {/* The launcher is Tux, like a waybar custom/launcher module */}
+            <NerdGlyph codepoint={NERD_GLYPHS.tux} size={16} />
           </button>
         </Module>
         {list.length > 0 && (
