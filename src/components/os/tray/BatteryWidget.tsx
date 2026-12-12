@@ -47,7 +47,7 @@ function BatteryPopover({ level }: { level: number }) {
       <div style={{ height: '8px', borderRadius: 'var(--radius-control)', backgroundColor: 'var(--color-bg)', overflow: 'hidden', marginBottom: '10px' }}>
         <div style={{ height: '100%', width: `${level}%`, borderRadius: 'var(--radius-control)', backgroundColor: color, transition: 'width var(--duration-base) ease' }} />
       </div>
-      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', marginBottom: '4px' }}>{level}% — Plugged in</div>
+      <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-sm)', marginBottom: '4px' }}>{level}%, plugged in</div>
       <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)' }}>About 6 hours remaining</div>
     </motion.div>
   )

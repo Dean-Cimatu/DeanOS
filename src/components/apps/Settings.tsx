@@ -311,10 +311,10 @@ export default function Settings() {
                 Tech stack
               </div>
               {[
-                { category: 'Runtime',    color: 'var(--color-blue)', items: ['React 18.3', 'TypeScript 5.4', 'Vite 5'] },
-                { category: 'State',      color: 'var(--color-blue)', items: ['Zustand 4 (window, system, settings stores)'] },
-                { category: 'Animation',  color: 'var(--color-green)', items: ['Framer Motion 11 (spring physics, AnimatePresence)'] },
-                { category: 'Styling',    color: 'var(--color-yellow)', items: ['CSS custom properties (src/styles/tokens.css)', 'Atkinson Hyperlegible Next, Pixelify Sans, JetBrains Mono'] },
+                { category: 'Runtime',    color: 'var(--color-blue)', items: ['React 18', 'TypeScript 5.9', 'Vite 8'] },
+                { category: 'State',      color: 'var(--color-blue)', items: ['Zustand 5 (window, system, settings stores)'] },
+                { category: 'Animation',  color: 'var(--color-green)', items: ['Framer Motion 12 (spring physics, AnimatePresence)'] },
+                { category: 'Styling',    color: 'var(--color-yellow)', items: ['CSS custom properties (src/styles/tokens.css)', 'Atkinson Hyperlegible Next, JetBrains Mono, Symbols Nerd Font'] },
                 { category: 'APIs',       color: 'var(--color-red)', items: ['Open-Meteo (weather, no key required)', 'Web Audio API (sounds)'] },
               ].map(({ category, color, items }, i, arr) => (
                 <div key={category} style={{

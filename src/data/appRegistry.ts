@@ -29,7 +29,7 @@ export const APP_REGISTRY: AppDefinition[] = [
   { id: 'browser',       name: 'Browser',        iconId: 'browser',       category: 'internet',    description: 'Browse the web',              size: { width: 960, height: 620 } },
   { id: 'terminal',      name: 'Terminal',       iconId: 'terminal',      category: 'system',      description: 'Command line',                size: { width: 800, height: 500 } },
   { id: 'files',         name: 'Files',          iconId: 'files',         category: 'system',      description: 'Browse the filesystem',       size: { width: 860, height: 540 } },
-  { id: 'settings',      name: 'Settings',       iconId: 'settings',      category: 'system',      description: 'Wallpaper, accent and more',  size: { width: 760, height: 520 }, singleton: true },
+  { id: 'settings',      name: 'Settings',       iconId: 'settings',      category: 'system',      description: 'Wallpaper, text size and more', size: { width: 760, height: 520 }, singleton: true },
   { id: 'music',         name: 'Music',          iconId: 'music',         category: 'media',       description: 'Spotify playlist',            size: { width: 400, height: 600 }, singleton: true },
   { id: 'photos',        name: 'Photos',         iconId: 'photos',        category: 'media',       description: 'Photo gallery',               size: { width: 760, height: 520 }, singleton: true },
   { id: 'gamelibrary',   name: 'Games',          iconId: 'games',         category: 'games',       description: 'All the games in DeanOS',     size: { width: 600, height: 440 }, singleton: true, aliases: ['games', 'game library'] },

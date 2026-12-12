@@ -40,16 +40,16 @@ const POST_LINES: PostEntry[] = [
   { text: '', gap: 42 },
   // ── PCI bus scan ─────────────────────────────────────────────────────────
   { text: 'Scanning PCI Express bus...', gap: 63 },
-  { text: '  [00:00.0] Host Bridge      — Intel 12th Gen Memory Controller  [OK]', gap: 42 },
-  { text: '  [00:02.0] VGA Controller   — NVIDIA RTX Projects 4070 [16 GB VRAM]  [OK]', gap: 42 },
-  { text: '  [00:08.0] Co-Processor     — Creativity Engine v3.1  [OK]', gap: 42 },
-  { text: '  [00:1f.2] SATA Controller  — Creative Drive AHCI  [OK]', gap: 42 },
-  { text: '  [00:1f.6] Network          — Portfolio Network Interface  [OK]', gap: 42 },
-  { text: '  [01:00.0] NVMe Controller  — SAMSUNG DeanOS SSD 256 GB  [OK]', gap: 42 },
+  { text: '  [00:00.0] Host Bridge      : Intel 12th Gen Memory Controller  [OK]', gap: 42 },
+  { text: '  [00:02.0] VGA Controller   : NVIDIA RTX Projects 4070 [16 GB VRAM]  [OK]', gap: 42 },
+  { text: '  [00:08.0] Co-Processor     : Creativity Engine v3.1  [OK]', gap: 42 },
+  { text: '  [00:1f.2] SATA Controller  : Creative Drive AHCI  [OK]', gap: 42 },
+  { text: '  [00:1f.6] Network          : Portfolio Network Interface  [OK]', gap: 42 },
+  { text: '  [01:00.0] NVMe Controller  : SAMSUNG DeanOS SSD 256 GB  [OK]', gap: 42 },
   { text: '', gap: 42 },
   // ── Storage ──────────────────────────────────────────────────────────────
   { text: 'SATA: Enabling AHCI native mode ... [OK]', gap: 95 },
-  { text: 'NVMe: SAMSUNG DeanOS 256 GB — SMART status ... [OK]', gap: 105 },
+  { text: 'NVMe: SAMSUNG DeanOS 256 GB, SMART status ... [OK]', gap: 105 },
   { text: 'Filesystem: Checking integrity ... PASS', gap: 147 },
   { text: '', gap: 42 },
   // ── Kernel ───────────────────────────────────────────────────────────────
@@ -75,7 +75,7 @@ const POST_LINES: PostEntry[] = [
   { text: '  [OK] Started: window-compositor.service', gap: 42 },
   { text: '  [OK] Reached target: Graphical Interface', gap: 53 },
   { text: '', gap: 42 },
-  { text: 'DeanOS v2.1.0 — Kernel 6.1.0-deanos — All systems nominal.', gap: 105 },
+  { text: 'DeanOS v2.1.0, kernel 6.1.0-deanos. All systems nominal.', gap: 105 },
 ]
 
 // ── Status token colouring ────────────────────────────────────────────────────
