@@ -52,21 +52,23 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   (résumé, bio, projects, DeanOS.md, neofetch), copy pass, and an
   accessibility pass (axe-core: 0 violations on 16 screens per
   profile, nothing unreachable by Tab).
-- **On `redesign/green-launcher` (local, not pushed):** login hover
-  bug fixed (a pour hid the pointer landing on the other user), one
-  email everywhere (deancimatu@gmail.com), green accent (bright_aqua),
-  a grass block launcher button, and Phase 7's first feature: a
-  rofi-style launcher on Dean's profile (shell/Launcher.tsx). Waiting
-  for Dean's review.
+- **Merged as PR #10** (`redesign/green-launcher`): login hover bug
+  fixed, one email everywhere (deancimatu@gmail.com), green accent
+  (bright_aqua), grass block launcher button, green bar icons, a
+  rofi-style launcher on Dean's profile (shell/Launcher.tsx) and the
+  résumé rebuilt from Dean's CV.
+- **On `redesign/workspaces` (local, not pushed):** four workspaces on
+  Dean's bar (Alt+1-4, Alt+Shift+1-4 to move a window), state in
+  windowStore (activeWorkspace, WindowState.workspace). Waiting for
+  Dean's review.
 - **Experience:** résumé, bio, skills and projects come from Dean's CV
   (~/Downloads/Dean_CV.pdf, Nov 2026), committed on
-  redesign/green-launcher. The freelance and intern jobs from commits
+  PR #10. The freelance and intern jobs from commits
   80880e8 and c5264d5 (April 2026) were never real; never bring them back.
 - **Open questions for Dean:** deleting the unused copies in
   src/assets/documents and the `experiment/icons` stash.
-- **Next in Phase 7:** workspaces on Dean's bar, then the fake package
-  manager (`pacman -S snake`). Photos "Set
-  as wallpaper" once his photos exist.
+- **Next in Phase 7:** the fake package manager (`pacman -S snake`),
+  then a dotfiles window. Photos "Set as wallpaper" once his photos exist.
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).
 - **Preview:** `npx vite --host` gives http://localhost:5173 (phones are
