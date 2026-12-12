@@ -11,7 +11,8 @@ export const BOOKMARKS: { label: string; url: string }[] = [
   { label: 'Start', url: 'deanos://start' },
   { label: 'Dean Cimatu', url: HOME_URL },
   { label: 'GitHub', url: GITHUB_URL },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dean-cimatu' },
+  { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Main_Page' },
+  { label: 'Hacker News', url: 'https://news.ycombinator.com' },
 ]
 
 /** The Browser's home: DeanOS's own startpage, drawn by the app */
@@ -28,8 +29,6 @@ export const FRAMEABLE_HOSTS = ['deancimatu.com', 'example.com']
 export const START_LINKS: { label: string; url: string; note: string }[] = [
   { label: 'Dean Cimatu', url: HOME_URL, note: 'deancimatu.com' },
   { label: 'GitHub', url: GITHUB_URL, note: 'github.com/Dean-Cimatu' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dean-cimatu', note: 'linkedin.com/in/dean-cimatu' },
   { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Main_Page', note: 'en.wikipedia.org' },
   { label: 'Hacker News', url: 'https://news.ycombinator.com', note: 'news.ycombinator.com' },
-  { label: 'MDN', url: 'https://developer.mozilla.org', note: 'developer.mozilla.org' },
 ]

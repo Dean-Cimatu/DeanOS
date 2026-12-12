@@ -69,9 +69,9 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   (~/Downloads/Dean_CV.pdf, Nov 2026), committed on
   PR #10. The freelance and intern jobs from commits
   80880e8 and c5264d5 (April 2026) were never real; never bring them back.
-- **Next:** Browser step 4, snapshots of blocked pages (LinkedIn).
-  Then Phase 7 ideas are optional (dotfiles window, Konami code,
-  achievements). Photos "Set as wallpaper" once his photos exist.
+- **Next:** the spec is done apart from items waiting on Dean (photos,
+  game exports). Phase 7 ideas are optional (dotfiles window, Konami
+  code, achievements, startup chime).
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).
 - **Preview:** `npx vite --host` gives http://localhost:5173 (phones are
