@@ -1,6 +1,5 @@
 import { useState, useCallback } from 'react'
 import type { DesktopFile } from '../data/desktopFiles'
-import { useSystemStore } from '../store/systemStore'
 import { AppIcon } from './os/AppIcon'
 import { ContextMenu } from './os/ContextMenu'
 import { openDesktopFile } from '../lib/launch'
@@ -13,7 +12,6 @@ interface Props {
 
 
 export default function FileIcon({ file }: Props) {
-  const addNotification = useSystemStore(s => s.addNotification)
   const [ctx, setCtx] = useState<{ x: number; y: number } | null>(null)
   const [selected, setSelected] = useState(false)
   const riced = useProfile() === 'dean'
@@ -26,11 +24,6 @@ export default function FileIcon({ file }: Props) {
     setSelected(true)
     setCtx({ x: e.clientX, y: e.clientY })
   }
-
-  const fileType =
-    file.iconId === 'folder' ? 'Folder' :
-    file.iconId === 'resume' || file.iconId === 'document' ? 'Document' :
-    'Application'
 
   return (
     <>
@@ -75,30 +68,9 @@ export default function FileIcon({ file }: Props) {
           position={ctx}
           onClose={() => { setCtx(null); setSelected(false) }}
           items={[
+            // Rename, delete and properties used to pop up "not available"
+            // notifications; a menu only lists what works
             { label: 'Open', icon: 'play', onClick: handleOpen },
-            { divider: true },
-            {
-              label: 'Rename', icon: 'pencil',
-              onClick: () => addNotification({
-                type: 'warning', title: 'Rename',
-                message: 'Rename is not available in this version.',
-              }),
-            },
-            {
-              label: 'Properties', icon: 'info',
-              onClick: () => addNotification({
-                type: 'info', title: file.name,
-                message: `Type: ${fileType}`,
-              }),
-            },
-            { divider: true },
-            {
-              label: 'Delete', icon: 'trash', danger: true,
-              onClick: () => addNotification({
-                type: 'warning', title: 'Delete',
-                message: 'Delete is not available in this version.',
-              }),
-            },
           ]}
         />
       )}

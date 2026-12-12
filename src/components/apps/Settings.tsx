@@ -147,7 +147,7 @@ export default function Settings() {
                   return (
                     <button
                       key={id}
-                      onClick={() => { setFontSize(id); notify('info', 'Font size updated', `Size set to ${label}.`) }}
+                      onClick={() => setFontSize(id)}
                       style={{
                         padding: '7px 20px', border: `1px solid ${active ? 'var(--color-blue)' : 'var(--color-muted)'}`,
                         background: active ? `color-mix(in srgb, var(--color-blue) 12%, transparent)` : 'var(--color-surface)',
@@ -180,7 +180,7 @@ export default function Settings() {
                 {WALLPAPER_OPTIONS.map(w => (
                   <button type="button" className="btn-reset" aria-pressed={wallpaper === w.id}
                     key={w.id}
-                    onClick={() => { setWallpaper(w.id); notify('success', 'Wallpaper changed', `Now using ${w.label}.`) }}
+                    onClick={() => setWallpaper(w.id)}
                     style={{
                       cursor: 'pointer', borderRadius: 'var(--radius-window)', overflow: 'hidden',
                       border: wallpaper === w.id ? '2px solid var(--color-blue)' : '2px solid var(--color-raised)',

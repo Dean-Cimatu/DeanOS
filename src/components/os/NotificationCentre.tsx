@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useClickOutside } from '../../hooks/useClickOutside'
 import { useSystemStore } from '../../store/systemStore'
@@ -15,6 +15,12 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
   const notifications = useSystemStore(s => s.notifications)
   const dismissNotification = useSystemStore(s => s.dismissNotification)
   const clearNotifications = useSystemStore(s => s.clearNotifications)
+  const markAllRead = useSystemStore(s => s.markAllRead)
+  const dnd = useSystemStore(s => s.dnd)
+  const setDnd = useSystemStore(s => s.setDnd)
+
+  // Opening the list counts as reading it, which clears the bell's badge
+  useEffect(() => { markAllRead() }, [markAllRead, notifications.length])
 
   return (
     <motion.div
@@ -23,6 +29,9 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
       animate={{ x: 0 }}
       exit={{ x: 320 }}
       transition={{ duration: 0.25, ease: 'easeInOut' }}
+      // The desktop closes tray panels on mouse-down; stop it here, or every
+      // button in the panel (Clear all, dismiss) closed it before the click
+      onMouseDown={e => e.stopPropagation()}
       onClick={e => e.stopPropagation()}
       style={{
         position: 'absolute', right: 0, top: 0, height: '100%', width: '320px',
@@ -71,7 +80,8 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
               <div style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)', fontWeight: 600 }}>{n.title}</div>
               <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', marginTop: '2px' }}>{n.message}</div>
               <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-xs)', marginTop: '4px' }}>
-                {n.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                {/* 24-hour, like the clock on both profiles */}
+                {n.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
               </div>
             </div>
             <button type="button" aria-label={`Dismiss ${n.title}`} className="btn-reset hv-fg"
@@ -86,6 +96,33 @@ export function NotificationCentre({ onClose }: NotificationCentreProps) {
             </button>
           </div>
         ))}
+      </div>
+
+      {/* Do not disturb, as in GNOME and swaync: notifications still arrive here but don't pop up */}
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '12px 16px', borderTop: '1px solid var(--color-raised)', flexShrink: 0,
+      }}>
+        <span id="dnd-label" style={{ color: 'var(--color-text)', fontSize: 'var(--text-base)' }}>Do not disturb</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={dnd}
+          aria-labelledby="dnd-label"
+          onClick={() => setDnd(!dnd)}
+          className="btn-reset"
+          style={{
+            width: 40, height: 22, borderRadius: 11, position: 'relative', flexShrink: 0,
+            background: dnd ? 'var(--color-blue)' : 'var(--color-raised)',
+            transition: 'background-color var(--duration-fast)',
+          }}
+        >
+          <span aria-hidden style={{
+            position: 'absolute', top: 3, left: dnd ? 21 : 3, width: 16, height: 16, borderRadius: '50%',
+            background: dnd ? 'var(--color-on-accent)' : 'var(--color-text)',
+            transition: 'left var(--duration-fast)',
+          }} />
+        </button>
       </div>
     </motion.div>
   )

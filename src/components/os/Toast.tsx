@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { statusColor } from '../../styles/color'
 import { Icon } from './Icon'
@@ -14,8 +14,13 @@ interface ToastProps {
 export default function Toast({ type, title, message, onDismiss }: ToastProps) {
   const accent = statusColor(type)
 
+  // The pop-up leaves after 7 seconds; the notification stays in the list.
+  // The latest onDismiss is kept in a ref, so a re-render (another
+  // notification arriving) doesn't restart the timer.
+  const dismiss = useRef(onDismiss)
+  useEffect(() => { dismiss.current = onDismiss })
   useEffect(() => {
-    const t = setTimeout(onDismiss, 7000)
+    const t = setTimeout(() => dismiss.current(), 7000)
     return () => clearTimeout(t)
   }, [])
 
@@ -46,7 +51,7 @@ export default function Toast({ type, title, message, onDismiss }: ToastProps) {
       </div>
 
       {/* Dismiss button */}
-      <button type="button" aria-label="Dismiss" className="btn-reset hv-fg"
+      <button type="button" aria-label="Close" title="Close (stays in the notification list)" className="btn-reset hv-fg"
         onClick={onDismiss}
         style={{
           '--fg': 'var(--color-muted)', '--fg-hover': 'var(--color-text)',
