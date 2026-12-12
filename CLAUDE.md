@@ -57,18 +57,19 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   (bright_aqua), grass block launcher button, green bar icons, a
   rofi-style launcher on Dean's profile (shell/Launcher.tsx) and the
   résumé rebuilt from Dean's CV.
-- **On `redesign/workspaces` (local, not pushed):** four workspaces on
-  Dean's bar (Alt+1-4, Alt+Shift+1-4 to move a window), state in
-  windowStore (activeWorkspace, WindowState.workspace). Waiting for
-  Dean's review.
+- **Merged as PR #11** (`redesign/workspaces`): four workspaces on
+  Dean's bar (Alt+1-4, Alt+Shift+1-4 to move a window).
+- **On `redesign/pacman` (local, not pushed):** a pretend pacman in the
+  terminal (terminal/packages.ts) with snake (terminal/programs/snake.ts)
+  and cowsay to install. Waiting for Dean's review.
 - **Experience:** résumé, bio, skills and projects come from Dean's CV
   (~/Downloads/Dean_CV.pdf, Nov 2026), committed on
   PR #10. The freelance and intern jobs from commits
   80880e8 and c5264d5 (April 2026) were never real; never bring them back.
 - **Open questions for Dean:** deleting the unused copies in
   src/assets/documents and the `experiment/icons` stash.
-- **Next in Phase 7:** the fake package manager (`pacman -S snake`),
-  then a dotfiles window. Photos "Set as wallpaper" once his photos exist.
+- **Next in Phase 7:** a dotfiles window, then the Konami code and
+  achievements. Photos "Set as wallpaper" once his photos exist.
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).
 - **Preview:** `npx vite --host` gives http://localhost:5173 (phones are

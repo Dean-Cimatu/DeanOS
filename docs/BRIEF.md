@@ -258,9 +258,9 @@ Never fake a login page or form: on a real domain that looks like
 phishing.
 
 ### Phase 7: fun features (one at a time, after the barebones)
-Done: a rofi-style launcher and workspaces on Dean's profile (2026-12-12).
-Ideas, each shipped on its own: a fake
-package manager (`pacman -S snake` installs a game), neofetch with a
+Done: a rofi-style launcher and workspaces on Dean's profile, and a
+pretend pacman with snake and cowsay (2026-12-12).
+Ideas, each shipped on its own: neofetch with a
 DeanOS logo, a dotfiles window, a tiling-mode toggle, achievements, the
 Konami code, gamepad support, a startup chime, playful notifications,
 small games.

@@ -4,6 +4,10 @@ import { openApp } from '../lib/launch'
 import { ProgramCanvas, type Program } from './terminal/ProgramCanvas'
 import { matrix } from './terminal/programs/matrix'
 import { pipes } from './terminal/programs/pipes'
+import { snake } from './terminal/programs/snake'
+import {
+  pacman, cowsay, progressLine, commandInstalled, installedCommands, installedCount, PACKAGES, type Step,
+} from './terminal/packages'
 import { currentUserName } from '../hooks/useProfile'
 import { FILE_CONTENTS } from '../data/fileContents'
 
@@ -72,6 +76,7 @@ const neofetchLines = (): Line[] => [
   [s('  ─────────────────────────', DIM)],
   [s('  OS:     ', CYAN), s('DeanOS Linux x86_64')],
   [s('  Kernel: ', CYAN), s('6.1.0-deanos')],
+  [s('  Pkgs:   ', CYAN), s(`${installedCount()} (pacman)`)],
   [s('  CPU:    ', CYAN), s('DCPU @ 4.20 GHz (8C/16T)')],
   [s('  RAM:    ', CYAN), s('16384 MB DDR5-6000')],
   [s('  Shell:  ', CYAN), s('deanos-terminal')],
@@ -166,11 +171,14 @@ const PS_LINES: Line[] = [
 
 // ── Command list ───────────────────────────────────────────────────────────
 
-const ALL_CMDS = [
+const BASE_CMDS = [
   'help','clear','whoami','date','pwd','ls','cd','echo',
   'neofetch','history','cat','open','projects','skills','contact',
-  'uname','uptime','ps','sudo','man','matrix','pipes','coffee',
+  'uname','uptime','ps','sudo','pacman','man','coffee',
 ]
+
+/** Built-in commands plus whatever installed packages add (pacman -S) */
+const allCmds = () => [...BASE_CMDS, ...installedCommands()]
 
 function getCmdDesc(cmd: string): string {
   const m: Record<string, string> = {
@@ -194,8 +202,11 @@ function getCmdDesc(cmd: string): string {
     sudo:     'superuser command',
     man:      'show command manual',
     history:  'command history',
-    matrix:   'digital rain, like cmatrix  (any key stops it)',
+    pacman:   'package manager  (try: sudo pacman -S snake)',
+    cmatrix:  'digital rain  (any key stops it)',
     pipes:    'growing pipes, like pipes.sh  (any key stops it)',
+    snake:    'play snake  (arrow keys or hjkl, q quits)',
+    cowsay:   'a cow says something, e.g. cowsay hello',
     coffee:   'make coffee',
   }
   return m[cmd] ?? ''
@@ -208,13 +219,16 @@ function processCmd(
   args: string[],
   dir: Dir,
   historyList: string[],
-): { output: Line[]; newDir?: Dir; action?: string } {
+): { output: Line[]; newDir?: Dir; action?: string; script?: Step[] } {
+  // Commands that come from packages only work once they're installed
+  if (PACKAGES.some(p => p.commands.includes(cmd)) && !commandInstalled(cmd)) return { output: notFound(cmd) }
+
   switch (cmd) {
     case 'help':
       return { output: [
         col('Available commands:', CYAN),
         EMPTY,
-        ...ALL_CMDS.map(c => [s(`  ${c.padEnd(10)}`, CYAN), s(getCmdDesc(c))]),
+        ...allCmds().map(c => [s(`  ${c.padEnd(10)}`, CYAN), s(getCmdDesc(c))]),
         EMPTY,
       ]}
 
@@ -278,6 +292,7 @@ function processCmd(
         : { output: [err('usage: ps aux')] }
 
     case 'sudo':
+      if (args[0] === 'pacman') return { output: [], script: pacman(args.slice(1), true) }
       return { output: [
         col(`${currentUserName()} is not in the sudoers file.`, RED),
         col('This incident will be reported.', DIM),
@@ -286,7 +301,7 @@ function processCmd(
     case 'man': {
       const c = args[0]
       if (!c) return { output: [err('What manual page do you want?')] }
-      if (!ALL_CMDS.includes(c)) return { output: [err(`No manual entry for ${c}`)] }
+      if (!allCmds().includes(c)) return { output: [err(`No manual entry for ${c}`)] }
       return { output: [
         [s('NAME', YELLOW)],
         [s(`  ${c}`, CYAN), s(` - ${getCmdDesc(c)}`)],
@@ -313,6 +328,15 @@ function processCmd(
     case 'matrix':
       return { output: [col('Wake up, Neo...', GREEN), dim('Press any key to stop.')], action: 'program:matrix' }
 
+    case 'pacman':
+      return { output: [], script: pacman(args, false) }
+
+    case 'snake':
+      return { output: [], action: 'program:snake' }
+
+    case 'cowsay':
+      return { output: cowsay(args.join(' ')).map(plain) }
+
     case 'coffee':
       return { output: COFFEE_LINES }
 
@@ -323,15 +347,39 @@ function processCmd(
       return { output: [], action: 'clear' }
 
     default:
-      return { output: [
-        err(`${cmd}: command not found`),
-        [s("Type 'help' for available commands.", DIM)],
-      ]}
+      return { output: notFound(cmd) }
   }
 }
 
-// Full-screen programs the terminal can run
-const PROGRAMS: Record<string, Program> = { matrix, pipes }
+/**
+ * "command not found". For a command a package provides, also say which
+ * package, the way Arch's command-not-found hook (pkgfile) does.
+ */
+function notFound(cmd: string): Line[] {
+  const pkg = PACKAGES.find(p => p.commands.includes(cmd))
+  if (!pkg) return [err(`${cmd}: command not found`), [s("Type 'help' for available commands.", DIM)]]
+  return [
+    plain(`${cmd} may be found in the following packages:`),
+    [s(`  ${pkg.repo}/${pkg.name} ${pkg.version}`, CYAN), s(`    /usr/bin/${cmd}`, DIM)],
+    [s(`Install it with: sudo pacman -S ${pkg.name}`, DIM)],
+  ]
+}
+
+/** One line of pacman output, coloured the way pacman colours it */
+function stepLine(text: string): Line {
+  for (const [prefix, c] of [['error:', RED], ['warning:', YELLOW], ['::', CYAN], ['==>', GREEN]] as const) {
+    if (text.startsWith(prefix)) return [s(prefix, c), s(text.slice(prefix.length))]
+  }
+  return plain(text)
+}
+
+// Full-screen programs the terminal can run. Games read keys; the
+// screensavers stop on any key.
+const PROGRAMS: Record<string, { program: Program; interactive?: boolean; label?: string }> = {
+  matrix: { program: matrix },
+  pipes: { program: pipes },
+  snake: { program: snake, interactive: true, label: 'Snake. Arrow keys or h, j, k, l move, p pauses, q quits.' },
+}
 
 // ── Tab completion ─────────────────────────────────────────────────────────
 
@@ -339,7 +387,7 @@ function tabComplete(input: string, dir: Dir): string {
   const parts = input.split(' ')
   if (parts.length === 1) {
     const prefix = parts[0]
-    const matches = ALL_CMDS.filter(c => c.startsWith(prefix))
+    const matches = allCmds().filter(c => c.startsWith(prefix))
     return matches.length === 1 ? matches[0] : input
   }
   const cmd = parts[0]
@@ -347,7 +395,7 @@ function tabComplete(input: string, dir: Dir): string {
   let candidates: string[] = []
   if (cmd === 'cd')          candidates = (FS[dir] ?? []).filter(f => f.endsWith('/'))
   else if (cmd === 'cat')    candidates = (FS[dir] ?? []).filter(f => !f.endsWith('/'))
-  else if (cmd === 'man')    candidates = ALL_CMDS
+  else if (cmd === 'man')    candidates = allCmds()
   else if (cmd === 'open')   candidates = ['browser', 'terminal']
   const match = candidates.find(c => c.startsWith(argPrefix))
   if (match) return [...parts.slice(0, -1), match.replace('/', '')].join(' ')
@@ -375,9 +423,15 @@ export default function Terminal() {
   const [dir, setDir] = useState<Dir>('/home')
   const [historyList, setHistoryList] = useState<string[]>([])
   const [, setHistIdx] = useState(-1)
-  // A full-screen program (matrix, pipes) running over the terminal
-  const [program, setProgram] = useState<Program | null>(null)
+  // A full-screen program (matrix, pipes, snake) running over the terminal
+  const [program, setProgram] = useState<(typeof PROGRAMS)[string] | null>(null)
   const stopProgram = useCallback(() => { setProgram(null); inputRef.current?.focus() }, [])
+  // pacman's output plays out over time; the prompt is gone until it ends
+  const [busy, setBusy] = useState(false)
+  // A [Y/n] question waiting for an answer, and the steps that follow it
+  const [pending, setPending] = useState<{ question: string; rest: Step[] } | null>(null)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const inputRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -390,10 +444,59 @@ export default function Terminal() {
     setLines(prev => [...prev, ...newLines])
   }, [])
 
+  /** Play pacman's steps one after another, with progress bars filling up */
+  const play = useCallback((steps: Step[]) => {
+    const later = (ms: number, f: () => void) => { timers.current.push(window.setTimeout(f, ms)) }
+    setBusy(true)
+    const next = (i: number) => {
+      const step = steps[i]
+      if (!step) { setBusy(false); return }
+      if ('line' in step) {
+        appendLines([stepLine(step.line)])
+        later(step.delay ?? 30, () => next(i + 1))
+      } else if ('progress' in step) {
+        const TICKS = 10
+        appendLines([plain(progressLine(step.progress, 0))])
+        let k = 0
+        const tick = () => {
+          k++
+          setLines(prev => [...prev.slice(0, -1), plain(progressLine(step.progress, k / TICKS))])
+          later(k < TICKS ? step.ms / TICKS : 60, k < TICKS ? tick : () => next(i + 1))
+        }
+        later(step.ms / TICKS, tick)
+      } else if ('confirm' in step) {
+        setPending({ question: step.confirm, rest: steps.slice(i + 1) })
+        setBusy(false)
+      } else {
+        step.run()
+        next(i + 1)
+      }
+    }
+    next(0)
+  }, [appendLines])
+
+  /** Ctrl+C: stop whatever is running and give the prompt back */
+  const interrupt = useCallback(() => {
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+    if (pending) appendLines([[...stepLine(pending.question), s(input + '^C')]])
+    else if (busy) appendLines([plain('^C')])
+    else appendLines([[...promptLine(dir, input), s('^C')]])
+    setPending(null); setBusy(false); setInput('')
+  }, [pending, busy, dir, input, appendLines])
+
   const handleSubmit = useCallback(() => {
     const raw = input.trim()
     setInput('')
     setHistIdx(-1)
+
+    // Answering pacman's [Y/n]: Enter or y goes ahead, anything else stops
+    if (pending) {
+      appendLines([[...stepLine(pending.question), s(raw)]])
+      setPending(null)
+      if (!raw || /^y(es)?$/i.test(raw)) play(pending.rest)
+      return
+    }
 
     if (!raw) {
       appendLines([promptLine(dir, '')])
@@ -412,7 +515,13 @@ export default function Terminal() {
 
     if (result.action?.startsWith('program:')) {
       appendLines([promptLine(dir, raw), ...result.output])
-      setProgram(() => PROGRAMS[result.action!.slice(8)])
+      setProgram(PROGRAMS[result.action.slice(8)])
+      return
+    }
+
+    if (result.script) {
+      appendLines([promptLine(dir, raw)])
+      play(result.script)
       return
     }
 
@@ -438,10 +547,16 @@ export default function Terminal() {
 
     if (result.newDir) setDir(result.newDir)
     appendLines([promptLine(dir, raw), ...result.output])
-  }, [input, dir, historyList, appendLines])
+  }, [input, dir, historyList, appendLines, pending, play])
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+    if (e.ctrlKey && e.key === 'c') {
+      e.preventDefault()
+      interrupt()
+    } else if (busy) {
+      // Output still playing: keys wait, as in a real terminal
+      e.preventDefault()
+    } else if (e.key === 'Enter') {
       handleSubmit()
     } else if (e.key === 'Tab') {
       e.preventDefault()
@@ -462,7 +577,7 @@ export default function Terminal() {
         return next
       })
     }
-  }, [handleSubmit, dir, historyList])
+  }, [handleSubmit, dir, historyList, busy, interrupt])
 
   return (
     <div
@@ -476,21 +591,22 @@ export default function Terminal() {
       {/* Output + input area */}
       <div style={{ flex: 1, overflowY: 'auto', padding: '12px 16px' }}>
         {lines.map((line, i) => (
-          <div key={i} style={{ lineHeight: '1.6', whiteSpace: 'pre' }}>
+          // minHeight keeps blank lines, which have no text to give them height
+          <div key={i} style={{ lineHeight: '1.6', minHeight: '1.6em', whiteSpace: 'pre' }}>
             {line.map((seg, j) => (
               <span key={j} style={{ color: seg.color ?? WHITE }}>{seg.text}</span>
             ))}
           </div>
         ))}
 
-        {/* Active input line */}
-        <div style={{ display: 'flex', alignItems: 'center', lineHeight: '1.6', whiteSpace: 'pre' }}>
-          {promptSegs(dir).map((seg, i) => (
+        {/* Active input line: the prompt, or pacman's question; hidden while output plays */}
+        {!busy && <div style={{ display: 'flex', alignItems: 'center', lineHeight: '1.6', whiteSpace: 'pre' }}>
+          {(pending ? stepLine(pending.question) : promptSegs(dir)).map((seg, i) => (
             <span key={i} style={{ color: seg.color ?? WHITE }}>{seg.text}</span>
           ))}
           <span style={{ color: WHITE }}>{input}</span>
           <span style={{ animation: 'blink 1s step-end infinite', color: GREEN }}>█</span>
-        </div>
+        </div>}
 
         <div ref={bottomRef} />
       </div>
@@ -502,7 +618,7 @@ export default function Terminal() {
         data-shortcuts="allow"
         value={input}
         autoFocus
-        onChange={e => setInput(e.target.value)}
+        onChange={e => { if (!busy) setInput(e.target.value) }}
         onKeyDown={handleKeyDown}
         style={{
           position: 'absolute', opacity: 0, pointerEvents: 'none',
@@ -511,7 +627,7 @@ export default function Terminal() {
       />
 
       {/* Full-screen program, until any key */}
-      {program && <ProgramCanvas program={program} onExit={stopProgram} />}
+      {program && <ProgramCanvas {...program} onExit={stopProgram} />}
 
       <style>{`@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }`}</style>
     </div>
