@@ -9,6 +9,7 @@ interface NotificationBellProps {
 
 export function NotificationBell({ open, onToggle }: NotificationBellProps) {
   const unreadCount = useSystemStore(s => s.unreadCount)
+  const dnd = useSystemStore(s => s.dnd)
   // Pulse the badge when a new notification arrives. Comparing with the
   // previous count during render (not in an effect) avoids an extra render;
   // bumping pulseKey remounts the badge, which replays its CSS animation.
@@ -26,7 +27,7 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
     >
       <button
         type="button"
-        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount > 9 ? '9+' : unreadCount} unread` : 'Notifications'}
+        aria-label={(unreadCount > 0 ? `Notifications, ${unreadCount > 9 ? '9+' : unreadCount} unread` : 'Notifications') + (dnd ? ', do not disturb on' : '')}
         aria-expanded={open}
         onClick={e => { e.stopPropagation(); onToggle() }}
         className="btn-reset hv-bg"
@@ -36,7 +37,8 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
           '--bg': open ? 'var(--bar-hover)' : 'transparent', '--bg-hover': 'var(--bar-hover)', transition: 'background-color var(--duration-fast)',
         }}
       >
-        <span style={{ color: 'var(--bar-icon, var(--bar-fg))', display: 'flex' }}>
+        {/* Dimmed while do not disturb is on */}
+        <span style={{ color: dnd ? 'var(--bar-muted)' : 'var(--bar-icon, var(--bar-fg))', display: 'flex' }}>
           <Icon name="bell" />
         </span>
         {unreadCount > 0 && (

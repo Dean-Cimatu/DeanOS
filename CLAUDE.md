@@ -61,10 +61,13 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   Dean's bar (Alt+1-4, Alt+Shift+1-4 to move a window).
 - **Merged as PR #12** (`redesign/pacman`): a pretend pacman in the
   terminal (terminal/packages.ts) with snake and cowsay to install.
-- **On `redesign/reader-views` (local, not pushed):** Browser reader
-  views for Wikipedia, Hacker News and GitHub (apps/browser/reader),
-  and the unused src/assets/documents copies deleted. Waiting for
-  Dean's review.
+- **Merged as PR #13** (`redesign/reader-views`): Browser reader views
+  for Wikipedia, Hacker News and GitHub; LinkedIn and MDN removed from
+  the Browser; snapshots dropped.
+- **On `redesign/notifications` (local, not pushed):** notifications
+  fixed (pop-ups no longer delete them, the list works with a mouse,
+  mark read on open, do not disturb, no placeholder toasts). Waiting
+  for Dean's review.
 - **Experience:** résumé, bio, skills and projects come from Dean's CV
   (~/Downloads/Dean_CV.pdf, Nov 2026), committed on
   PR #10. The freelance and intern jobs from commits

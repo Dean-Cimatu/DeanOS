@@ -223,14 +223,7 @@ export default function Desktop() {
             position={desktopCtx}
             onClose={() => setDesktopCtx(null)}
             items={[
-              {
-                label: 'Change wallpaper', icon: 'photos',
-                onClick: () => addNotification({ type: 'info', title: 'Wallpaper', message: 'Open Settings to change the wallpaper.' }),
-              },
-              {
-                label: 'Refresh desktop', icon: 'refresh',
-                onClick: () => addNotification({ type: 'success', title: 'Desktop refreshed', message: '' }),
-              },
+              { label: 'Change wallpaper', icon: 'photos', onClick: () => openApp('settings') },
               { label: '', divider: true },
               { label: 'Lock screen', icon: 'lock', onClick: lock },
               { label: '', divider: true },

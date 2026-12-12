@@ -7,6 +7,8 @@ interface Notification {
   message: string
   timestamp: Date
   read: boolean
+  /** Showing as a pop-up. Hiding the pop-up keeps it in the list. */
+  popup: boolean
   appId?: string   // which app this notification belongs to
 }
 
@@ -54,11 +56,17 @@ interface SystemState {
   toggleMute: () => void
   tickClock: () => void
   addRecentApp: (appId: string) => void
-  addNotification: (notification: Omit<Notification, 'id' | 'timestamp' | 'read'>) => void
+  addNotification: (notification: Omit<Notification, 'id' | 'timestamp' | 'read' | 'popup'>) => void
   markAllRead: () => void
   markAppNotificationsRead: (appId: string) => void
   clearNotifications: () => void
+  /** Remove a notification from the list */
   dismissNotification: (id: string) => void
+  /** Hide a notification's pop-up; it stays in the list */
+  hidePopup: (id: string) => void
+  /** Do not disturb: notifications go to the list without popping up */
+  dnd: boolean
+  setDnd: (on: boolean) => void
   drainBattery: () => void
 }
 
@@ -80,6 +88,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   recentApps: [],
   notifications: [],
   unreadCount: 0,
+  dnd: false,
 
   setBootPhase: (phase) => set({ bootPhase: phase }),
   setBootComplete: (complete) => set({ bootComplete: complete }),
@@ -109,6 +118,7 @@ export const useSystemStore = create<SystemState>((set) => ({
         id: crypto.randomUUID(),
         timestamp: new Date(),
         read: false,
+        popup: !state.dnd,
       }
       return {
         notifications: [newNotification, ...state.notifications],
@@ -140,6 +150,14 @@ export const useSystemStore = create<SystemState>((set) => ({
     localStorage.setItem('deans_battery_last_tick', String(newTick))
     return { batteryLevel: newLevel, batteryLastTick: newTick }
   }),
+  hidePopup: (id) => set((state) => ({
+    notifications: state.notifications.map(n => (n.id === id ? { ...n, popup: false } : n)),
+  })),
+  setDnd: (on) => set((state) => ({
+    dnd: on,
+    // Turning it on also clears pop-ups already on screen
+    notifications: on ? state.notifications.map(n => ({ ...n, popup: false })) : state.notifications,
+  })),
   dismissNotification: (id) => set((state) => {
     const notif = state.notifications.find(n => n.id === id)
     return {
