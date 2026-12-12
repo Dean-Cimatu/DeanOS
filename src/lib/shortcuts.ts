@@ -21,6 +21,8 @@ export const SHORTCUTS: { keys: string[]; action: string; note?: string }[] = [
   { keys: [`${ALT}+Shift+Right`], action: 'Snap the window to the right half' },
   { keys: [`${ALT}+Shift+Up`], action: 'Maximise the window, or restore it' },
   { keys: [`${ALT}+Shift+Down`], action: 'Restore a snapped window, or minimise it' },
+  { keys: [`${ALT}+1 to 4`], action: 'Go to workspace 1 to 4', note: 'Dean\'s profile only.' },
+  { keys: [`${ALT}+Shift+1 to 4`], action: 'Move the window to workspace 1 to 4', note: 'Dean\'s profile only.' },
   { keys: [`${ALT}+/`], action: 'Show this list of shortcuts' },
   { keys: ['Esc'], action: 'Close the start menu or a tray panel' },
   { keys: ['Tab', 'Shift+Tab'], action: 'Move between buttons and fields' },
@@ -46,6 +48,17 @@ export function matchShortcut(e: KeyboardEvent): ShortcutAction | null {
   if (e.code === 'ArrowUp') return 'maximise'
   if (e.code === 'ArrowDown') return 'restore'
   return null
+}
+
+/**
+ * Alt+1 to 4 goes to a workspace; with Shift it moves the focused window
+ * there. Hyprland uses Super, which browsers and Windows keep, so Alt it is.
+ * e.code again, because Shift+1 types "!" and Option+1 types "¡".
+ */
+export function matchWorkspaceKey(e: KeyboardEvent): { n: number; move: boolean } | null {
+  if (!e.altKey || e.ctrlKey || e.metaKey) return null
+  const m = /^Digit([1-4])$/.exec(e.code)
+  return m ? { n: Number(m[1]), move: e.shiftKey } : null
 }
 
 /**

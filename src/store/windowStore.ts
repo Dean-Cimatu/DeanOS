@@ -23,7 +23,14 @@ export type WindowState = {
   preMaxHeight: number
   /** Browser: the URL to open. File viewer: the filename. */
   initialPage?: string
+  /** Which workspace (1 to 4) the window lives on. Guest only uses 1. */
+  workspace: number
 }
+
+export const WORKSPACES = [1, 2, 3, 4]
+
+/** Shown on screen: on the current workspace and not minimised */
+export const onScreen = (w: WindowState, active: number) => !w.minimised && w.workspace === active
 
 export type Geometry = { x: number; y: number; width: number; height: number }
 
@@ -32,7 +39,12 @@ type StoreType = {
   nextZIndex: number
   /** Last free-floating position and size of each app, kept across reloads */
   remembered: Record<string, Geometry>
-  openWindow(window: WindowState): void
+  /** The workspace on screen. Windows on other workspaces stay open, just hidden. */
+  activeWorkspace: number
+  /** New windows open on the current workspace */
+  openWindow(window: Omit<WindowState, 'workspace'>): void
+  switchWorkspace(n: number): void
+  moveToWorkspace(id: string, n: number): void
   closeWindow(id: string): void
   focusWindow(id: string): void
   moveWindow(id: string, x: number, y: number): void
@@ -68,11 +80,16 @@ export const useWindowStore = create<StoreType>()(persist((set) => ({
   windows: {},
   nextZIndex: 1,
   remembered: {},
+  activeWorkspace: 1,
 
   openWindow: (window) => set((state) => ({
-    windows: { ...state.windows, [window.id]: { ...window, zIndex: state.nextZIndex } },
+    windows: { ...state.windows, [window.id]: { ...window, workspace: state.activeWorkspace, zIndex: state.nextZIndex } },
     nextZIndex: state.nextZIndex + 1,
   })),
+
+  switchWorkspace: (n) => set({ activeWorkspace: n }),
+
+  moveToWorkspace: (id, n) => set((state) => update(state, id, { workspace: n })),
 
   closeWindow: (id) => set((state) => {
     const rest = { ...state.windows }
@@ -80,10 +97,13 @@ export const useWindowStore = create<StoreType>()(persist((set) => ({
     return { ...remember(state, id), windows: rest }
   }),
 
-  // Focusing also restores a minimised window, otherwise it could never come back
+  // Focusing also restores a minimised window, otherwise it could never
+  // come back, and goes to the window's workspace (reopening an app that is
+  // open elsewhere jumps there, like Hyprland's focus_on_activate)
   focusWindow: (id) => set((state) => ({
     ...update(state, id, { zIndex: state.nextZIndex, minimised: false }),
     nextZIndex: state.nextZIndex + 1,
+    activeWorkspace: state.windows[id]?.workspace ?? state.activeWorkspace,
   })),
 
   moveWindow: (id, x, y) => set((state) => update(state, id, { x, y })),

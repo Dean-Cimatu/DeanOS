@@ -100,6 +100,16 @@ export default function UserSelect() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+  // Focus follows the user on show. A pour can switch the look to the user
+  // under the pointer (settle, below) without a mouseenter, which would leave
+  // the focus ring and its hover colour on the other user.
+  useEffect(() => {
+    if (picked) return
+    const active = document.activeElement as HTMLElement | null
+    if (active && active !== document.body && !active.dataset.user) return
+    const row = document.querySelector<HTMLElement>(`[data-user="${theme}"]`)
+    if (row && row !== active) row.focus({ preventScroll: true })
+  }, [theme, picked])
   // Afterwards the logged-in profile (or none) takes over again
   useEffect(() => () => {
     const p = useSystemStore.getState().profile
@@ -260,12 +270,13 @@ export default function UserSelect() {
               Who's using DeanOS?
             </h1>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, width: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {USERS.map((u, i) => (
+              {USERS.map(u => (
                 <li key={u.id}>
                   <button
                     ref={u.id === 'dean' ? deanRef : undefined}
                     type="button"
-                    autoFocus={i === 0}
+                    // Start on the user on show, so focus and highlight agree
+                    autoFocus={u.id === theme}
                     // Hover also takes focus, like a menu, so the focus ring and
                     // the highlight never sit on different users
                     data-user={u.id}
