@@ -46,12 +46,10 @@ https://os.deancimatu.com.
 
 ## Codebase gotchas
 Things the config and file tree will not tell you:
-- Styling is almost entirely inline `style={{}}` objects (~780 of them) with
-  hex values copied by hand. There is no Tailwind, despite what older notes say.
-- Hover effects are done by mutating styles in onMouseEnter/onMouseLeave, so
-  keyboard users never see them. Replace with CSS :hover and :focus-visible.
-- 'Ubuntu' is referenced ~60 times but never loaded; index.html loads only
-  Inter and JetBrains Mono. Most headings currently render in a system fallback.
+- Styling is almost entirely inline `style={{}}` objects reading
+  `var(--token)` values. There is no Tailwind, despite what older notes say.
+- Hover effects use the hv-* classes in interactive.css; never mutate
+  styles in onMouseEnter/onMouseLeave.
 - DeanOS is desktop only. Phones (narrow and touch-first, checked once at
   load) are sent to deancimatu.com; while DeanOS still lives there, they
   see a short note instead (PhoneNotice.tsx).
@@ -63,8 +61,8 @@ Things the config and file tree will not tell you:
 - Deployed on AWS Amplify. SPA rewrites are in amplify.yml and
   public/_redirects. amplify.yml sets Cache-Control: no-cache on every file,
   including hashed assets.
-- Baseline: `npm run lint` reports 12 errors and 8 warnings; the build emits
-  one 634 KB JS chunk.
+- `npm run lint` reports 0 errors and 7 warnings (run-once effects); the
+  main JS chunk is about 140 KB, with apps lazy-loaded.
 
 ## Design system
 One token file (CSS custom properties) is the single source of truth. Every
@@ -104,22 +102,29 @@ Values from the official Gruvbox palette (morhetz/gruvbox):
 | border   | #504945  | dark2             |
 | text     | #EBDBB2  | light1            |
 | muted    | #A89984  | light4            |
-| accent   | #FABD2F  | bright_yellow     |
+| accent   | #FABD2F  | bright_yellow (under review, see Dean's notes) |
 | red      | #FB4934  | bright_red        |
 | yellow   | #FE8019  | bright_orange     |
 | green    | #B8BB26  | bright_green      |
 | blue     | #83A598  | bright_blue       |
 | aqua     | #8EC07C  | bright_aqua       |
 | purple   | #D3869B  | bright_purple     |
-Shape: a thin top bar (workspaces, focused window title, clock, tray
-modules), gaps between windows, crisp 2px accent border on the focused
-window, small radii, monospace-forward details. Wallpapers are Dean's own
+Shape: a thin top bar (Tux launcher, open windows, focused window title,
+tray modules in their own Gruvbox colours, clock), gaps between windows,
+crisp 2px accent border on the focused window, small radii,
+monospace-forward details. Icons are Nerd Font glyphs (see Shared). Wallpapers are Dean's own
 photos (location data stripped before they go in the repo).
 
 ### Shared
 - Fonts: Atkinson Hyperlegible Next for UI text, JetBrains Mono for the
-  terminal, code and riced details. (Pixelify Sans retires with the
-  retro-console look unless a use earns its place.)
+  terminal, code and riced details. Pixelify Sans is retired.
+- Icons: Guest uses rounded line drawings and shaded app tiles
+  (os/Icon.tsx). Dean uses glyphs from Symbols Nerd Font, the icon font
+  real rices use, in each app's Gruvbox colour; desktop icons are bare
+  glyphs with mono labels. The font is self-hosted and cut down to the
+  glyphs in os/nerdGlyphs.ts (src/assets/fonts/README.md says how to add
+  one). Dean picked these from mockups on 2026-12-12 after finding the
+  line icons and tiles "AI-esque".
 - Motion answers a user action. The boot is the one scripted moment.
   Honour prefers-reduced-motion.
 - Sentence case everywhere. Each piece of text earns its place.
@@ -206,8 +211,11 @@ deliberately hides it, and the main JS chunk is under 500 KB.
     not his. Show him a few accent options (for example Gruvbox aqua or
     blue, or less accent overall) with screenshots, and let him pick
     before changing it.
+- Layout follow-ups, if the look still feels templated after the glyphs:
+  a rofi-style launcher instead of the two-column start menu (also in
+  Phase 7), and fewer uniform rounded cards. Ask Dean first.
 Done when: every screen is screenshotted in both profiles at 1440x900
-and 390x844, nothing looks out of place in either, and every
+(mobile is gone), nothing looks out of place in either, and every
 interactive element is reachable by Tab.
 
 ### Phase 6: content and checks
@@ -271,8 +279,8 @@ small games.
   Content-Security-Policy frame-ancestors must include that origin).
 
 ## Decided in Phase 5 planning
-- Icons: one simple line-icon set for both profiles, recoloured by the
-  profile's tokens.
+- Icons: first one line-icon set for both profiles; replaced on Dean's
+  profile by Nerd Font glyphs on 2026-12-12 (see Shared).
 - Wallpapers: Dean drops photos into `src/assets/wallpapers`; they appear
   in Settings automatically. `npm run wallpapers` strips location data,
   fixes rotation and resizes them before committing (the repo is public),
