@@ -52,12 +52,18 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   (résumé, bio, projects, DeanOS.md, neofetch), copy pass, and an
   accessibility pass (axe-core: 0 violations on 16 screens per
   profile, nothing unreachable by Tab).
+- **On `redesign/green-launcher` (local, not pushed):** login hover
+  bug fixed (a pour hid the pointer landing on the other user), one
+  email everywhere (deancimatu@gmail.com), green accent (bright_aqua),
+  a grass block launcher button, and Phase 7's first feature: a
+  rofi-style launcher on Dean's profile (shell/Launcher.tsx). Waiting
+  for Dean's review.
 - **Open questions for Dean:** whether the old freelance
   and intern jobs were real (removed, not in the facts); his current
   skills list; the accent colour (black and gold); deleting the unused
   copies in src/assets/documents and the `experiment/icons` stash.
-- **Next:** after Dean's review, Phase 7 fun features (a rofi-style
-  launcher first, if the start menu still feels templated). Photos "Set
+- **Next in Phase 7:** workspaces on Dean's bar, then the fake package
+  manager (`pacman -S snake`). Photos "Set
   as wallpaper" once his photos exist.
 - **Waiting on Dean:** his photos in `src/assets/wallpapers` (run
   `npm run wallpapers` before committing them; the repo is public).
