@@ -58,11 +58,10 @@ Last updated 2026-12-07. Read this, then docs/BRIEF.md, before doing anything.
   a grass block launcher button, and Phase 7's first feature: a
   rofi-style launcher on Dean's profile (shell/Launcher.tsx). Waiting
   for Dean's review.
-- **Experience:** Dean's real experience is on LinkedIn, which blocks
-  automated reading (HTTP 999). Waiting for his profile PDF (More ->
-  Save to PDF) or a paste; then rebuild résumé, bio and terminal text
-  from it. The old freelance/intern entries were placeholder text from
-  commits 80880e8 and c5264d5 (April 2026), now removed.
+- **Experience:** résumé, bio, skills and projects come from Dean's CV
+  (~/Downloads/Dean_CV.pdf, Nov 2026), committed on
+  redesign/green-launcher. The freelance and intern jobs from commits
+  80880e8 and c5264d5 (April 2026) were never real; never bring them back.
 - **Open questions for Dean:** deleting the unused copies in
   src/assets/documents and the `experiment/icons` stash.
 - **Next in Phase 7:** workspaces on Dean's bar, then the fake package
