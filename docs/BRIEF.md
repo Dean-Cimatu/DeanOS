@@ -104,7 +104,7 @@ Values from the official Gruvbox palette (morhetz/gruvbox):
 | border   | #504945  | dark2             |
 | text     | #EBDBB2  | light1            |
 | muted    | #A89984  | light4            |
-| accent   | #FABD2F  | bright_yellow (under review, see Dean's notes) |
+| accent   | #8EC07C  | bright_aqua (Dean asked for green, 2026-12-12) |
 | red      | #FB4934  | bright_red        |
 | yellow   | #FE8019  | bright_orange     |
 | green    | #B8BB26  | bright_green      |
@@ -213,6 +213,8 @@ deliberately hides it, and the main JS chunk is under 500 KB.
     not his. Show him a few accent options (for example Gruvbox aqua or
     blue, or less accent overall) with screenshots, and let him pick
     before changing it.
+    Done: he asked for green on 2026-12-12. bright_green (#B8BB26)
+    still read yellow, so the accent is bright_aqua (#8EC07C).
 - Layout follow-ups, if the look still feels templated after the glyphs:
   a rofi-style launcher instead of the two-column start menu (also in
   Phase 7), and fewer uniform rounded cards. Ask Dean first.

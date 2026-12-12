@@ -105,6 +105,9 @@
   /* Text on an accent-filled button */
   --color-on-accent: #FFFFFF;
   --color-on-yellow: #1D1D20;
+  /* The grass block (Dean's launcher): Gruvbox's aquas over a muted dirt */
+  --grass-top: #8EC07C; --grass-side: #689D6A; --grass-shade: #427B58;
+  --dirt: #8F6A48; --dirt-shade: #6E5138; --dirt-speck: #574031;
 
   --syntax-comment: var(--color-muted);
   --syntax-string: var(--color-green);
@@ -234,7 +237,7 @@
 }
 
 /* Dean: a riced setup in Gruvbox. Values from morhetz/gruvbox (dark):
-   bg dark0_hard, surface dark0, raised dark1, accent bright_yellow. */
+   bg dark0_hard, surface dark0, raised dark1, accent bright_aqua. */
 [data-theme="dean"] {
   --color-bg: #1D2021;
   --color-surface: #282828;
@@ -244,7 +247,10 @@
   --color-red: #FB4934;
   --color-yellow: #FE8019;
   --color-green: #B8BB26;
-  --color-blue: #FABD2F;
+  /* The accent is bright_aqua, Gruvbox's truest green: Dean found yellow
+     on near-black read as black and gold, and bright_green still leaned
+     yellow next to it (2026-12-12) */
+  --color-blue: #8EC07C;
   --color-shadow: #0E0F0F;
 
   /* Gruvbox brights, all with dark0_hard ink */
@@ -265,7 +271,7 @@
   --bar-height: 34px;
   --win-radius: 4px;
   --win-border: #3C3836;
-  --win-border-active: #FABD2F;
+  --win-border-active: #8EC07C;
   --win-border-width: 2px;
   --titlebar-bg: #1D2021;
   --titlebar-height: 28px;

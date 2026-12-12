@@ -50,8 +50,8 @@ const WELCOME: Line[] = [
   EMPTY,
 ]
 
-const GRASS = 'var(--color-green)'
-const DIRT  = 'var(--color-muted)'
+const GRASS = 'var(--grass-top)'
+const DIRT  = 'var(--dirt)'
 
 const neofetchLines = (): Line[] => [
   // Grass — solid top row
