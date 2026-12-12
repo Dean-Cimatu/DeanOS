@@ -31,7 +31,8 @@ export function ClockWidget({ open, onToggle }: { open: boolean; onToggle: () =>
     >
       <button
         type="button"
-        aria-label="Calendar"
+        // The name includes the visible text, so voice control users can say what they see (WCAG 2.5.3)
+        aria-label={`Calendar, ${label}`}
         aria-expanded={open}
         onClick={(e) => { e.stopPropagation(); onToggle() }}
         className="btn-reset hv-bg"

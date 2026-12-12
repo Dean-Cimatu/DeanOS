@@ -60,7 +60,7 @@ export default function PowerScreen() {
               <div style={{ color: 'color-mix(in srgb, var(--color-text) 80%, transparent)', fontSize: 'var(--text-xl)', fontWeight: 300, letterSpacing: '0.04em' }}>
                 Restarting…
               </div>
-              <div style={{ color: 'color-mix(in srgb, var(--color-text) 25%, transparent)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)' }}>
+              <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)' }}>
                 DeanOS v2.1.0
               </div>
             </>
@@ -75,7 +75,7 @@ export default function PowerScreen() {
               <div style={{ color: 'color-mix(in srgb, var(--color-text) 70%, transparent)', fontSize: 'var(--text-xl)', fontWeight: 300, letterSpacing: '0.04em' }}>
                 Shutting down…
               </div>
-              <div style={{ color: 'color-mix(in srgb, var(--color-text) 20%, transparent)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)' }}>
+              <div style={{ color: 'var(--color-muted)', fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)' }}>
                 Please wait
               </div>
             </>

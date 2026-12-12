@@ -104,6 +104,7 @@
   /* Code highlighting, for the terminal and code views only */
   /* Text on an accent-filled button */
   --color-on-accent: #FFFFFF;
+  --color-on-yellow: #1D1D20;
 
   --syntax-comment: var(--color-muted);
   --syntax-string: var(--color-green);
@@ -175,12 +176,18 @@
   --color-surface: #FFFFFF;
   --color-raised: #EBEBED;
   --color-text: rgb(0 0 6 / 80%);
-  --color-muted: #77767B;
+  /* Muted text and the blue are libadwaita's dark_2 and blue_5: the
+     lighter steps fall below 4.5:1 on the grey sidebar (WCAG AA) */
+  --color-muted: #5E5C64;
   --color-red: #E01B24;
   --color-yellow: #E5A50A;
   --color-green: #2EC27E;
-  --color-blue: #3584E4;
+  --color-blue: #1A5FB4;
   --color-shadow: #1D1D20;
+  /* Text on the yellow badge */
+  --color-on-yellow: #241F31;
+  /* A light terminal needs darker colours to stay readable on white */
+  --term-cyan: #0B6E78; --term-green: #2D7D16; --term-yellow: #946200;
 
   /* Light surfaces need softer shadows than the dark profiles */
   --shadow-control: 0 1px 2px rgb(0 0 6 / 10%);
@@ -202,7 +209,7 @@
   /* A plain light panel along the bottom */
   --bar-bg: rgb(250 250 251 / 88%);
   --bar-fg: #1E1E1E;
-  --bar-muted: #77767B;
+  --bar-muted: #5E5C64;
   --bar-hover: rgb(0 0 6 / 7%);
   --bar-border: rgb(0 0 6 / 10%);
   --bar-height: 52px;
@@ -276,6 +283,7 @@
   --wall-4: #504945;
   --wall-dot: #3C3836;
   --color-on-accent: #1D2021;
+  --color-on-yellow: #1D2021;
   /* Gruvbox syntax colours, as in the gruvbox vim theme */
   --syntax-comment: #928374; --syntax-string: #B8BB26;
   --syntax-number: #D3869B; --syntax-keyword: #FB4934;

@@ -203,6 +203,7 @@ export default function CodeRunner() {
 
           {/* Invisible textarea for editing */}
           <textarea
+            aria-label="Code editor"
             ref={textareaRef}
             value={code}
             onChange={e => setCode(e.target.value)}

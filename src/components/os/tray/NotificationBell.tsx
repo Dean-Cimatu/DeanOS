@@ -26,7 +26,7 @@ export function NotificationBell({ open, onToggle }: NotificationBellProps) {
     >
       <button
         type="button"
-        aria-label="Notifications"
+        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount > 9 ? '9+' : unreadCount} unread` : 'Notifications'}
         aria-expanded={open}
         onClick={e => { e.stopPropagation(); onToggle() }}
         className="btn-reset hv-bg"

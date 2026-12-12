@@ -68,7 +68,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
     >
       <button
         type="button"
-        aria-label="Battery"
+        aria-label={`Battery ${batteryLevel}%`}
         aria-expanded={open}
         onClick={e => { e.stopPropagation(); onToggle() }}
         className="btn-reset hv-bg"

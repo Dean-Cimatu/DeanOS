@@ -56,7 +56,7 @@ export default function GameWindow({ title, description, status, iframeSrc, tags
       {/* Status badge */}
       <div style={{
         display: 'inline-block',
-        backgroundColor: 'var(--color-yellow)', color: 'var(--color-bg)',
+        backgroundColor: 'var(--color-yellow)', color: 'var(--color-on-yellow)',
         fontSize: 'var(--text-xs)', fontWeight: 700,
         padding: '4px 10px', borderRadius: 'var(--radius-control)',
         marginBottom: '14px',

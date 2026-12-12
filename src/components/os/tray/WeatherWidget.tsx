@@ -111,7 +111,7 @@ export function WeatherWidget({ open, onToggle }: { open: boolean; onToggle: () 
     >
       <button
         type="button"
-        aria-label="Weather"
+        aria-label={data && !loading ? `Weather, ${describeCode(data.current.code).label}, ${data.current.temp}°C` : 'Weather'}
         aria-expanded={open}
         onClick={e => { e.stopPropagation(); onToggle() }}
         className="btn-reset hv-bg"

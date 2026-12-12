@@ -62,7 +62,7 @@ export default function WeatherApp() {
         </div>
 
         <div style={{
-          fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
+          fontSize: 'var(--text-base)', color: 'var(--color-muted)',
           marginTop: 8, letterSpacing: '0.05em',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
         }}>
@@ -88,7 +88,7 @@ export default function WeatherApp() {
           }}>
             <Icon name={icon} size={32} />
             <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--color-text)' }}>{value}</span>
-            <span style={{ fontSize: 'var(--text-xs)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)' }}>{label}</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-muted)' }}>{label}</span>
           </div>
         ))}
       </div>
@@ -109,13 +109,13 @@ export default function WeatherApp() {
               padding: '14px 20px',
               borderBottom: i < data.forecast.length - 1 ? '1px solid color-mix(in srgb, var(--color-text) 8%, transparent)' : 'none',
             }}>
-              <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 60%, transparent)', width: 72 }}>
+              <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-muted)', width: 72 }}>
                 {DAY_LABELS[i]}
               </span>
               <span style={{ marginRight: 10 }}><Icon name={fe} label={fl} /></span>
-              <span style={{ flex: 1, fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 50%, transparent)' }}>{fl}</span>
+              <span style={{ flex: 1, fontSize: 'var(--text-base)', color: 'var(--color-muted)' }}>{fl}</span>
               <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)', fontWeight: 600 }}>{day.high}°</span>
-              <span style={{ fontSize: 'var(--text-base)', color: 'color-mix(in srgb, var(--color-text) 40%, transparent)', marginLeft: 8 }}>{day.low}°</span>
+              <span style={{ fontSize: 'var(--text-base)', color: 'var(--color-muted)', marginLeft: 8 }}>{day.low}°</span>
             </div>
           )
         })}

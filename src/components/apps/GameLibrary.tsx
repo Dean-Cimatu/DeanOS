@@ -98,7 +98,7 @@ export default function GameLibrary() {
               {/* In development badge */}
               <div style={{
                 position: 'absolute', top: '10px', right: '10px',
-                backgroundColor: 'var(--color-yellow)', color: 'var(--color-bg)',
+                backgroundColor: 'var(--color-yellow)', color: 'var(--color-on-yellow)',
                 fontSize: 'var(--text-xs)', fontWeight: 700,
                 padding: '2px 8px', borderRadius: 'var(--radius-control)',
               }}>
