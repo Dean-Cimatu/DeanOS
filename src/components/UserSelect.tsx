@@ -118,12 +118,31 @@ export default function UserSelect() {
   // The look we're heading to. State lags until the transition's callback
   // runs, so this stops one hover from starting the same switch twice.
   const target = useRef<Profile>('guest')
+  // Tracked on the window: mid-pour, pointer events reach the root, not this screen
+  const pointer = useRef({ x: -1, y: -1 })
+  useEffect(() => {
+    const track = (e: PointerEvent) => { pointer.current = { x: e.clientX, y: e.clientY } }
+    window.addEventListener('pointermove', track)
+    return () => window.removeEventListener('pointermove', track)
+  }, [])
   const preview = (next: Profile) => {
     if (next === target.current || loggingIn) return
     target.current = next
+    // When a second pour starts, the browser cancels the first but still
+    // runs its swap, sometimes after the second one's. So every swap
+    // applies the latest target, never the user it was made for.
     const swap = () => {
-      flushSync(() => setTheme(next))
-      document.documentElement.dataset.theme = next
+      const latest = target.current
+      flushSync(() => setTheme(latest))
+      document.documentElement.dataset.theme = latest
+    }
+    // While a pour runs the browser stops hit-testing, so a pointer that
+    // lands on the other user mid-pour goes unnoticed. Once it ends, show
+    // whoever is under the pointer now.
+    const settle = () => {
+      const { x, y } = pointer.current
+      const under = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-user]')?.dataset.user as Profile | undefined
+      if (under && under !== target.current) preview(under)
     }
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (still || !document.startViewTransition) { swap(); return }
@@ -131,7 +150,7 @@ export default function UserSelect() {
     // browser reports that as a rejected promise, which is expected here
     const t = document.startViewTransition(swap)
     t.ready.catch(() => {})
-    t.finished.catch(() => {})
+    t.finished.then(settle, () => {})
   }
 
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
@@ -249,6 +268,7 @@ export default function UserSelect() {
                     autoFocus={i === 0}
                     // Hover also takes focus, like a menu, so the focus ring and
                     // the highlight never sit on different users
+                    data-user={u.id}
                     onMouseEnter={e => { e.currentTarget.focus({ preventScroll: true }); preview(u.id) }}
                     onFocus={() => { if (ready.current) preview(u.id) }}
                     onClick={() => pick(u.id)}
