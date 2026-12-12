@@ -1,24 +1,28 @@
 # DeanOS
 
-DeanOS is a browser-based desktop environment built as a personal portfolio project.
-It simulates a full operating system experience — complete with a boot sequence,
-login screen, desktop, taskbar, and windowed applications — all running in the browser.
+A Linux-style desktop that runs in the browser. Boot it, pick a user and
+look around: Guest gets a plain default desktop, Dean gets his riced
+Gruvbox setup.
 
-## Tech Stack
+## Tech stack
 
-- React 18 + TypeScript
-- Tailwind CSS + Framer Motion
-- Zustand (state management)
-- Vite
+- **React 18** and TypeScript
+- **Zustand** for state, **Framer Motion** for animation
+- **Vite** to build, deployed on AWS Amplify
 
-## Key Features
+## What's in it
 
-- Cinematic boot sequence with POST scrolling and animated logo
-- Login screen with password auth, shake animation, and hint system
-- Draggable, resizable, and maximisable application windows
-- Taskbar with start menu and system tray
-- System tray: clock, calendar with live seconds, battery, wifi, volume, notifications
-- Toast notification system with auto-dismiss
-- Terminal with 22 commands, tab completion, history, and matrix animation
-- Browser app with portfolio project pages
-- Fully client-side — no backend required
+- **Boot and login**: a boot sequence, then a choice of two users
+- **Windows**: drag, resize, snap, minimise and maximise
+- **Bar and tray**: launcher, open windows, clock and calendar, battery,
+  wifi, volume and notifications
+- **Terminal**: everyday commands plus `neofetch`, `pipes` and `cmatrix`
+- **Apps**: Files, Settings, Browser, Music, Photos, Calculator, Weather,
+  a code runner and games
+- **Keyboard shortcuts** for most things (open the Keyboard shortcuts app)
+
+## Architecture
+
+Each app runs inside a `Window` component managed by `windowStore`.
+State is split across Zustand stores: `systemStore`, `windowStore`
+and `settingsStore`. Every app is listed once in `appRegistry.ts`.

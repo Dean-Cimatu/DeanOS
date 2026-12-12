@@ -1,37 +1,29 @@
 Dean Cimatu
-Software Engineer
-------------------------------------------------------------
+Computer Science student, Middlesex University London
+deancimatu@gmail.com  |  github.com/Dean-Cimatu  |  linkedin.com/in/dean-cimatu  |  deancimatu.com
+────────────────────────────────────────────────────────────────
 
-EXPERIENCE
-------------------------------------------------------------
+Education
+─────────
+BSc Computer Science, Middlesex University London    Graduating June 2027
 
-Software Engineer — Personal Projects                2023 - Present
-  - Built DeanOS, a browser-based desktop environment using React
-    and TypeScript, simulating a full OS UI with a taskbar, windows,
-    and tray widgets
-  - Developed interactive web applications with a focus on UX and
-    component architecture
+Leadership
+──────────
+Founder and President, MDX CS Academic Society
+Course Ambassador
+Formula Student AI: logistics and management
 
-Junior Frontend Developer — Freelance               2022 - 2023
-  - Delivered responsive web interfaces for small business clients
-  - Worked with React, Tailwind CSS, and REST APIs
-  - Maintained version control workflows using Git and GitHub
+Projects
+────────
+DeanOS             A Linux-style desktop in the browser (React, TypeScript)
+StudyBuddy         AI study planner with XP and a leaderboard (offline now)
+EasyHire           Car hire booking site (offline now)
+DesignPatternCLI   Six Gang of Four design patterns as a Java CLI
 
-Web Development Intern                              2021 - 2022
-  - Assisted in building and maintaining internal tools
-  - Wrote HTML, CSS, and vanilla JavaScript for UI components
-
-------------------------------------------------------------
-EDUCATION
-------------------------------------------------------------
-
-BSc Computer Science                                2018 - 2022
-
-------------------------------------------------------------
-SKILLS
-------------------------------------------------------------
-
-Languages:   TypeScript, JavaScript, HTML, CSS, Python
-Frameworks:  React, Tailwind CSS, Node.js
-Tools:       Git, GitHub, Vite, VS Code
-Other:       REST APIs, responsive design, component architecture
+Skills
+──────
+Languages    TypeScript · JavaScript · HTML · CSS · Python
+Frameworks   React · Tailwind CSS · Node.js · Vite · Framer Motion
+State        Zustand · Redux · Context API
+Tools        Git · GitHub · Vite · VS Code · Figma · AWS Amplify
+Other        REST APIs · Responsive Design · Component Architecture

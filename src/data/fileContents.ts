@@ -1,38 +1,27 @@
 export const FILE_CONTENTS: Record<string, string> = {
   'resume.txt': `Dean Cimatu
-Software Engineer
-deancimatu@gmail.com  |  github.com/Dean-Cimatu  |  deancimatu.com
+Computer Science student, Middlesex University London
+deancimatu@gmail.com  |  github.com/Dean-Cimatu  |  linkedin.com/in/dean-cimatu  |  deancimatu.com
 ────────────────────────────────────────────────────────────────
 
-ABOUT
-─────
-Passionate software engineer focused on building clean, interactive
-web experiences. Specialising in React, TypeScript, and modern
-front-end architecture. Currently building DeanOS as a portfolio
-showcase — a full browser-based desktop OS experience.
-
-EXPERIENCE
-──────────
-Software Engineer — Personal Projects                  2023 – Present
-  • Built DeanOS: a browser-based desktop environment with boot
-    sequence, window manager, terminal, file system, and tray widgets
-  • Developed interactive web applications with a focus on component
-    architecture, animation, and state management
-
-Junior Frontend Developer — Freelance                  2022 – 2023
-  • Delivered responsive web interfaces for small business clients
-  • Worked with React, Tailwind CSS, and REST APIs
-  • Maintained Git workflows with code reviews and CI pipelines
-
-Web Development Intern                                 2021 – 2022
-  • Built and maintained internal tooling with HTML, CSS, JavaScript
-  • Assisted with frontend refactoring across legacy codebases
-
-EDUCATION
+Education
 ─────────
-BSc Computer Science                                   2018 – 2022
+BSc Computer Science, Middlesex University London    Graduating June 2027
 
-SKILLS
+Leadership
+──────────
+Founder and President, MDX CS Academic Society
+Course Ambassador
+Formula Student AI: logistics and management
+
+Projects
+────────
+DeanOS             A Linux-style desktop in the browser (React, TypeScript)
+StudyBuddy         AI study planner with XP and a leaderboard (offline now)
+EasyHire           Car hire booking site (offline now)
+DesignPatternCLI   Six Gang of Four design patterns as a Java CLI
+
+Skills
 ──────
 Languages    TypeScript · JavaScript · HTML · CSS · Python
 Frameworks   React · Tailwind CSS · Node.js · Vite · Framer Motion
@@ -42,40 +31,37 @@ Other        REST APIs · Responsive Design · Component Architecture`,
 
   'DeanOS.md': `# DeanOS
 
-A browser-based desktop environment built as a personal portfolio project.
-DeanOS simulates a full operating system experience — complete with a
-cinematic boot sequence, login screen, window manager, and built-in apps.
+A Linux-style desktop that runs in the browser. Boot it, pick a user and
+look around: Guest gets a plain default desktop, Dean gets his riced
+Gruvbox setup.
 
-## Tech Stack
+## Tech stack
 
-- **React 18** + TypeScript
-- **Tailwind CSS** + Framer Motion
-- **Zustand** (global state)
-- **Vite** (build tool)
-- Deploy: AWS Amplify → deancimatu.com
+- **React 18** and TypeScript
+- **Zustand** for state, **Framer Motion** for animation
+- **Vite** to build, deployed on AWS Amplify
 
-## Features
+## What's in it
 
-- **Boot sequence** — 47-line POST scroll, animated logo, progress bar, Web Audio beep
-- **Login screen** — password auth, shake animation, glassmorphism card
-- **Window manager** — draggable, resizable, min/max/close with z-index management
-- **System tray** — clock with calendar, battery, wifi, volume, notifications
-- **Terminal** — 22 commands including \`neofetch\`, \`matrix\`, \`coffee\`
-- **File manager** — virtual filesystem browser with grid/list views
-- **Settings** — wallpaper picker, accent colour, system info
-- **Start menu** — Linux Mint Cinnamon–style with search and categories
-- **Toast system** — per-type colour accents, auto-dismiss, drain bar
+- **Boot and login**: a boot sequence, then a choice of two users
+- **Windows**: drag, resize, snap, minimise and maximise
+- **Bar and tray**: launcher, open windows, clock and calendar, battery,
+  wifi, volume and notifications
+- **Terminal**: everyday commands plus \`neofetch\`, \`pipes\` and \`cmatrix\`
+- **Apps**: Files, Settings, Browser, Music, Photos, Calculator, Weather,
+  a code runner and games
+- **Keyboard shortcuts** for most things (open the Keyboard shortcuts app)
 
 ## Architecture
 
 Each app runs inside a \`Window\` component managed by \`windowStore\`.
-State is split across dedicated Zustand stores: \`systemStore\`,
-\`windowStore\`, \`settingsStore\`, and \`sessionStore\`.`,
+State is split across Zustand stores: \`systemStore\`, \`windowStore\`
+and \`settingsStore\`. Every app is listed once in \`appRegistry.ts\`.`,
 
   'StudyBuddy.md': `# StudyBuddy
 
-An AI-powered study companion web app that helps you plan, track,
-and stay motivated through any subject — from revision to deadlines.
+A study companion web app that uses AI to help you plan, track and
+stay motivated, from revision to deadlines.
 
 ## Overview
 
@@ -97,35 +83,31 @@ and compete with others on the leaderboard.
 
 ## Features
 
-- **AI task generation** — describe a topic or deadline, get a
-  structured study plan with 10–15 scoped tasks
-- **Gamification** — each task has a perceived difficulty score;
-  complete it to earn XP. Track your level and rank
-- **Leaderboard** — global board showing top users by XP
-- **Video digest** — upload a lecture or tutorial video; AI
-  generates structured notes from the content
-- **Calendar view** — tasks laid out across days and times,
-  giving a full schedule overview
-- **Completed tasks** — full history with XP earned per task
-- **Wellbeing hub** — curated links for mental health, focus
-  techniques, and study resources
+- **AI task generation**: describe a topic or deadline and get a
+  study plan of 10 to 15 tasks
+- **XP**: each task has a difficulty score; finish it to earn XP and
+  climb levels
+- **Leaderboard**: top users by XP
+- **Video digest**: upload a lecture or tutorial and get notes from it
+- **Calendar**: tasks laid out across days and times
+- **History**: every finished task, with the XP it earned
+- **Wellbeing hub**: links for mental health, focus and study help
 
 ## Status
 
-In active development. Not yet deployed.`,
+A past project. It's no longer online.`,
 
   'coming_soon.txt': `coming soon`,
 
   'DesignPatternCLI.md': `# DesignPatternCLI
 
 A Java CLI application demonstrating 6 Gang of Four design patterns
-with interactive, runnable examples straight from the terminal.
+as runnable examples you try from the terminal.
 
 ## Overview
 
-Run the program, pick a pattern from the menu, and see a working
-Java implementation execute in real time — with clear console output
-explaining each step.
+Run the program, pick a pattern from the menu and watch a working Java
+version run, with console output explaining each step.
 
 \`\`\`bash
 mvn compile exec:java
@@ -139,16 +121,16 @@ mvn compile exec:java
 ## Patterns Covered
 
 **Creational**
-- Singleton — single shared config instance
-- Factory Method — shape factory with runtime type selection
+- Singleton: one shared config instance
+- Factory Method: a shape factory that picks the type at runtime
 
 **Structural**
-- Decorator — runtime behaviour layering (e.g. logging wrappers)
-- Adapter — legacy interface compatibility bridge
+- Decorator: layering behaviour at runtime, such as logging wrappers
+- Adapter: making a legacy interface fit a new one
 
 **Behavioural**
-- Observer — event/listener pub-sub system
-- Strategy — swappable sorting algorithm selection
+- Observer: an event and listener system
+- Strategy: swappable sorting algorithms
 
 ## Status
 
