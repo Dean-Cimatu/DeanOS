@@ -83,7 +83,7 @@ export function BatteryWidget({ open, onToggle }: { open: boolean; onToggle: () 
             ? <span style={{ display: 'flex', color: batteryLevel > 20 ? 'var(--bar-icon, var(--bar-fg))' : color }}><NerdGlyph codepoint={glyph} /></span>
             : <BatteryIcon level={batteryLevel} color={color} />}
         </div>
-        <span style={{ color: 'var(--bar-muted)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-chrome)' }}>
+        <span style={{ color: 'var(--bar-fg)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-chrome)' }}>
           {batteryLevel}%
         </span>
       </button>
